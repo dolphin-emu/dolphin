@@ -92,6 +92,8 @@ add_executable(dolphin-emu
   Config/ControllerInterface/DualShockUDPSettings.h
   Config/ControllerInterface/ServerStringValidator.cpp
   Config/ControllerInterface/ServerStringValidator.h
+  Config/ControllerInterface/WiiRemoteWidget.cpp
+  Config/ControllerInterface/WiiRemoteWidget.h
   Config/ControllersPane.cpp
   Config/ControllersPane.h
   Config/FilesystemWidget.cpp
