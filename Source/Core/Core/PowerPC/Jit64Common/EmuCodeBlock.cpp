@@ -346,8 +346,8 @@ void EmuCodeBlock::SafeLoadToReg(X64Reg reg_value, const Gen::OpArg& opAddress, 
 
     TrampolineInfo& info = m_back_patch_info_temp.emplace_back();
     info = {
-        .start = backpatchStart,
-        .len = static_cast<u16>(GetCodePtr() - backpatchStart),
+        .start_offset = static_cast<u32>(backpatchStart - region),
+        .length = static_cast<u16>(GetCodePtr() - backpatchStart),
         .flags = static_cast<u8>(flags),
         .accessSize = static_cast<u8>(accessSize >> 3),
         .read = true,
@@ -525,8 +525,8 @@ void EmuCodeBlock::SafeWriteRegToReg(OpArg reg_value, X64Reg reg_addr, int acces
 
     TrampolineInfo& info = m_back_patch_info_temp.emplace_back();
     info = {
-        .start = backpatchStart,
-        .len = static_cast<u16>(GetCodePtr() - backpatchStart),
+        .start_offset = static_cast<u32>(backpatchStart - region),
+        .length = static_cast<u16>(GetCodePtr() - backpatchStart),
         .flags = static_cast<u8>(flags),
         .accessSize = static_cast<u8>(accessSize >> 3),
         .read = false,
