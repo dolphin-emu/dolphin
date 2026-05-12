@@ -157,4 +157,8 @@ jmethodID GetTitleDatabaseConstructor();
 jclass GetEmulationActivityClass();
 jmethodID GetEmulationActivityOpenMenu();
 
+jclass GetGbaRendererClass();
+jmethodID GetOnGbaFrameBuffer();
+jmethodID GetOnTvSizeChanged();
+
 }  // namespace IDCache
