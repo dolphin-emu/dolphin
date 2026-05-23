@@ -295,4 +295,11 @@ void Accelerator::SetInput(u16 input)
   m_input = input;
 }
 
+void Accelerator::SetUnknownD2(u16 value)
+{
+  // No idea what this does but it is partially stateful.
+  WARN_LOG_FMT(DSPLLE, "writing 0x{:04X} to unknown DSP register at 0xFFD2", value);
+  m_unk_d2 = value & 0x50FF;
+}
+
 }  // namespace DSP
