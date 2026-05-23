@@ -266,7 +266,7 @@ void Accelerator::SetCurrentAddress(u32 address)
 
 void Accelerator::SetSampleFormat(u16 format)
 {
-  m_sample_format.hex = format;
+  m_sample_format.hex = format & 0x3f;
 }
 
 void Accelerator::SetGain(s16 gain)
