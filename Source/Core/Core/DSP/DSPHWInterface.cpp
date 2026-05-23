@@ -168,6 +168,9 @@ void SDSP::WriteIFX(u32 address, u16 value)
   case DSP_ACIN:
     m_accelerator->SetInput(value);
     break;
+  case DSP_ACUNK:
+    m_accelerator->SetUnknownD2(value);
+    break;
 
   default:
     if ((address & 0xff) >= 0xa0)
@@ -240,6 +243,8 @@ u16 SDSP::ReadIFXImpl(u16 address)
     return m_accelerator->ReadRaw();
   case DSP_ACIN:
     return m_accelerator->GetInput();
+  case DSP_ACUNK:
+    return m_accelerator->GetUnknownD2();
 
   default:
   {
