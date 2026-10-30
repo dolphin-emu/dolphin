@@ -320,6 +320,16 @@ if(ENABLE_WAYLAND AND WAYLAND_CLIENT_FOUND)
     )
     target_link_libraries(common PRIVATE PkgConfig::WAYLAND_EGL)
   endif()
+
+  if(TARGET wayland_protocols)
+    target_sources(common PRIVATE
+      Wayland/Connection.cpp
+      Wayland/Connection.h
+      Wayland/ContentType.cpp
+      Wayland/ContentType.h
+    )
+    target_link_libraries(common PUBLIC PkgConfig::WAYLAND_CLIENT PRIVATE wayland_protocols)
+  endif()
 endif()
 
 if(WIN32)
