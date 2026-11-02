@@ -37,7 +37,7 @@ constexpr u32 MEM1_SIZE_GDEV = 0x04000000U;
 constexpr u32 MEM1_SIZE_MAX = 0x04000000U;
 constexpr u32 MEM2_SIZE_RETAIL = 0x04000000U;
 constexpr u32 MEM2_SIZE_NDEV = 0x08000000U;
-constexpr u32 MEM2_SIZE_MAX = 0x08000000U;
+constexpr u32 MEM2_SIZE_MAX = 0x10000000U;
 
 struct PhysicalMemoryRegion
 {
