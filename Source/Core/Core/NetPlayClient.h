@@ -263,7 +263,7 @@ private:
   void DisplayPlayersPing();
   u32 GetPlayersMaxPing() const;
 
-  void OnData(NetPacket& packet);
+  void OnData(NetPacket& packet, bool is_chunked_payload = false);
   void OnPlayerJoin(NetPacket& packet);
   void OnPlayerLeave(NetPacket& packet);
   void OnChatMessage(NetPacket& packet);
@@ -331,7 +331,12 @@ private:
   u16 m_sync_ar_codes_count = 0;
   u16 m_sync_ar_codes_success_count = 0;
   bool m_sync_ar_codes_complete = false;
-  std::unordered_map<u32, NetPacket> m_chunked_data_receive_queue;
+  struct ChunkedData
+  {
+    u64 expected_size;
+    NetPacket packet;
+  };
+  std::unordered_map<u32, ChunkedData> m_chunked_data_receive_queue;
 
   u64 m_initial_rtc = 0;
   u32 m_timebase_frame = 0;
