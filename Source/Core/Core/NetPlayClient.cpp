@@ -541,6 +541,12 @@ void NetPlayClient::OnChunkedDataStart(NetPacket& packet)
   u64 data_size{};
   packet >> data_size;
 
+  if (!m_chunked_data_receive_queue.empty())
+  {
+    WARN_LOG_FMT(NETPLAY, "Ignoring data chunk {} while another transfer is active.", cid);
+    return;
+  }
+
   INFO_LOG_FMT(NETPLAY, "Starting data chunk {}.", cid);
 
   m_chunked_data_receive_queue.emplace(cid, NetPacket{});
@@ -564,10 +570,11 @@ void NetPlayClient::OnChunkedDataEnd(NetPacket& packet)
 
   INFO_LOG_FMT(NETPLAY, "Ending data chunk {}.", cid);
 
-  auto& data_packet = data_packet_iter->second;
-  OnData(data_packet);
+  NetPacket data_packet = std::move(data_packet_iter->second);
   m_chunked_data_receive_queue.erase(data_packet_iter);
   m_dialog->HideChunkedProgressDialog();
+
+  OnData(data_packet);
 
   NetPacket complete_packet;
   complete_packet << MessageID::ChunkedDataComplete;
