@@ -244,8 +244,8 @@ static void ConvertTexture_R8G8B8(VideoCommon::CustomTextureData::ArraySlice::Le
     for (u32 x = 0; x < level->row_length; x++)
     {
       // This is BGR in memory.
-      u32 val;
-      std::memcpy(&val, rgb_data_ptr, sizeof(val));
+      u32 val = 0;
+      std::memcpy(&val, rgb_data_ptr, 3);
       val = ((val & 0x0000FF00) | ((val >> 16) & 0xFF) | ((val << 16) & 0xFF0000)) | 0xFF000000;
       std::memcpy(data_ptr, &val, sizeof(u32));
       data_ptr += sizeof(u32);
@@ -280,8 +280,15 @@ static bool ParseDDSHeader(File::IOFile& file, DDSLoadInfo* info)
   // Presence of width/height fields is already tested by DDS_HEADER_FLAGS_TEXTURE.
   info->width = header.dwWidth;
   info->height = header.dwHeight;
-  if (info->width == 0 || info->height == 0)
+
+  // Bound the image and padded row so RGB24 expansion fits in size_t.
+  constexpr u32 max_dds_dimension = 16384;
+  const u32 max_dimension = std::min(g_backend_info.MaxTextureSize, max_dds_dimension);
+  if (info->width == 0 || info->height == 0 || info->width > max_dimension ||
+      info->height > max_dimension)
+  {
     return false;
+  }
 
   // Check for mip levels.
   if (header.dwFlags & DDS_HEADER_FLAGS_MIPMAP)
@@ -430,22 +437,24 @@ static bool ParseDDSHeader(File::IOFile& file, DDSLoadInfo* info)
   if (header.dwFlags & DDS_HEADER_FLAGS_PITCH && header.dwFlags & DDS_HEADER_FLAGS_LINEARSIZE)
   {
     // Convert pitch (in bytes) to texels/row length.
-    if (header.dwPitchOrLinearSize < info->bytes_per_block)
+    if (header.dwPitchOrLinearSize < info->bytes_per_block ||
+        header.dwPitchOrLinearSize % info->bytes_per_block != 0)
     {
       // Likely a corrupted or invalid file.
       return false;
     }
 
-    info->first_mip_row_length =
-        std::max(header.dwPitchOrLinearSize / info->bytes_per_block, 1u) * info->block_size;
-    info->first_mip_size = static_cast<size_t>(info->first_mip_row_length / info->block_size) *
-                           info->block_size * blocks_high;
+    const u32 row_blocks = header.dwPitchOrLinearSize / info->bytes_per_block;
+    if (row_blocks < blocks_wide || row_blocks > max_dimension / info->block_size)
+      return false;
+    info->first_mip_row_length = row_blocks * info->block_size;
+    info->first_mip_size = static_cast<size_t>(row_blocks) * info->bytes_per_block * blocks_high;
   }
   else
   {
     // Assume no padding between rows of blocks.
     info->first_mip_row_length = blocks_wide * info->block_size;
-    info->first_mip_size = blocks_wide * static_cast<size_t>(info->bytes_per_block) * blocks_high;
+    info->first_mip_size = static_cast<size_t>(blocks_wide) * info->bytes_per_block * blocks_high;
   }
 
   // Check for truncated or corrupted files.
@@ -474,6 +483,11 @@ static bool ReadMipLevel(VideoCommon::CustomTextureData::ArraySlice::Level* leve
   }
 
   // Copy to the final storage location.
+  const u64 file_position = file.Tell();
+  const u64 file_size = file.GetSize();
+  if (file_position > file_size || size > file_size - file_position)
+    return false;
+
   level->width = width;
   level->height = height;
   level->format = info.format;
@@ -533,7 +547,7 @@ bool LoadDDSTexture(CustomTextureData* texture, const std::string& filename)
       u32 blocks_wide = GetBlockCount(mip_width, info.block_size);
       u32 blocks_high = GetBlockCount(mip_height, info.block_size);
       u32 mip_row_length = blocks_wide * info.block_size;
-      size_t mip_size = blocks_wide * static_cast<size_t>(info.bytes_per_block) * blocks_high;
+      size_t mip_size = static_cast<size_t>(blocks_wide) * info.bytes_per_block * blocks_high;
       CustomTextureData::ArraySlice::Level level;
       if (!ReadMipLevel(&level, file, filename, i, info, mip_width, mip_height, mip_row_length,
                         mip_size))
