@@ -45,7 +45,11 @@
 #include <fcntl.h>
 #include <filesystem>
 #include <float.h>
+#ifndef FMT_HAS_GCC_PCH_BUG
+// See https://github.com/fmtlib/fmt/issues/4757
+#define FMT_USE_OPTIMIZE_PRAGMA 0
 #include <fmt/format.h>
+#endif
 #include <fstream>
 #include <functional>
 #ifndef _WIN32
