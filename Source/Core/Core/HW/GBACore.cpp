@@ -711,11 +711,19 @@ void Core::DoState(PointerWrap& p)
 
   p.Do(core_state);
 
-  if (p.IsReadMode() && m_core->stateSize(m_core) == core_state.size())
+  if (p.IsReadMode())
   {
-    m_core->loadState(m_core, core_state.data());
     if (auto host = m_host.lock())
       host->FrameEnded(m_video_buffer);
+
+    if (m_core->stateSize(m_core) != core_state.size() ||
+        !m_core->loadState(m_core, core_state.data()))
+    {
+      ::Core::DisplayMessage(
+          fmt::format("Failed to load GBA{} state. Aborting load state.", m_device_number + 1),
+          3000);
+      p.SetVerifyMode();
+    }
   }
 }
 
