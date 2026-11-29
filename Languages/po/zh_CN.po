@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dolphin Emulator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 20:15+0200\n"
+"POT-Creation-Date: 2026-11-29 20:57+0100\n"
 "PO-Revision-Date: 2013-01-23 13:48+0000\n"
 "Last-Translator: Ryan Zhou <sentret_c@sina.cn>, 2013-2020,2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/dolphinemu/dolphin-"
@@ -32,17 +32,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: Source/Android/jni/MainAndroid.cpp:404
-#: Source/Android/jni/MainAndroid.cpp:419
+#: Source/Android/jni/MainAndroid.cpp:411
+#: Source/Android/jni/MainAndroid.cpp:426
 msgid "JIT is not active"
 msgstr "JIT 未激活"
 
-#: Source/Android/jni/MainAndroid.cpp:429
+#: Source/Android/jni/MainAndroid.cpp:436
 #, c++-format
 msgid "Failed to open \"{0}\" for writing."
 msgstr "打开 “{0}” 进行写入失败。"
 
-#: Source/Android/jni/MainAndroid.cpp:435
+#: Source/Android/jni/MainAndroid.cpp:442
 #, c++-format
 msgid "Wrote to \"{0}\"."
 msgstr "已写入 “{0}”。"
@@ -83,7 +83,7 @@ msgid ""
 "opened by another program."
 msgstr "文件 {0} 无法以写入形式打开。请检查该文件是否已经被另一程序打开。"
 
-#: Source/Core/Common/ChunkFile.h:318
+#: Source/Core/Common/ChunkFile.h:326
 msgid ""
 "Error: After \"{0}\", found {1} ({2:#x}) instead of save marker {3} "
 "({4:#x}). Aborting savestate load..."
@@ -110,7 +110,7 @@ msgstr "信息"
 #: Source/Core/Common/MsgHandler.cpp:58
 #: Source/Core/DolphinQt/ConvertDialog.cpp:440
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:658
-#: Source/Core/DolphinQt/MainWindow.cpp:1867
+#: Source/Core/DolphinQt/MainWindow.cpp:1855
 msgid "Question"
 msgstr "询问"
 
@@ -120,10 +120,10 @@ msgstr "询问"
 #: Source/Core/DolphinQt/Config/LogConfigWidget.cpp:47
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:377
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:393
-#: Source/Core/DolphinQt/MainWindow.cpp:1191
-#: Source/Core/DolphinQt/MainWindow.cpp:1198
+#: Source/Core/DolphinQt/MainWindow.cpp:1189
+#: Source/Core/DolphinQt/MainWindow.cpp:1196
 #: Source/Core/DolphinQt/MenuBar.cpp:1747
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:468
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:470
 msgid "Warning"
 msgstr "警告"
 
@@ -309,7 +309,7 @@ msgstr "所选控制器预设不存在"
 msgid "No Audio Output"
 msgstr "无音频输出"
 
-#: Source/Core/Core/Config/MainSettings.h:24
+#: Source/Core/Core/Config/MainSettings.h:22
 msgid "WASAPI (Exclusive Mode)"
 msgstr "WASAPI （独占模式）"
 
@@ -410,7 +410,7 @@ msgstr ""
 "当前: 内存 1 {0:08X} ({1} MiB)，内存 2 {2:08X} ({3} MiB)\n"
 "差异: 内存 1 {4:08X} ({5} MiB)，内存 2 {6:08X} ({7} MiB)"
 
-#: Source/Core/Core/FifoPlayer/FifoPlayer.cpp:241
+#: Source/Core/Core/FifoPlayer/FifoPlayer.cpp:243
 msgid "Cannot SingleStep the FIFO. Use Frame Advance instead."
 msgstr "无法单步执行 FIFO，使用帧步进代替。"
 
@@ -496,7 +496,7 @@ msgid "Increase"
 msgstr "增加"
 
 #: Source/Core/Core/FreeLookManager.cpp:98
-#: Source/Core/Core/HotkeyManager.cpp:30 Source/Core/Core/HotkeyManager.cpp:189
+#: Source/Core/Core/HotkeyManager.cpp:30 Source/Core/Core/HotkeyManager.cpp:192
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:181
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:195
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:215
@@ -509,7 +509,7 @@ msgstr "重置"
 #: Source/Core/DolphinQt/Config/Graphics/GeneralWidget.cpp:108
 #: Source/Core/DolphinQt/Config/Graphics/HacksWidget.cpp:97
 #: Source/Core/DolphinQt/Config/Mapping/FreeLookGeneral.cpp:29
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:227
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:229
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:355
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:430
 msgid "Other"
@@ -550,7 +550,7 @@ msgid "FreeLook"
 msgstr "自由视点"
 
 #: Source/Core/Core/HotkeyManager.cpp:24
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:364
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:363
 #: Source/Core/DolphinQt/ToolBar.cpp:115
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:714
 msgid "Open"
@@ -578,522 +578,528 @@ msgstr "切换暂停"
 msgid "Stop"
 msgstr "停止"
 
-#: Source/Core/Core/HotkeyManager.cpp:31
+#: Source/Core/Core/HotkeyManager.cpp:32
+msgid "Emulation Menu"
+msgstr ""
+
+#: Source/Core/Core/HotkeyManager.cpp:34
 msgid "Toggle Fullscreen"
 msgstr "切换全屏"
 
-#: Source/Core/Core/HotkeyManager.cpp:32 Source/Core/DolphinQt/MenuBar.cpp:396
+#: Source/Core/Core/HotkeyManager.cpp:35 Source/Core/DolphinQt/MenuBar.cpp:396
 msgid "Take Screenshot"
 msgstr "屏幕截图"
 
-#: Source/Core/Core/HotkeyManager.cpp:33
+#: Source/Core/Core/HotkeyManager.cpp:36
 msgid "Exit"
 msgstr "退出"
 
-#: Source/Core/Core/HotkeyManager.cpp:34
+#: Source/Core/Core/HotkeyManager.cpp:37
 msgid "Unlock Cursor"
 msgstr "解锁光标"
 
-#: Source/Core/Core/HotkeyManager.cpp:35
+#: Source/Core/Core/HotkeyManager.cpp:38
 msgid "Center Mouse"
 msgstr "鼠标中键"
 
-#: Source/Core/Core/HotkeyManager.cpp:36
+#: Source/Core/Core/HotkeyManager.cpp:39
 msgid "Activate NetPlay Chat"
 msgstr "激活联机聊天"
 
-#: Source/Core/Core/HotkeyManager.cpp:37
+#: Source/Core/Core/HotkeyManager.cpp:40
 msgid "Control NetPlay Golf Mode"
 msgstr "控制联机高尔夫模式"
 
-#: Source/Core/Core/HotkeyManager.cpp:39
+#: Source/Core/Core/HotkeyManager.cpp:42
 msgid "Open Achievements"
 msgstr "打开成就"
 
-#: Source/Core/Core/HotkeyManager.cpp:42 Source/Core/Core/HotkeyManager.cpp:191
+#: Source/Core/Core/HotkeyManager.cpp:45 Source/Core/Core/HotkeyManager.cpp:194
 msgid "Volume Down"
 msgstr "减小音量"
 
-#: Source/Core/Core/HotkeyManager.cpp:43 Source/Core/Core/HotkeyManager.cpp:192
+#: Source/Core/Core/HotkeyManager.cpp:46 Source/Core/Core/HotkeyManager.cpp:195
 msgid "Volume Up"
 msgstr "增大音量"
 
-#: Source/Core/Core/HotkeyManager.cpp:44 Source/Core/Core/HotkeyManager.cpp:193
+#: Source/Core/Core/HotkeyManager.cpp:47 Source/Core/Core/HotkeyManager.cpp:196
 msgid "Volume Toggle Mute"
 msgstr "静音切换"
 
-#: Source/Core/Core/HotkeyManager.cpp:46
+#: Source/Core/Core/HotkeyManager.cpp:49
 msgid "Decrease Emulation Speed"
 msgstr "减小模拟速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:47
+#: Source/Core/Core/HotkeyManager.cpp:50
 msgid "Increase Emulation Speed"
 msgstr "增加模拟速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:48
+#: Source/Core/Core/HotkeyManager.cpp:51
 msgid "Disable Emulation Speed Limit"
 msgstr "禁用模拟速度限制"
 
-#: Source/Core/Core/HotkeyManager.cpp:50 Source/Core/Core/HotkeyManager.cpp:303
+#: Source/Core/Core/HotkeyManager.cpp:53 Source/Core/Core/HotkeyManager.cpp:306
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyTAS.cpp:21
 msgid "Frame Advance"
 msgstr "逐帧播放"
 
-#: Source/Core/Core/HotkeyManager.cpp:51
+#: Source/Core/Core/HotkeyManager.cpp:54
 msgid "Frame Advance Decrease Speed"
 msgstr "逐帧播放减小速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:52
+#: Source/Core/Core/HotkeyManager.cpp:55
 msgid "Frame Advance Increase Speed"
 msgstr "逐帧播放增加速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:53
+#: Source/Core/Core/HotkeyManager.cpp:56
 msgid "Frame Advance Reset Speed"
 msgstr "逐帧播放重置速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:55
+#: Source/Core/Core/HotkeyManager.cpp:58
 msgid "Start Recording"
 msgstr "开始录制"
 
-#: Source/Core/Core/HotkeyManager.cpp:56
+#: Source/Core/Core/HotkeyManager.cpp:59
 msgid "Play Recording"
 msgstr "播放录制"
 
-#: Source/Core/Core/HotkeyManager.cpp:57
+#: Source/Core/Core/HotkeyManager.cpp:60
 msgid "Export Recording"
 msgstr "导出录制"
 
-#: Source/Core/Core/HotkeyManager.cpp:58
+#: Source/Core/Core/HotkeyManager.cpp:61
 msgid "Read-Only Mode"
 msgstr "只读模式"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:62
+#: Source/Core/Core/HotkeyManager.cpp:65
 msgid "Step Into"
 msgstr "跳入"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:65 Source/Core/DolphinQt/ToolBar.cpp:105
+#: Source/Core/Core/HotkeyManager.cpp:68 Source/Core/DolphinQt/ToolBar.cpp:105
 msgid "Step Over"
 msgstr "单步跳过"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:68 Source/Core/DolphinQt/ToolBar.cpp:108
+#: Source/Core/Core/HotkeyManager.cpp:71 Source/Core/DolphinQt/ToolBar.cpp:108
 msgid "Step Out"
 msgstr "单步跳出"
 
-#: Source/Core/Core/HotkeyManager.cpp:69 Source/Core/DolphinQt/ToolBar.cpp:109
+#: Source/Core/Core/HotkeyManager.cpp:72 Source/Core/DolphinQt/ToolBar.cpp:109
 msgid "Skip"
 msgstr "跳过"
 
 #. i18n: Here, PC is an acronym for program counter, not personal computer.
-#: Source/Core/Core/HotkeyManager.cpp:72 Source/Core/DolphinQt/ToolBar.cpp:111
+#: Source/Core/Core/HotkeyManager.cpp:75 Source/Core/DolphinQt/ToolBar.cpp:111
 msgid "Show PC"
 msgstr "显示 PC"
 
 #. i18n: Here, PC is an acronym for program counter, not personal computer.
-#: Source/Core/Core/HotkeyManager.cpp:74 Source/Core/DolphinQt/ToolBar.cpp:113
+#: Source/Core/Core/HotkeyManager.cpp:77 Source/Core/DolphinQt/ToolBar.cpp:113
 msgid "Set PC"
 msgstr "设置 PC"
 
-#: Source/Core/Core/HotkeyManager.cpp:76
+#: Source/Core/Core/HotkeyManager.cpp:79
 #: Source/Core/DolphinQt/Debugger/MemoryViewWidget.cpp:1238
 msgid "Toggle Breakpoint"
 msgstr "切换断点"
 
-#: Source/Core/Core/HotkeyManager.cpp:77
+#: Source/Core/Core/HotkeyManager.cpp:80
 msgid "Add a Breakpoint"
 msgstr "添加一个断点"
 
-#: Source/Core/Core/HotkeyManager.cpp:78
+#: Source/Core/Core/HotkeyManager.cpp:81
 msgid "Add a Memory Breakpoint"
 msgstr "添加内存断点"
 
-#: Source/Core/Core/HotkeyManager.cpp:80
+#: Source/Core/Core/HotkeyManager.cpp:83
 msgid "Press Sync Button"
 msgstr "按下同步按钮"
 
-#: Source/Core/Core/HotkeyManager.cpp:81
+#: Source/Core/Core/HotkeyManager.cpp:84
 msgid "Connect Wii Remote 1"
 msgstr "连接 Wii 遥控器 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:82
+#: Source/Core/Core/HotkeyManager.cpp:85
 msgid "Connect Wii Remote 2"
 msgstr "连接 Wii 遥控器 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:83
+#: Source/Core/Core/HotkeyManager.cpp:86
 msgid "Connect Wii Remote 3"
 msgstr "连接 Wii 遥控器 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:84
+#: Source/Core/Core/HotkeyManager.cpp:87
 msgid "Connect Wii Remote 4"
 msgstr "连接 Wii 遥控器 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:85
+#: Source/Core/Core/HotkeyManager.cpp:88
 msgid "Connect Balance Board"
 msgstr "连接平衡板"
 
-#: Source/Core/Core/HotkeyManager.cpp:86
+#: Source/Core/Core/HotkeyManager.cpp:89
 msgid "Toggle SD Card"
 msgstr "切换 SD 卡"
 
-#: Source/Core/Core/HotkeyManager.cpp:87
+#: Source/Core/Core/HotkeyManager.cpp:90
 msgid "Toggle USB Keyboard"
 msgstr "切换 USB 键盘"
 
-#: Source/Core/Core/HotkeyManager.cpp:88
+#: Source/Core/Core/HotkeyManager.cpp:91
 msgid "Toggle Wii Speak Mute"
 msgstr "切换 Wii 语音静音"
-
-#: Source/Core/Core/HotkeyManager.cpp:90 Source/Core/Core/HotkeyManager.cpp:94
-#: Source/Core/Core/HotkeyManager.cpp:98 Source/Core/Core/HotkeyManager.cpp:102
-msgid "Next Profile"
-msgstr "下一个预设"
-
-#: Source/Core/Core/HotkeyManager.cpp:91 Source/Core/Core/HotkeyManager.cpp:95
-#: Source/Core/Core/HotkeyManager.cpp:99 Source/Core/Core/HotkeyManager.cpp:103
-msgid "Previous Profile"
-msgstr "上一个预设"
-
-#: Source/Core/Core/HotkeyManager.cpp:92 Source/Core/Core/HotkeyManager.cpp:96
-#: Source/Core/Core/HotkeyManager.cpp:100
-#: Source/Core/Core/HotkeyManager.cpp:104
-msgid "Next Game Profile"
-msgstr "下一个游戏预设"
 
 #: Source/Core/Core/HotkeyManager.cpp:93 Source/Core/Core/HotkeyManager.cpp:97
 #: Source/Core/Core/HotkeyManager.cpp:101
 #: Source/Core/Core/HotkeyManager.cpp:105
+msgid "Next Profile"
+msgstr "下一个预设"
+
+#: Source/Core/Core/HotkeyManager.cpp:94 Source/Core/Core/HotkeyManager.cpp:98
+#: Source/Core/Core/HotkeyManager.cpp:102
+#: Source/Core/Core/HotkeyManager.cpp:106
+msgid "Previous Profile"
+msgstr "上一个预设"
+
+#: Source/Core/Core/HotkeyManager.cpp:95 Source/Core/Core/HotkeyManager.cpp:99
+#: Source/Core/Core/HotkeyManager.cpp:103
+#: Source/Core/Core/HotkeyManager.cpp:107
+msgid "Next Game Profile"
+msgstr "下一个游戏预设"
+
+#: Source/Core/Core/HotkeyManager.cpp:96 Source/Core/Core/HotkeyManager.cpp:100
+#: Source/Core/Core/HotkeyManager.cpp:104
+#: Source/Core/Core/HotkeyManager.cpp:108
 msgid "Previous Game Profile"
 msgstr "上一个游戏预设"
 
-#: Source/Core/Core/HotkeyManager.cpp:107
+#: Source/Core/Core/HotkeyManager.cpp:110
 msgid "Toggle Aspect Ratio Crop"
 msgstr "切换宽高比裁切"
 
-#: Source/Core/Core/HotkeyManager.cpp:108
+#: Source/Core/Core/HotkeyManager.cpp:111
 msgid "Toggle Custom Crop"
 msgstr "切换自定义裁切"
 
-#: Source/Core/Core/HotkeyManager.cpp:109
+#: Source/Core/Core/HotkeyManager.cpp:112
 msgid "Toggle Aspect Ratio"
 msgstr "切换宽高比"
 
-#: Source/Core/Core/HotkeyManager.cpp:110
+#: Source/Core/Core/HotkeyManager.cpp:113
 msgid "Toggle Skip EFB Access"
 msgstr "切换跳过 EFB 访问"
 
-#: Source/Core/Core/HotkeyManager.cpp:111
+#: Source/Core/Core/HotkeyManager.cpp:114
 msgid "Toggle EFB Copies"
 msgstr "切换 EFB 副本"
 
-#: Source/Core/Core/HotkeyManager.cpp:112
+#: Source/Core/Core/HotkeyManager.cpp:115
 msgid "Toggle XFB Copies"
 msgstr "切换 XFB 副本"
 
-#: Source/Core/Core/HotkeyManager.cpp:113
+#: Source/Core/Core/HotkeyManager.cpp:116
 msgid "Toggle XFB Immediate Mode"
 msgstr "切换 XFB 立即模式"
 
-#: Source/Core/Core/HotkeyManager.cpp:114
+#: Source/Core/Core/HotkeyManager.cpp:117
 msgid "Toggle Fog"
 msgstr "切换雾"
 
-#: Source/Core/Core/HotkeyManager.cpp:115
+#: Source/Core/Core/HotkeyManager.cpp:118
 msgid "Toggle Texture Dumping"
 msgstr "切换纹理转储"
 
-#: Source/Core/Core/HotkeyManager.cpp:116
+#: Source/Core/Core/HotkeyManager.cpp:119
 msgid "Toggle Custom Textures"
 msgstr "切换自定义纹理"
 
 #. i18n: IR stands for internal resolution
-#: Source/Core/Core/HotkeyManager.cpp:119
+#: Source/Core/Core/HotkeyManager.cpp:122
 msgid "Increase IR"
 msgstr "增加内部分辨率"
 
 #. i18n: IR stands for internal resolution
-#: Source/Core/Core/HotkeyManager.cpp:121
+#: Source/Core/Core/HotkeyManager.cpp:124
 msgid "Decrease IR"
 msgstr "减小内部分辨率"
 
-#: Source/Core/Core/HotkeyManager.cpp:123
+#: Source/Core/Core/HotkeyManager.cpp:126
 msgid "Freelook Toggle"
 msgstr "自由视点切换"
 
-#: Source/Core/Core/HotkeyManager.cpp:125
+#: Source/Core/Core/HotkeyManager.cpp:128
 msgid "Toggle 3D Side-by-Side"
 msgstr "切换左右 3D"
 
-#: Source/Core/Core/HotkeyManager.cpp:126
+#: Source/Core/Core/HotkeyManager.cpp:129
 msgid "Toggle 3D Top-Bottom"
 msgstr "切换上下 3D"
 
-#: Source/Core/Core/HotkeyManager.cpp:127
+#: Source/Core/Core/HotkeyManager.cpp:130
 msgid "Toggle 3D Anaglyph"
 msgstr "切换色差 3D"
 
-#: Source/Core/Core/HotkeyManager.cpp:128
+#: Source/Core/Core/HotkeyManager.cpp:131
 msgid "Decrease Depth"
 msgstr "减小深度"
 
-#: Source/Core/Core/HotkeyManager.cpp:129
+#: Source/Core/Core/HotkeyManager.cpp:132
 msgid "Increase Depth"
 msgstr "增加深度"
 
-#: Source/Core/Core/HotkeyManager.cpp:130
+#: Source/Core/Core/HotkeyManager.cpp:133
 msgid "Decrease Convergence"
 msgstr "减小会聚"
 
-#: Source/Core/Core/HotkeyManager.cpp:131
+#: Source/Core/Core/HotkeyManager.cpp:134
 msgid "Increase Convergence"
 msgstr "增加会聚"
 
-#: Source/Core/Core/HotkeyManager.cpp:133
+#: Source/Core/Core/HotkeyManager.cpp:136
 msgid "Load State Slot 1"
 msgstr "载入状态 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:134
+#: Source/Core/Core/HotkeyManager.cpp:137
 msgid "Load State Slot 2"
 msgstr "载入状态 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:135
+#: Source/Core/Core/HotkeyManager.cpp:138
 msgid "Load State Slot 3"
 msgstr "载入状态 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:136
+#: Source/Core/Core/HotkeyManager.cpp:139
 msgid "Load State Slot 4"
 msgstr "载入状态 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:137
+#: Source/Core/Core/HotkeyManager.cpp:140
 msgid "Load State Slot 5"
 msgstr "载入状态 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:138
+#: Source/Core/Core/HotkeyManager.cpp:141
 msgid "Load State Slot 6"
 msgstr "载入状态 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:139
+#: Source/Core/Core/HotkeyManager.cpp:142
 msgid "Load State Slot 7"
 msgstr "载入状态 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:140
+#: Source/Core/Core/HotkeyManager.cpp:143
 msgid "Load State Slot 8"
 msgstr "载入状态 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:141
+#: Source/Core/Core/HotkeyManager.cpp:144
 msgid "Load State Slot 9"
 msgstr "载入状态 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:142
+#: Source/Core/Core/HotkeyManager.cpp:145
 msgid "Load State Slot 10"
 msgstr "载入状态 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:143
+#: Source/Core/Core/HotkeyManager.cpp:146
 msgid "Load from Selected Slot"
 msgstr "从选择的插槽中加载"
 
-#: Source/Core/Core/HotkeyManager.cpp:145
+#: Source/Core/Core/HotkeyManager.cpp:148
 msgid "Save State Slot 1"
 msgstr "保存状态 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:146
+#: Source/Core/Core/HotkeyManager.cpp:149
 msgid "Save State Slot 2"
 msgstr "保存状态 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:147
+#: Source/Core/Core/HotkeyManager.cpp:150
 msgid "Save State Slot 3"
 msgstr "保存状态 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:148
+#: Source/Core/Core/HotkeyManager.cpp:151
 msgid "Save State Slot 4"
 msgstr "保存状态 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:149
+#: Source/Core/Core/HotkeyManager.cpp:152
 msgid "Save State Slot 5"
 msgstr "保存状态 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:150
+#: Source/Core/Core/HotkeyManager.cpp:153
 msgid "Save State Slot 6"
 msgstr "保存状态 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:151
+#: Source/Core/Core/HotkeyManager.cpp:154
 msgid "Save State Slot 7"
 msgstr "保存状态 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:152
+#: Source/Core/Core/HotkeyManager.cpp:155
 msgid "Save State Slot 8"
 msgstr "保存状态 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:153
+#: Source/Core/Core/HotkeyManager.cpp:156
 msgid "Save State Slot 9"
 msgstr "保存状态 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:154
+#: Source/Core/Core/HotkeyManager.cpp:157
 msgid "Save State Slot 10"
 msgstr "保存状态 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:155
+#: Source/Core/Core/HotkeyManager.cpp:158
 msgid "Save to Selected Slot"
 msgstr "保存至所选插槽"
 
-#: Source/Core/Core/HotkeyManager.cpp:157
+#: Source/Core/Core/HotkeyManager.cpp:160
 msgid "Select State Slot 1"
 msgstr "选择状态 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:158
+#: Source/Core/Core/HotkeyManager.cpp:161
 msgid "Select State Slot 2"
 msgstr "选择状态 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:159
+#: Source/Core/Core/HotkeyManager.cpp:162
 msgid "Select State Slot 3"
 msgstr "选择状态 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:160
+#: Source/Core/Core/HotkeyManager.cpp:163
 msgid "Select State Slot 4"
 msgstr "选择状态 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:161
+#: Source/Core/Core/HotkeyManager.cpp:164
 msgid "Select State Slot 5"
 msgstr "选择状态 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:162
+#: Source/Core/Core/HotkeyManager.cpp:165
 msgid "Select State Slot 6"
 msgstr "选择状态 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:163
+#: Source/Core/Core/HotkeyManager.cpp:166
 msgid "Select State Slot 7"
 msgstr "选择状态 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:164
+#: Source/Core/Core/HotkeyManager.cpp:167
 msgid "Select State Slot 8"
 msgstr "选择状态 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:165
+#: Source/Core/Core/HotkeyManager.cpp:168
 msgid "Select State Slot 9"
 msgstr "选择状态 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:166
+#: Source/Core/Core/HotkeyManager.cpp:169
 msgid "Select State Slot 10"
 msgstr "选择状态 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:168
+#: Source/Core/Core/HotkeyManager.cpp:171
 msgid "Load State Last 1"
 msgstr "载入最近状态 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:169
+#: Source/Core/Core/HotkeyManager.cpp:172
 msgid "Load State Last 2"
 msgstr "载入最近状态 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:170
+#: Source/Core/Core/HotkeyManager.cpp:173
 msgid "Load State Last 3"
 msgstr "载入最近状态 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:171
+#: Source/Core/Core/HotkeyManager.cpp:174
 msgid "Load State Last 4"
 msgstr "载入最近状态 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:172
+#: Source/Core/Core/HotkeyManager.cpp:175
 msgid "Load State Last 5"
 msgstr "载入最近状态 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:173
+#: Source/Core/Core/HotkeyManager.cpp:176
 msgid "Load State Last 6"
 msgstr "载入最近状态 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:174
+#: Source/Core/Core/HotkeyManager.cpp:177
 msgid "Load State Last 7"
 msgstr "载入最近状态 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:175
+#: Source/Core/Core/HotkeyManager.cpp:178
 msgid "Load State Last 8"
 msgstr "载入最近状态 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:176
+#: Source/Core/Core/HotkeyManager.cpp:179
 msgid "Load State Last 9"
 msgstr "载入最近状态 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:177
+#: Source/Core/Core/HotkeyManager.cpp:180
 msgid "Load State Last 10"
 msgstr "载入最近状态 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:179
+#: Source/Core/Core/HotkeyManager.cpp:182
 msgid "Save Oldest State"
 msgstr "保存到最早状态存档"
 
-#: Source/Core/Core/HotkeyManager.cpp:180 Source/Core/DolphinQt/MenuBar.cpp:415
+#: Source/Core/Core/HotkeyManager.cpp:183 Source/Core/DolphinQt/MenuBar.cpp:415
 msgid "Undo Load State"
 msgstr "撤销载入状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:181 Source/Core/DolphinQt/MenuBar.cpp:432
+#: Source/Core/Core/HotkeyManager.cpp:184 Source/Core/DolphinQt/MenuBar.cpp:432
 msgid "Undo Save State"
 msgstr "撤销保存状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:182
-#: Source/Core/Core/HotkeyManager.cpp:321
+#: Source/Core/Core/HotkeyManager.cpp:185
+#: Source/Core/Core/HotkeyManager.cpp:324
 #: Source/Core/DolphinQt/GBAWidget.cpp:412
 msgid "Save State"
 msgstr "保存状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:183
-#: Source/Core/Core/HotkeyManager.cpp:320
+#: Source/Core/Core/HotkeyManager.cpp:186
+#: Source/Core/Core/HotkeyManager.cpp:323
 msgid "Load State"
 msgstr "载入状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:184
+#: Source/Core/Core/HotkeyManager.cpp:187
 msgid "Increase Selected State Slot"
 msgstr "增加选定的状态插槽"
 
-#: Source/Core/Core/HotkeyManager.cpp:185
+#: Source/Core/Core/HotkeyManager.cpp:188
 msgid "Decrease Selected State Slot"
 msgstr "减少选定的状态插槽"
 
-#: Source/Core/Core/HotkeyManager.cpp:187
+#: Source/Core/Core/HotkeyManager.cpp:190
 msgid "Load ROM"
 msgstr "载入 ROM"
 
-#: Source/Core/Core/HotkeyManager.cpp:188
+#: Source/Core/Core/HotkeyManager.cpp:191
 msgid "Unload ROM"
 msgstr "卸载 ROM"
 
-#: Source/Core/Core/HotkeyManager.cpp:194
+#: Source/Core/Core/HotkeyManager.cpp:197
 msgid "1x"
 msgstr "1x"
 
-#: Source/Core/Core/HotkeyManager.cpp:195
+#: Source/Core/Core/HotkeyManager.cpp:198
 msgid "2x"
 msgstr "2x"
 
-#: Source/Core/Core/HotkeyManager.cpp:196
+#: Source/Core/Core/HotkeyManager.cpp:199
 msgid "3x"
 msgstr "3x"
 
-#: Source/Core/Core/HotkeyManager.cpp:197
+#: Source/Core/Core/HotkeyManager.cpp:200
 msgid "4x"
 msgstr "4x"
 
-#: Source/Core/Core/HotkeyManager.cpp:199
+#: Source/Core/Core/HotkeyManager.cpp:202
 msgid "Show Skylanders Portal"
 msgstr "显示 Skylanders 传送门"
 
-#: Source/Core/Core/HotkeyManager.cpp:200
+#: Source/Core/Core/HotkeyManager.cpp:203
 msgid "Show Infinity Base"
 msgstr "显示 Infinity 底座"
 
-#: Source/Core/Core/HotkeyManager.cpp:211
+#: Source/Core/Core/HotkeyManager.cpp:214
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:261
 #: Source/Core/DolphinQt/Config/Mapping/WiimoteEmuGeneral.cpp:41
 msgid "Hotkeys"
 msgstr "热键"
 
-#: Source/Core/Core/HotkeyManager.cpp:297
-#: Source/Core/Core/HotkeyManager.cpp:299
+#: Source/Core/Core/HotkeyManager.cpp:300
+#: Source/Core/Core/HotkeyManager.cpp:302
 #: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:206
 #: Source/Core/DolphinQt/Config/Graphics/GraphicsPane.cpp:58
-#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:120
+#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:122
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:21
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:495
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:517
@@ -1102,116 +1108,116 @@ msgstr "热键"
 msgid "General"
 msgstr "常规"
 
-#: Source/Core/Core/HotkeyManager.cpp:301
+#: Source/Core/Core/HotkeyManager.cpp:304
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGBA.cpp:23
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:24
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:78
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:452
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:79
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:553
 msgid "Volume"
 msgstr "音量"
 
-#: Source/Core/Core/HotkeyManager.cpp:302
+#: Source/Core/Core/HotkeyManager.cpp:305
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:26
 msgid "Emulation Speed"
 msgstr "模拟速度"
 
-#: Source/Core/Core/HotkeyManager.cpp:304
+#: Source/Core/Core/HotkeyManager.cpp:307
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyTAS.cpp:23
 msgid "Movie"
 msgstr "影片"
 
-#: Source/Core/Core/HotkeyManager.cpp:305
+#: Source/Core/Core/HotkeyManager.cpp:308
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:21
 msgid "Stepping"
 msgstr "步进"
 
-#: Source/Core/Core/HotkeyManager.cpp:306
+#: Source/Core/Core/HotkeyManager.cpp:309
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:24
 msgid "Program Counter"
 msgstr "程序计数器"
 
-#: Source/Core/Core/HotkeyManager.cpp:307
+#: Source/Core/Core/HotkeyManager.cpp:310
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:26
 msgid "Breakpoint"
 msgstr "断点"
 
-#: Source/Core/Core/HotkeyManager.cpp:308
+#: Source/Core/Core/HotkeyManager.cpp:311
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyWii.cpp:20
 #: Source/Core/DolphinQt/Config/SettingsWindow.cpp:202
 msgid "Wii"
 msgstr "Wii"
 
-#: Source/Core/Core/HotkeyManager.cpp:309
+#: Source/Core/Core/HotkeyManager.cpp:312
 msgid "Controller Profile 1"
 msgstr "控制器预设 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:310
+#: Source/Core/Core/HotkeyManager.cpp:313
 msgid "Controller Profile 2"
 msgstr "控制器预设 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:311
+#: Source/Core/Core/HotkeyManager.cpp:314
 msgid "Controller Profile 3"
 msgstr "控制器预设 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:312
+#: Source/Core/Core/HotkeyManager.cpp:315
 msgid "Controller Profile 4"
 msgstr "控制器预设 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:313
+#: Source/Core/Core/HotkeyManager.cpp:316
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGraphics.cpp:20
 msgid "Graphics Toggles"
 msgstr "图形切换"
 
-#: Source/Core/Core/HotkeyManager.cpp:314
+#: Source/Core/Core/HotkeyManager.cpp:317
 #: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:571
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGraphics.cpp:27
 msgid "Internal Resolution"
 msgstr "内部分辨率"
 
-#: Source/Core/Core/HotkeyManager.cpp:315
+#: Source/Core/Core/HotkeyManager.cpp:318
 msgid "Freelook"
 msgstr "自由视点"
 
 #. i18n: Stereoscopic 3D
-#: Source/Core/Core/HotkeyManager.cpp:317
+#: Source/Core/Core/HotkeyManager.cpp:320
 #: Source/Core/DolphinQt/Config/Mapping/Hotkey3D.cpp:22
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:507
 msgid "3D"
 msgstr "3D"
 
 #. i18n: Stereoscopic 3D
-#: Source/Core/Core/HotkeyManager.cpp:319
+#: Source/Core/Core/HotkeyManager.cpp:322
 #: Source/Core/DolphinQt/Config/Mapping/Hotkey3D.cpp:25
 msgid "3D Depth"
 msgstr "3D 深度"
 
-#: Source/Core/Core/HotkeyManager.cpp:322
+#: Source/Core/Core/HotkeyManager.cpp:325
 msgid "Select State"
 msgstr "选择状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:323
+#: Source/Core/Core/HotkeyManager.cpp:326
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStatesOther.cpp:22
 msgid "Load Last State"
 msgstr "载入最近状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:324
+#: Source/Core/Core/HotkeyManager.cpp:327
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStatesOther.cpp:25
 msgid "Other State Hotkeys"
 msgstr "其他状态热键"
 
-#: Source/Core/Core/HotkeyManager.cpp:325
+#: Source/Core/Core/HotkeyManager.cpp:328
 msgid "GBA Core"
 msgstr "GBA 核心"
 
-#: Source/Core/Core/HotkeyManager.cpp:326
+#: Source/Core/Core/HotkeyManager.cpp:329
 msgid "GBA Volume"
 msgstr "GBA 音量"
 
-#: Source/Core/Core/HotkeyManager.cpp:327
+#: Source/Core/Core/HotkeyManager.cpp:330
 msgid "GBA Window Size"
 msgstr "GBA 窗口大小"
 
-#: Source/Core/Core/HotkeyManager.cpp:328
+#: Source/Core/Core/HotkeyManager.cpp:331
 msgid "USB Emulation Devices"
 msgstr "USB 模拟设备"
 
@@ -1239,33 +1245,33 @@ msgstr ""
 "\n"
 "DSP HLE: 未知 Ucode (CRC = {0:08x}) - 强制 AX."
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1490
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1832
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1500
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1842
 #, c++-format
 msgid "Unhandled Media Board Read: offset={0:08x} length={0:08x}"
 msgstr "未处理的媒体板读取: 偏移量={0:08x} 长度={0:08x}"
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2030
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2040
 #, c++-format
 msgid "Unhandled Media Board Command:{0:04x}"
 msgstr "未处理的媒体板命令:{0:04x}"
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2070
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2080
 #, c++-format
 msgid "Unhandled Media Board Write: offset={0:08x} length={0:08x}"
 msgstr "未处理的媒体板写入: 偏移量={0:08x} 长度={0:08x}"
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2265
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2275
 #, c++-format
 msgid "Unhandled Media Board Execute:{0:04x}"
 msgstr "未处理的媒体板执行:{0:04x}"
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2270
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2280
 #, c++-format
 msgid "Unhandled Media Board Command:{0:02x}"
 msgstr "未处理的媒体板命令:{0:02x}"
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2318
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2328
 #, c++-format
 msgid "Unknown game ID:{0:08x}, using default controls."
 msgstr "未知游戏 ID:{0:08x}，将使用默认控制。"
@@ -1360,7 +1366,7 @@ msgid "AD16"
 msgstr "AD16"
 
 #: Source/Core/Core/HW/EXI/EXI_Device.h:98 Source/Core/Core/HW/GCPadEmu.h:63
-#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:26
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:32
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:471
 msgid "Microphone"
 msgstr "麦克风"
@@ -1470,7 +1476,7 @@ msgstr "错误： GBA{0} 在 {1} 中加载存档失败"
 msgid "Pad"
 msgstr "手柄"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:38 Source/Core/Core/HW/GCPadEmu.h:57
+#: Source/Core/Core/HW/GBAPadEmu.h:53 Source/Core/Core/HW/GCPadEmu.h:57
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Classic.h:221
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Drums.cpp:72
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Guitar.cpp:80
@@ -1494,7 +1500,7 @@ msgstr "手柄"
 msgid "Buttons"
 msgstr "按键"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:39 Source/Core/Core/HW/GCPadEmu.h:60
+#: Source/Core/Core/HW/GBAPadEmu.h:54 Source/Core/Core/HW/GCPadEmu.h:60
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Classic.h:225
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.h:122
 #: Source/Core/DolphinQt/Config/Mapping/GBAPadEmu.cpp:23
@@ -1504,13 +1510,13 @@ msgstr "按键"
 msgid "D-Pad"
 msgstr "十字键"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:45
+#: Source/Core/Core/HW/GBAPadEmu.h:60
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Shinkansen.cpp:42
 msgid "SELECT"
 msgstr "选择"
 
 #. i18n: The START/PAUSE button on GameCube controllers
-#: Source/Core/Core/HW/GBAPadEmu.h:46 Source/Core/Core/HW/GCPadEmu.cpp:50
+#: Source/Core/Core/HW/GBAPadEmu.h:61 Source/Core/Core/HW/GCPadEmu.cpp:50
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Shinkansen.cpp:43
 msgid "START"
 msgstr "START"
@@ -1812,7 +1818,7 @@ msgstr "敲击力度"
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Drums.cpp:68
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:295
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:301
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:389
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:393
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/AnalogStick.cpp:93
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/ControlGroup.cpp:50
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/IMUCursor.cpp:43
@@ -2273,12 +2279,12 @@ msgstr ""
 "\n"
 "现在是否自动从 gitlab.com 下载？"
 
-#: Source/Core/Core/Movie.cpp:207
+#: Source/Core/Core/Movie.cpp:208
 #, c++-format
 msgid "The recorded game ({0}) is not the same as the selected game ({1})"
 msgstr "被录制的游戏 ({0}) 与所选游戏 ({1}) 不一致"
 
-#: Source/Core/Core/Movie.cpp:350
+#: Source/Core/Core/Movie.cpp:351
 #, c++-format
 msgid ""
 "The disc change to \"{0}\" could not be saved in the .dtm file.\n"
@@ -2287,11 +2293,11 @@ msgstr ""
 "光盘切换为 “{0}” 无法保存至 .dtm 文件中。\n"
 "光盘镜像的文件名不能超过 40 个字符。"
 
-#: Source/Core/Core/Movie.cpp:871
+#: Source/Core/Core/Movie.cpp:872
 msgid "Invalid recording file"
 msgstr "无效录制文件"
 
-#: Source/Core/Core/Movie.cpp:910
+#: Source/Core/Core/Movie.cpp:911
 #, c++-format
 msgid ""
 "Movie {0} indicates that it starts from a savestate, but {1} doesn't exist. "
@@ -2299,17 +2305,17 @@ msgid ""
 msgstr ""
 "影片 {0} 显示其从一个状态存档开始播放，但 {1} 不存在。电影可能无法同步！"
 
-#: Source/Core/Core/Movie.cpp:947
+#: Source/Core/Core/Movie.cpp:948
 #, c++-format
 msgid "Failed to read {0}"
 msgstr "读取 {0} 失败"
 
-#: Source/Core/Core/Movie.cpp:956
+#: Source/Core/Core/Movie.cpp:957
 #, c++-format
 msgid "Savestate movie {0} is corrupted, movie recording stopping..."
 msgstr "状态存档影片 {0} 被破坏，影片录制停止中..."
 
-#: Source/Core/Core/Movie.cpp:980
+#: Source/Core/Core/Movie.cpp:981
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie ends before the current frame in the "
@@ -2319,7 +2325,7 @@ msgstr ""
 "警告：您读取的存档影片已结束在存档的当前帧之前 (字节 {0} < {1}) (帧 {2} < "
 "{3})。您需要读取另一个存档方可继续。"
 
-#: Source/Core/Core/Movie.cpp:1005
+#: Source/Core/Core/Movie.cpp:1006
 #, c++-format
 msgid ""
 "Warning: You loaded a save that's after the end of the current movie. (byte "
@@ -2329,7 +2335,7 @@ msgstr ""
 "警告：您读取的存档在当前影片结束之后。(字节 {0} > {1}) (输入 {2} > {3}) 。您"
 "需要读取另一个存档方可继续，或关闭只读模式再读取此状态存档。"
 
-#: Source/Core/Core/Movie.cpp:1031
+#: Source/Core/Core/Movie.cpp:1032
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie mismatches on byte {0} ({1:#x}). You "
@@ -2339,7 +2345,7 @@ msgstr ""
 "警告：您读取的存档在 {0} ({1:#x}) 字节处与影片不匹配。您需要读取另一个存档方"
 "可继续，或关闭只读模式再读取此状态存档。否则将可能发生不同步。"
 
-#: Source/Core/Core/Movie.cpp:1047
+#: Source/Core/Core/Movie.cpp:1048
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie mismatches on frame {0}. You should "
@@ -2374,32 +2380,32 @@ msgstr ""
 "DLeft={32}, DRight={33}, L={34}, R={35}, LT={36}, RT={37}, AnalogX={38}, "
 "AnalogY={39}, CX={40}, CY={41}, Connected={42}"
 
-#: Source/Core/Core/Movie.cpp:1128
+#: Source/Core/Core/Movie.cpp:1129
 #, c++-format
 msgid "Premature movie end in PlayController. {0} + {1} > {2}"
 msgstr "在 PlayController 中提前结束影片。{0} + {1} > {2}"
 
-#: Source/Core/Core/Movie.cpp:1193
+#: Source/Core/Core/Movie.cpp:1194
 #, c++-format
 msgid "Change the disc to {0}"
 msgstr "切换光盘至 {0}"
 
-#: Source/Core/Core/Movie.cpp:1218
+#: Source/Core/Core/Movie.cpp:1219
 #, c++-format
 msgid "Premature movie end in PlayWiimote. {0} + 1 > {1}"
 msgstr "在 PlayWiimote 中提前结束影片。{0} + 1 > {1}"
 
-#: Source/Core/Core/Movie.cpp:1229
+#: Source/Core/Core/Movie.cpp:1230
 #, c++-format
 msgid "Invalid serialized length:{0} in PlayWiimote. byte:{1}"
 msgstr "PlayWiimote 中的序列化长度:{0} 无效。字节:{1}"
 
-#: Source/Core/Core/Movie.cpp:1238
+#: Source/Core/Core/Movie.cpp:1239
 #, c++-format
 msgid "Premature movie end in PlayWiimote. {0} + {1} > {2}"
 msgstr "在 PlayWiimote 中提前结束影片。{0} + {1} > {2}"
 
-#: Source/Core/Core/Movie.cpp:1247
+#: Source/Core/Core/Movie.cpp:1248
 #, c++-format
 msgid "Aborting playback. Error in DeserializeDesiredState. byte:{0}{1}"
 msgstr "中止回放。DeserializeDesiredState 中存在错误。字节:{0}{1}"
@@ -2450,103 +2456,103 @@ msgstr "服务器发送了一个未知错误消息。"
 msgid "Unknown message received with id : {0}"
 msgstr "收到未知的消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1037
+#: Source/Core/Core/NetPlayClient.cpp:1042
 #, c++-format
 msgid "Unknown SYNC_SAVE_DATA message received with id: {0}"
 msgstr "收到未知的 同步_存档_数据 消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1052
+#: Source/Core/Core/NetPlayClient.cpp:1057
 msgid "Synchronizing save data..."
 msgstr "正在同步存档数据..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1084
+#: Source/Core/Core/NetPlayClient.cpp:1089
 msgid "Failed to delete NetPlay memory card. Verify your write permissions."
 msgstr "删除联机存储卡失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1108
+#: Source/Core/Core/NetPlayClient.cpp:1113
 msgid "Failed to reset NetPlay GCI folder. Verify your write permissions."
 msgstr "重置联机 GCI 文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1139
+#: Source/Core/Core/NetPlayClient.cpp:1144
 msgid "Failed to reset NetPlay NAND folder. Verify your write permissions."
 msgstr "重置联机 NAND 文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1145
+#: Source/Core/Core/NetPlayClient.cpp:1150
 msgid "Failed to reset NetPlay redirect folder. Verify your write permissions."
 msgstr "重置联机重定向文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1175
+#: Source/Core/Core/NetPlayClient.cpp:1180
 msgid "Failed to write Mii data."
 msgstr "写入 Mii 数据失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1260
+#: Source/Core/Core/NetPlayClient.cpp:1271
 msgid "Failed to write Wii save."
 msgstr "写入 Wii 存档失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1273
+#: Source/Core/Core/NetPlayClient.cpp:1284
 msgid "Failed to write redirected save."
 msgstr "写入重定向存档失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1294
+#: Source/Core/Core/NetPlayClient.cpp:1305
 #, c++-format
 msgid ""
 "Failed to delete NetPlay GBA{0} save file. Verify your write permissions."
 msgstr "删除联机 GBA{0} 存档文件失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1336
+#: Source/Core/Core/NetPlayClient.cpp:1347
 #, c++-format
 msgid "Unknown SYNC_CODES message received with id: {0}"
 msgstr "收到未知的 同步_代码 消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1369
+#: Source/Core/Core/NetPlayClient.cpp:1380
 msgid "Synchronizing Gecko codes..."
 msgstr "正在同步 Gecko 代码..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1436
+#: Source/Core/Core/NetPlayClient.cpp:1447
 msgid "Synchronizing AR codes..."
 msgstr "正在同步 AR 代码..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1596
+#: Source/Core/Core/NetPlayClient.cpp:1607
 msgid "Quality of Service (QoS) was successfully enabled."
 msgstr "已成功启用服务质量 (QoS)。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1600
+#: Source/Core/Core/NetPlayClient.cpp:1611
 msgid "Quality of Service (QoS) couldn't be enabled."
 msgstr "无法启用服务质量 (QoS)。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1750
+#: Source/Core/Core/NetPlayClient.cpp:1761
 msgid "Game is already running!"
 msgstr "游戏已经运行!"
 
-#: Source/Core/Core/NetPlayClient.cpp:1818
+#: Source/Core/Core/NetPlayClient.cpp:1829
 msgid "Data received!"
 msgstr "数据已接收！"
 
-#: Source/Core/Core/NetPlayClient.cpp:1819
+#: Source/Core/Core/NetPlayClient.cpp:1830
 msgid "Error processing data."
 msgstr "处理数据时出错。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1847
+#: Source/Core/Core/NetPlayClient.cpp:1858
 msgid "Error processing codes."
 msgstr "处理代码时出错。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1860
+#: Source/Core/Core/NetPlayClient.cpp:1871
 msgid "Codes received!"
 msgstr "代码已接收！"
 
-#: Source/Core/Core/NetPlayClient.cpp:1928
+#: Source/Core/Core/NetPlayClient.cpp:1939
 msgid "Traversal server timed out connecting to the host"
 msgstr "穿透服务器与主机连接超时"
 
-#: Source/Core/Core/NetPlayClient.cpp:1931
+#: Source/Core/Core/NetPlayClient.cpp:1942
 msgid "Server rejected traversal attempt"
 msgstr "穿透尝试被服务器拒绝"
 
-#: Source/Core/Core/NetPlayClient.cpp:1934
+#: Source/Core/Core/NetPlayClient.cpp:1945
 msgid "Invalid host"
 msgstr "无效主机"
 
-#: Source/Core/Core/NetPlayClient.cpp:1937
+#: Source/Core/Core/NetPlayClient.cpp:1948
 #, c++-format
 msgid "Unknown error {0:x}"
 msgstr "未知错误 {0:x}"
@@ -2633,8 +2639,8 @@ msgstr "收到未知的消息，ID：{0} 来自玩家：{1} 剔除玩家！"
 #: Source/Core/Core/NetPlayServer.cpp:1364
 #: Source/Core/Core/NetPlayServer.cpp:1743
 #: Source/Core/Core/NetPlayServer.cpp:2071
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:485
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:882
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:487
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:884
 msgid "Selected game doesn't exist in game list!"
 msgstr "所选游戏在游戏列表中不存在！"
 
@@ -2650,9 +2656,9 @@ msgstr "同步存档数据时出错！"
 msgid "Error synchronizing cheat codes!"
 msgstr "同步保存金手指代码时出错！"
 
-#: Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp:337
-#: Source/Core/Core/PowerPC/Jit64/Jit.cpp:887
-#: Source/Core/Core/PowerPC/JitArm64/Jit.cpp:1079
+#: Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp:343
+#: Source/Core/Core/PowerPC/Jit64/Jit.cpp:909
+#: Source/Core/Core/PowerPC/JitArm64/Jit.cpp:1091
 msgid ""
 "JIT failed to find code space after a cache clear. This should never happen. "
 "Please report this incident on the bug tracker. Dolphin will now exit."
@@ -2660,7 +2666,7 @@ msgstr ""
 "清除缓存后，JIT 无法找到代码空间。这应该从不会出现。请在错误跟踪器中上报此事"
 "件。 Dolphin 即将退出。"
 
-#: Source/Core/Core/PowerPC/MMU.cpp:1219
+#: Source/Core/Core/PowerPC/MMU.cpp:1229
 #, c++-format
 msgid ""
 "Invalid write to {0:#010x}, PC = {1:#010x}.\n"
@@ -2672,7 +2678,7 @@ msgstr ""
 "\n"
 "在真实硬件上游戏可能已崩溃。在高级设置中启用 MMU 以准确模拟游戏崩溃。"
 
-#: Source/Core/Core/PowerPC/MMU.cpp:1226
+#: Source/Core/Core/PowerPC/MMU.cpp:1236
 #, c++-format
 msgid ""
 "Invalid read from {0:#010x}, PC = {1:#010x}.\n"
@@ -2684,11 +2690,11 @@ msgstr ""
 "\n"
 "在真实硬件上游戏可能已崩溃。在高级设置中启用 MMU 以准确模拟游戏崩溃。"
 
-#: Source/Core/Core/State.cpp:344
+#: Source/Core/Core/State.cpp:347
 msgid "Internal LZ4 Error - compression failed"
 msgstr "内部 LZ4 错误 - 压缩失败"
 
-#: Source/Core/Core/State.cpp:521
+#: Source/Core/Core/State.cpp:524
 #, c++-format
 msgid ""
 "Internal LZO Error - decompression failed ({0}) ({1}) \n"
@@ -2697,24 +2703,24 @@ msgstr ""
 "内部 LZO 错误 - 解压失败 ({0}) ({1}) \n"
 "无法检索过时的状态存档版本信息。"
 
-#: Source/Core/Core/State.cpp:534
+#: Source/Core/Core/State.cpp:537
 #, c++-format
 msgid ""
 "Internal LZO Error - failed to parse decompressed version cookie and version "
 "string length ({0})"
 msgstr "内部 LZO 错误 - 无法解析解压缩的版本 cookie 和版本字符串长度 ({0})"
 
-#: Source/Core/Core/State.cpp:549
+#: Source/Core/Core/State.cpp:552
 #, c++-format
 msgid ""
 "Internal LZO Error - failed to parse decompressed version string ({0} / {1})"
 msgstr "内部 LZO 错误 - 无法解析解压缩的版本字符串 ({0} / {1})"
 
-#: Source/Core/Core/State.cpp:617
+#: Source/Core/Core/State.cpp:620
 msgid "Empty"
 msgstr "空"
 
-#: Source/Core/Core/State.cpp:621 Source/Core/DiscIO/Enums.cpp:62
+#: Source/Core/Core/State.cpp:624 Source/Core/DiscIO/Enums.cpp:62
 #: Source/Core/DiscIO/Enums.cpp:106 Source/Core/DiscIO/Enums.cpp:132
 #: Source/Core/DolphinQt/Config/InfoWidget.cpp:87
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:48
@@ -2722,30 +2728,30 @@ msgstr "空"
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:129
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:133
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:354
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:748
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:750
 msgid "Unknown"
 msgstr "未知"
 
-#: Source/Core/Core/State.cpp:655
+#: Source/Core/Core/State.cpp:658
 #, c++-format
 msgid "Internal LZ4 Error - Tried decompressing {0} bytes"
 msgstr "内部 LZ4 错误 - 已尝试解压缩 {0} 字节"
 
-#: Source/Core/Core/State.cpp:675
+#: Source/Core/Core/State.cpp:678
 #, c++-format
 msgid "Internal LZ4 Error - decompression failed ({0}, {1}, {2})"
 msgstr "内部 LZ4 错误 - 解压失败 ({0}, {1}, {2})"
 
-#: Source/Core/Core/State.cpp:689
+#: Source/Core/Core/State.cpp:692
 #, c++-format
 msgid "Internal LZ4 Error - payload size mismatch ({0} / {1}))"
 msgstr "内部 LZ4 错误 - 有效载荷大小不匹配 ({0} / {1}))"
 
-#: Source/Core/Core/State.cpp:964
+#: Source/Core/Core/State.cpp:1006
 msgid "There is nothing to undo!"
 msgstr "没有需要撤销的操作。"
 
-#: Source/Core/Core/State.cpp:980
+#: Source/Core/Core/State.cpp:1022
 msgid "No undo.dtm found, aborting undo load state to prevent movie desyncs"
 msgstr "未找到 undo.dtm 文件，为防止影片出现不同步撤销载入状态操作被取消。"
 
@@ -2949,22 +2955,22 @@ msgid "Korean"
 msgstr "韩语"
 
 #: Source/Core/DiscIO/Enums.cpp:120
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:222
 msgid "NTSC-J"
 msgstr "NTSC-J"
 
 #: Source/Core/DiscIO/Enums.cpp:123
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:223
 msgid "NTSC-U"
 msgstr "NTSC-U"
 
 #: Source/Core/DiscIO/Enums.cpp:126
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:224
 msgid "PAL"
 msgstr "PAL"
 
 #: Source/Core/DiscIO/Enums.cpp:129
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:225
 msgid "NTSC-K"
 msgstr "NTSC-K"
 
@@ -2985,16 +2991,16 @@ msgstr "此文件未包含有效的 Wii 文件系统。"
 msgid "Unable to write to file {0}"
 msgstr "无法写入文件 {0}"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:106
+#: Source/Core/DiscIO/VolumeVerifier.cpp:105
 msgid "Failed to connect to Redump.info"
 msgstr "连接 Redump.info 失败"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:213
-#: Source/Core/DiscIO/VolumeVerifier.cpp:312
+#: Source/Core/DiscIO/VolumeVerifier.cpp:212
+#: Source/Core/DiscIO/VolumeVerifier.cpp:311
 msgid "Failed to parse Redump.info data"
 msgstr "解析 Redump.info 数据失败"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:308
+#: Source/Core/DiscIO/VolumeVerifier.cpp:307
 #, c++-format
 msgid ""
 "Serial and/or version data is missing from {0}\n"
@@ -3006,39 +3012,39 @@ msgstr ""
 "下载时请在 dat 文件网址后附加 “{0}”（不带引号）\n"
 "例如：{2}"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:338
+#: Source/Core/DiscIO/VolumeVerifier.cpp:337
 msgid "Good dump"
 msgstr "正确的转储"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:348
+#: Source/Core/DiscIO/VolumeVerifier.cpp:347
 msgid "Bad dump"
 msgstr "错误的转储"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:350
+#: Source/Core/DiscIO/VolumeVerifier.cpp:349
 msgid "Unknown disc"
 msgstr "未知光盘"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:425
+#: Source/Core/DiscIO/VolumeVerifier.cpp:424
 msgid "The filesystem is invalid or could not be read."
 msgstr "文件系统无效或无法读取。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:439
+#: Source/Core/DiscIO/VolumeVerifier.cpp:438
 msgid "There are too many partitions in the first partition table."
 msgstr "第一个分区表中的分区太多。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:451
+#: Source/Core/DiscIO/VolumeVerifier.cpp:450
 msgid "The update partition is missing."
 msgstr "缺少更新分区。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:455
+#: Source/Core/DiscIO/VolumeVerifier.cpp:454
 msgid "The data partition is missing."
 msgstr "缺少数据分区。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:459
+#: Source/Core/DiscIO/VolumeVerifier.cpp:458
 msgid "The channel partition is missing."
 msgstr "缺少通道分区。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:463
+#: Source/Core/DiscIO/VolumeVerifier.cpp:462
 msgid "The install partition is missing."
 msgstr "缺少安装分区。"
 
@@ -3048,15 +3054,15 @@ msgstr "缺少安装分区。"
 #. (French), Clásicos (Spanish), Capolavori (Italian), 클래식 게임 체험판 (Korean).
 #. If your language is not one of the languages above, consider leaving the string untranslated
 #. so that people will recognize it as the name of the game mode.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:474
+#: Source/Core/DiscIO/VolumeVerifier.cpp:473
 msgid "The Masterpiece partitions are missing."
 msgstr "缺少杰作分区。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:482
+#: Source/Core/DiscIO/VolumeVerifier.cpp:481
 msgid "The update partition is not at its normal position."
 msgstr "更新分区未处于正常位置。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:491
+#: Source/Core/DiscIO/VolumeVerifier.cpp:490
 msgid ""
 "The data partition is not at its normal position. This will affect the "
 "emulated loading times. You will be unable to share input recordings and use "
@@ -3065,54 +3071,54 @@ msgstr ""
 "数据分区不在正常位置。这会影响模拟的加载时间。你将无法与正在使用正确转储的其"
 "他人共享输入录制和使用联机功能。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:513
+#: Source/Core/DiscIO/VolumeVerifier.cpp:512
 msgid "The type of a partition could not be read."
 msgstr "无法读取的分区类型。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:529
+#: Source/Core/DiscIO/VolumeVerifier.cpp:528
 #, c++-format
 msgid "The {0} partition is not properly aligned."
 msgstr "分区 {0} 未正确对齐。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:562
+#: Source/Core/DiscIO/VolumeVerifier.cpp:561
 #, c++-format
 msgid "The {0} partition does not seem to contain valid data."
 msgstr "分区 {0} 似乎未包含有效数据。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:584
+#: Source/Core/DiscIO/VolumeVerifier.cpp:583
 #, c++-format
 msgid "The {0} partition is not correctly signed."
 msgstr "分区 {0} 未正确签名。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:591
+#: Source/Core/DiscIO/VolumeVerifier.cpp:590
 #, c++-format
 msgid "The H3 hash table for the {0} partition is not correct."
 msgstr "分区 {0} 的 H3 哈希表不正确。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:604
+#: Source/Core/DiscIO/VolumeVerifier.cpp:603
 #, c++-format
 msgid ""
 "The data size for the {0} partition is not evenly divisible by the block "
 "size."
 msgstr "分区 {0} 的数据大小无法用区块大小平均分配。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:633
+#: Source/Core/DiscIO/VolumeVerifier.cpp:632
 #, c++-format
 msgid "The {0} partition does not have a valid file system."
 msgstr "分区 {0} 无有效的文件系统。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:679
+#: Source/Core/DiscIO/VolumeVerifier.cpp:678
 msgid "The update partition does not contain the IOS used by this title."
 msgstr "更新分区未包含此游戏使用的 IOS。"
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title
 #. (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:690
+#: Source/Core/DiscIO/VolumeVerifier.cpp:689
 #, c++-format
 msgid "The {0} partition does not have a valid ticket."
 msgstr "分区 {0} 无有效票据。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:696
+#: Source/Core/DiscIO/VolumeVerifier.cpp:695
 #, c++-format
 msgid "The {0} partition does not have a valid TMD."
 msgstr "分区 {0} 无有效 TMD。"
@@ -3124,12 +3130,12 @@ msgstr "分区 {0} 无有效 TMD。"
 #. (French), Clásicos (Spanish), Capolavori (Italian), 클래식 게임 체험판 (Korean).
 #. If your language is not one of the languages above, consider leaving the string untranslated
 #. so that people will recognize it as the name of the game mode.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:717
+#: Source/Core/DiscIO/VolumeVerifier.cpp:716
 #, c++-format
 msgid "{0} (Masterpiece)"
 msgstr "{0} (Masterpiece)"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:781
+#: Source/Core/DiscIO/VolumeVerifier.cpp:780
 msgid ""
 "This game has been hacked to fit on a single-layer DVD. Some content such as "
 "pre-rendered videos, extra languages or entire game modes will be broken. "
@@ -3138,13 +3144,13 @@ msgstr ""
 "此游戏已被篡改为适合单层 DVD。某些内容如预渲染视频、其他语言或整个游戏模式都"
 "会被破坏。这个问题通常只存在于非法的游戏副本中。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:789
+#: Source/Core/DiscIO/VolumeVerifier.cpp:788
 msgid ""
 "The format that the disc image is saved in does not store the size of the "
 "disc image."
 msgstr "此光盘镜像的保存格式不存储光盘镜像的大小。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:806
+#: Source/Core/DiscIO/VolumeVerifier.cpp:805
 msgid ""
 "This disc image is too small and lacks some data. The problem is most likely "
 "that this is a dual-layer disc that has been dumped as a single-layer disc."
@@ -3152,7 +3158,7 @@ msgstr ""
 "此光盘镜像太小并且缺少一些数据。问题原因很可能这是一个双层光盘但被转储为单层"
 "光盘。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:809
+#: Source/Core/DiscIO/VolumeVerifier.cpp:808
 msgid ""
 "This disc image is too small and lacks some data. If your dumping program "
 "saved the disc image as several parts, you need to merge them into one file."
@@ -3160,11 +3166,11 @@ msgstr ""
 "此光盘镜像太小并且缺少一些数据。如果你的转储程序将光盘镜像保存为多个部分，则"
 "需要将其合并为一个文件。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:836
+#: Source/Core/DiscIO/VolumeVerifier.cpp:835
 msgid "This debug disc image has the size of a retail disc image."
 msgstr "此调试版光盘镜像和零售版光盘镜像大小一样。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:853
+#: Source/Core/DiscIO/VolumeVerifier.cpp:852
 msgid ""
 "This disc image has an unusual size. This will likely make the emulated "
 "loading times longer. You will likely be unable to share input recordings "
@@ -3173,24 +3179,24 @@ msgstr ""
 "此光盘镜像大小异常。这可能会使模拟的加载时间更长。你将无法与正在使用正确转储"
 "的其他人共享输入录制和使用联机功能。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:859
+#: Source/Core/DiscIO/VolumeVerifier.cpp:858
 msgid "This disc image has an unusual size."
 msgstr "此光盘镜像大小异常。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:887
+#: Source/Core/DiscIO/VolumeVerifier.cpp:886
 #, c++-format
 msgid "The game ID is {0} but should be {1}."
 msgstr "游戏 ID 是 {0} ，但应该为 {1} 。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:895
+#: Source/Core/DiscIO/VolumeVerifier.cpp:894
 msgid "The game ID is inconsistent."
 msgstr "游戏 ID 不一致。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:906
+#: Source/Core/DiscIO/VolumeVerifier.cpp:905
 msgid "The game ID is unusually short."
 msgstr "游戏 ID 异常短。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:924
+#: Source/Core/DiscIO/VolumeVerifier.cpp:923
 msgid ""
 "The region code does not match the game ID. If this is because the region "
 "code has been modified, the game might run at the wrong speed, graphical "
@@ -3201,43 +3207,43 @@ msgstr ""
 
 #. i18n: You may want to leave the term "ERROR #002" untranslated,
 #. since the emulated software always displays it in English.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:949
+#: Source/Core/DiscIO/VolumeVerifier.cpp:948
 msgid ""
 "This Korean title is set to use an IOS that typically isn't used on Korean "
 "consoles. This is likely to lead to ERROR #002."
 msgstr ""
 "此韩语游戏设置为使用通常不在韩版主机上用到的 IOS。 这很可能导致错误 #002。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:957
+#: Source/Core/DiscIO/VolumeVerifier.cpp:956
 msgid "This title is set to use an invalid IOS."
 msgstr "此游戏设置为使用无效的 IOS。"
 
 #. i18n: This is "common" as in "shared", not the opposite of "uncommon"
-#: Source/Core/DiscIO/VolumeVerifier.cpp:971
+#: Source/Core/DiscIO/VolumeVerifier.cpp:970
 msgid "This title is set to use an invalid common key."
 msgstr "此游戏设置为使用无效的公用密钥。"
 
 #. i18n: This is "common" as in "shared", not the opposite of "uncommon"
-#: Source/Core/DiscIO/VolumeVerifier.cpp:984
+#: Source/Core/DiscIO/VolumeVerifier.cpp:983
 #, c++-format
 msgid "The specified common key index is {0} but should be {1}."
 msgstr "指定的公用密钥索引是 {0} ，但应该为 {1} 。"
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:999
+#: Source/Core/DiscIO/VolumeVerifier.cpp:998
 msgid "The ticket is invalid."
 msgstr "票据无效。"
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1007
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1006
 msgid "The ticket is not correctly signed."
 msgstr "ticket 文件未正确签名。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1012
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1011
 msgid "The TMD is invalid."
 msgstr "TMD 无效。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1021
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1020
 msgid ""
 "The TMD is not correctly signed. If you move or copy this title to the SD "
 "Card, the Wii System Menu will not launch it anymore and will also refuse to "
@@ -3246,7 +3252,7 @@ msgstr ""
 "TMD 文件未正确签名。如果你将此游戏移动或复制到 SD 卡，Wii 系统菜单将不再运行"
 "该游戏，并且也会拒绝将其复制或移动回 NAND。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1031
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1030
 msgid ""
 "This disc image is in the NKit format. It is not a good dump in its current "
 "form, but it might become a good dump if converted back. The CRC32 of this "
@@ -3256,36 +3262,36 @@ msgstr ""
 "此光盘镜像采用 NKit 格式。这种格式并不是一个正确的转储，但如果转换回去可能会"
 "变成正确转储。即使文件不相同，此文件的 CRC32 也可能与正确转储的 CRC32 匹配。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1066
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1065
 msgid ""
 "Some padding data that should be zero is not zero. This can make the game "
 "freeze at certain points."
 msgstr "一些应为零的填充数据没有为零。这会使游戏在某些节点处卡死。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1251
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1249
 #, c++-format
 msgid "Content {0:08x} is corrupt."
 msgstr "内容 {0:08x} 已损坏。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1338
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1336
 msgid "Some of the data could not be read."
 msgstr "一些数据无法读取。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1348
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1346
 #, c++-format
 msgid "Errors were found in {0} blocks in the {1} partition."
 msgstr "在 {1} 分区的 {0} 区块中发现错误。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1359
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1357
 #, c++-format
 msgid "Errors were found in {0} unused blocks in the {1} partition."
 msgstr "在 {1} 分区未使用的 {0} 区块中发现错误。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1378
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1376
 msgid "This is a good dump."
 msgstr "这是一个正确的转储。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1383
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1381
 msgid ""
 "This is a good dump according to Redump.info, but Dolphin has found "
 "problems. This might be a bug in Dolphin."
@@ -3293,21 +3299,21 @@ msgstr ""
 "依据 Redump.info，这是一个正确的转储，但 Dolphin 发现了问题。这可能是 "
 "Dolphin 中的错误。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1391
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1389
 msgid "Dolphin is unable to verify unlicensed discs."
 msgstr "Dolphin 无法验证未经授权的光盘。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1398
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1396
 msgid ""
 "Dolphin is unable to verify typical TGC files properly, since they are not "
 "dumps of actual discs."
 msgstr "Dolphin 无法正确验证典型的 TGC 文件，因为其不是真实光盘的转储。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1406
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1404
 msgid "Dolphin is currently unable to verify Triforce games."
 msgstr "Dolphin 当前无法验证 Triforce 游戏。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1416
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1414
 msgid ""
 "Compared to the Wii disc release of the game, this is a bad dump. Despite "
 "this, it's possible that this is a good dump compared to the Wii U eShop "
@@ -3316,17 +3322,17 @@ msgstr ""
 "与游戏的 Wii 光盘发布版本相比，这是错误的转储。尽管如此，与游戏的 Wii U "
 "eShop 版本比较的话这可能是一个正确的转储。Dolphin 无法验证这一点。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1423
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1421
 msgid ""
 "This is a bad dump. This doesn't necessarily mean that the game won't run "
 "correctly."
 msgstr "这是一个错误的转储。但并不一定表示游戏无法正常运行。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1430
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1428
 msgid "This is a bad dump."
 msgstr "这是一个错误的转储。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1439
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1437
 msgid ""
 "No problems were found. This does not guarantee that this is a good dump, "
 "but since Wii titles contain a lot of verification data, it does mean that "
@@ -3335,11 +3341,11 @@ msgstr ""
 "未发现任何问题。虽然不能保证这是一个正确的转储，但由于 Wii 游戏包含大量的验证"
 "数据，这表明几乎不会出现影响模拟的问题。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1445
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1443
 msgid "No problems were found."
 msgstr "未发现任何问题。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1452
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1450
 msgid ""
 "Compared to the Wii disc release of the game, problems of low severity were "
 "found. Despite this, it's possible that this is a good dump compared to the "
@@ -3348,25 +3354,25 @@ msgstr ""
 "与游戏的 Wii 光盘发布版本相比，发现了严重程度较低的问题。尽管如此，与游戏的 "
 "Wii U eShop 版本比较的话这可能是一个正确的转储。Dolphin 无法验证这一点。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1459
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1457
 msgid ""
 "Problems with low severity were found. They will most likely not prevent the "
 "game from running."
 msgstr "发现低严重性问题。这些问题很可能不会影响游戏运行。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1465
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1463
 msgid ""
 "Problems with medium severity were found. The whole game or certain parts of "
 "the game might not work correctly."
 msgstr "发现中等严重性问题。游戏整体或特定部分可能无法正确运行。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1470
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1468
 msgid ""
 "Problems with high severity were found. The game will most likely not work "
 "at all."
 msgstr "发现高严重性问题。游戏很可能根本无法运作。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1478
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1476
 msgid ""
 "\n"
 "\n"
@@ -3378,7 +3384,7 @@ msgstr ""
 "由于 GameCube 光盘镜像包含很少的验证数据，因此可能存在 Dolphin 无法检测到的问"
 "题。"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1484
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1482
 msgid ""
 "\n"
 "\n"
@@ -3542,7 +3548,7 @@ msgid "Password"
 msgstr "密码"
 
 #: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:76
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:214
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:221
 msgid "Log In"
 msgstr "登录"
 
@@ -3684,33 +3690,42 @@ msgstr ""
 "启用成就进度通知。<br><br>每当玩家在需要累积值的成就上取得进展时，显示一条简"
 "短的弹出消息，例如已获得 120 颗星中的 60 颗星。"
 
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:134
+msgid "Play Sounds for Notifications"
+msgstr ""
+
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:136
+msgid ""
+"Play audio cues for unlocking achievements and submitting to leaderboards."
+msgstr ""
+
 #. i18n: Settings that affect the functionality of unlocking achievements.
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:143
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:147
 msgid "Function Settings"
 msgstr "功能设置"
 
 #. i18n: Settings that affect how achievements are displayed while playing.
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:149
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:153
 msgid "Display Settings"
 msgstr "显示设置"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:216
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:223
 msgid "To log in, stop the current emulation."
 msgstr "要登录，须停止当前模拟。"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:302
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:315
 msgid "Confirm Logout"
 msgstr "退出时确认"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:302
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:315
 msgid "Are you sure you want to log out of RetroAchievements?"
 msgstr "确定要退出 RetroAchievements 吗？"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:316
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:329
 msgid "Confirm Hardcore Off"
 msgstr "关闭硬核模式时确认"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:316
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:329
 msgid "Are you sure you want to turn hardcore mode off?"
 msgstr "确定要关闭硬核模式吗？"
 
@@ -3725,7 +3740,7 @@ msgid "Settings"
 msgstr "设置"
 
 #: Source/Core/DolphinQt/Achievements/AchievementsWindow.cpp:62
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:346
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:345
 #: Source/Core/DolphinQt/ConvertDialog.cpp:422
 #: Source/Core/DolphinQt/Settings/WiiPane.cpp:238
 #: Source/Core/DolphinQt/Settings/WiiPane.cpp:262
@@ -4124,7 +4139,7 @@ msgstr "说明"
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:119
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:284
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:296
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:159
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:188
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:240
@@ -4145,21 +4160,21 @@ msgstr "当前值"
 msgid "Cheats Manager"
 msgstr "金手指管理器"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:133
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:410
+#: Source/Core/DolphinQt/CheatsManager.cpp:143
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:409
 msgid "AR Code"
 msgstr "AR 代码"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:137
+#: Source/Core/DolphinQt/CheatsManager.cpp:147
 #: Source/Core/DolphinQt/Config/PropertiesDialog.cpp:64
 msgid "Gecko Codes"
 msgstr "Gecko 代码"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:142
+#: Source/Core/DolphinQt/CheatsManager.cpp:152
 msgid "Start New Cheat Search"
 msgstr "开始新的金手指搜索"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:155
+#: Source/Core/DolphinQt/CheatsManager.cpp:165
 msgid "Cheat Search"
 msgstr "金手指搜索"
 
@@ -4270,13 +4285,13 @@ msgstr ""
 
 #: Source/Core/DolphinQt/Config/CheatCodeEditor.cpp:195
 #: Source/Core/DolphinQt/Config/CheatCodeEditor.cpp:251
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:263
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:386
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:262
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:385
 #: Source/Core/DolphinQt/Config/GameConfigEdit.cpp:185
 #: Source/Core/DolphinQt/Config/GameConfigEdit.cpp:195
 #: Source/Core/DolphinQt/Config/GeckoCodeWidget.cpp:437
 #: Source/Core/DolphinQt/Config/LogConfigWidget.cpp:46
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:649
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:653
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:287
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:326
 #: Source/Core/DolphinQt/Config/NewPatchDialog.cpp:228
@@ -4309,15 +4324,15 @@ msgstr ""
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:344
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:374
 #: Source/Core/DolphinQt/Main.cpp:238 Source/Core/DolphinQt/Main.cpp:254
-#: Source/Core/DolphinQt/Main.cpp:261 Source/Core/DolphinQt/MainWindow.cpp:311
-#: Source/Core/DolphinQt/MainWindow.cpp:319
-#: Source/Core/DolphinQt/MainWindow.cpp:1224
-#: Source/Core/DolphinQt/MainWindow.cpp:1643
-#: Source/Core/DolphinQt/MainWindow.cpp:1650
-#: Source/Core/DolphinQt/MainWindow.cpp:1710
-#: Source/Core/DolphinQt/MainWindow.cpp:1717
-#: Source/Core/DolphinQt/MainWindow.cpp:1823
-#: Source/Core/DolphinQt/MainWindow.cpp:1931
+#: Source/Core/DolphinQt/Main.cpp:261 Source/Core/DolphinQt/MainWindow.cpp:309
+#: Source/Core/DolphinQt/MainWindow.cpp:317
+#: Source/Core/DolphinQt/MainWindow.cpp:1222
+#: Source/Core/DolphinQt/MainWindow.cpp:1631
+#: Source/Core/DolphinQt/MainWindow.cpp:1638
+#: Source/Core/DolphinQt/MainWindow.cpp:1698
+#: Source/Core/DolphinQt/MainWindow.cpp:1705
+#: Source/Core/DolphinQt/MainWindow.cpp:1811
+#: Source/Core/DolphinQt/MainWindow.cpp:1919
 #: Source/Core/DolphinQt/MenuBar.cpp:223 Source/Core/DolphinQt/MenuBar.cpp:1433
 #: Source/Core/DolphinQt/MenuBar.cpp:1523
 #: Source/Core/DolphinQt/MenuBar.cpp:1546
@@ -4331,11 +4346,11 @@ msgstr ""
 #: Source/Core/DolphinQt/MenuBar.cpp:1906
 #: Source/Core/DolphinQt/MenuBar.cpp:1958
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:311
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:476
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:729
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:974
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1097
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1107
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:478
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:731
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:976
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1099
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1109
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:339
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:345
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:352
@@ -4459,7 +4474,7 @@ msgstr "取消"
 #: Source/Core/DolphinQt/Config/ControllerInterface/DualShockUDPClientWidget.cpp:28
 #: Source/Core/DolphinQt/Config/FreeLookWidget.cpp:31
 #: Source/Core/DolphinQt/Config/Graphics/AdvancedWidget.cpp:107
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:513
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:512
 msgid "Enable"
 msgstr "启用"
 
@@ -4536,16 +4551,16 @@ msgstr "其他分区 (%1)"
 msgid "Choose Folder to Extract To"
 msgstr "选择提取目标文件夹"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:243
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:242
 msgid "Extract Files..."
 msgstr "提取文件..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:253
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:252
 msgid "Extract System Data..."
 msgstr "提取系统数据"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:260
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:384
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:259
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:383
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:314
 #: Source/Core/DolphinQt/ConvertDialog.cpp:522
 #: Source/Core/DolphinQt/GameList/GameList.cpp:667
@@ -4555,44 +4570,44 @@ msgstr "提取系统数据"
 msgid "Success"
 msgstr "成功"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:261
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:260
 msgid "Successfully extracted system data."
 msgstr "提取系统数据成功。"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:263
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:262
 msgid "Failed to extract system data."
 msgstr "提取系统数据失败。"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:270
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:269
 msgid "Extract Entire Disc..."
 msgstr "提取整个光盘..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:294
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:293
 msgid "Extract Entire Partition..."
 msgstr "提取整个分区..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:301
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:300
 msgid "Extract File..."
 msgstr "提取文件..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:303
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:773
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:302
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:772
 msgid "Save File To"
 msgstr "保存文件到"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:357
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:356
 msgid "Extracting All Files..."
 msgstr "正在提取所有文件..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:358
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:357
 msgid "Extracting Directory..."
 msgstr "正在提取目录..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:384
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:383
 msgid "Successfully extracted file."
 msgstr "提取文件成功。"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:386
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:385
 msgid "Failed to extract file."
 msgstr "提取文件失败。"
 
@@ -4891,8 +4906,8 @@ msgstr "这些设置会覆盖核心 Dolphin 设置。"
 #: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:413
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:259
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:522
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:121
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:139
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:133
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:151
 #: Source/Core/DolphinQt/NetPlay/PadMappingDialog.cpp:83
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:860
 msgid "None"
@@ -6705,7 +6720,7 @@ msgstr "说明：%1"
 msgid "Graphics mods are currently disabled."
 msgstr "图形模组当前已禁用。"
 
-#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:43
+#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:45
 msgid "Post-Processing Shader Configuration"
 msgstr "后处理着色器配置"
 
@@ -6800,12 +6815,12 @@ msgid "Save as..."
 msgstr "另存为..."
 
 #: Source/Core/DolphinQt/Config/InfoWidget.cpp:199
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:583
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:582
 #: Source/Core/DolphinQt/GBAWidget.cpp:210
 #: Source/Core/DolphinQt/GBAWidget.cpp:240
-#: Source/Core/DolphinQt/MainWindow.cpp:809
-#: Source/Core/DolphinQt/MainWindow.cpp:1514
-#: Source/Core/DolphinQt/MainWindow.cpp:1526
+#: Source/Core/DolphinQt/MainWindow.cpp:807
+#: Source/Core/DolphinQt/MainWindow.cpp:1512
+#: Source/Core/DolphinQt/MainWindow.cpp:1524
 msgid "Select a File"
 msgstr "选择文件"
 
@@ -6861,7 +6876,7 @@ msgid "Toggle All Log Types"
 msgstr "全选/反选所有日志类型"
 
 #: Source/Core/DolphinQt/Config/LogWidget.cpp:32
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:241
 msgid "Log"
 msgstr "日志"
@@ -6873,9 +6888,9 @@ msgstr "自动换行"
 #: Source/Core/DolphinQt/Config/LogWidget.cpp:135
 #: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:292
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:182
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:182
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:181
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:103
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:116
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:128
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:94
 msgid "Clear"
 msgstr "清除"
@@ -6910,6 +6925,18 @@ msgid ""
 msgstr ""
 "你正在配置“键盘控制器”。此设备为《梦幻之星 Online Episode I & II》专用。如无"
 "法确定，请返回并配置“标准控制器”。"
+
+#. i18n: %1 is a number from 1 to 4.
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:35
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:76
+msgid "Microphone %1 Configuration"
+msgstr "麦克风 %1 配置"
+
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:39
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:79
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:60
+msgid "Mute"
+msgstr "静音"
 
 #: Source/Core/DolphinQt/Config/Mapping/GCPadWiiUConfigDialog.cpp:27
 msgid "GameCube Controller Adapter at Port %1"
@@ -6947,8 +6974,8 @@ msgstr "轮询率: %1 Hz"
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:479
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:255
 #: Source/Core/DolphinQt/NetPlay/PadMappingDialog.cpp:42
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:233
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:492
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:248
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:593
 msgid "Wii Remote %1"
 msgstr "Wii 遥控器 %1"
 
@@ -6959,8 +6986,8 @@ msgstr "窗口大小"
 
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStates.cpp:21
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:150
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:371
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:185
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:370
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:184
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:105
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:710
 msgid "Save"
@@ -6968,9 +6995,9 @@ msgstr "保存"
 
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStates.cpp:23
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:149
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:184
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:183
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:104
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:118
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:130
 msgid "Load"
 msgstr "载入"
 
@@ -7070,11 +7097,11 @@ msgstr ", 逗号"
 msgid "Functions"
 msgstr "函数"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:365
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:369
 msgid "User Variables"
 msgstr "用户变量"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:367
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:371
 msgid ""
 "User defined variables usable in the control expression.\n"
 "You can use them to save or retrieve values between\n"
@@ -7084,40 +7111,40 @@ msgstr ""
 "你可以使用其来保存或检索同一个\n"
 "父控制器输入和输出之间的值。"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:370
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:374
 msgid "Reset Values"
 msgstr "重置值"
 
 #. i18n: Controller input values are multiplied by this percentage value.
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:379
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:383
 msgid "Multiplier"
 msgstr "乘数"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:529
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:533
 msgid "[ ... ]"
 msgstr "[ ... ]"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:533
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:537
 #: Source/Core/DolphinQt/Config/Mapping/MappingCommon.cpp:57
 msgid "[ Press Now ]"
 msgstr "[ 现在按下 ]"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:649
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:653
 msgid "The expression contains a syntax error."
 msgstr "此表达式含有语法错误。"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:722
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:742
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:726
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:746
 msgid "default"
 msgstr "默认"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:744
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:748
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:436
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:125
 msgid "disconnected"
 msgstr "连接已断开"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:796
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:800
 msgid "Invalid Expression."
 msgstr "无效表达式。"
 
@@ -7140,37 +7167,37 @@ msgstr ""
 "中键单击清除。"
 
 #. i18n: A button to start the process of game controller analog stick mapping and calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1072
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1073
 msgid "Map and Calibrate"
 msgstr "映射和校准"
 
 #. i18n: A button to start the process of game controller analog stick calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1075
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1076
 msgid "Calibrate"
 msgstr "校准"
 
 #. i18n: A button to calibrate the center and extremities of a game controller analog stick.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1078
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1079
 msgid "Center and Calibrate"
 msgstr "中心和校准"
 
 #. i18n: A button to reset game controller analog stick calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1081
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1082
 msgid "Reset Calibration"
 msgstr "重置校准"
 
 #. i18n: A button to stop a game controller button mapping process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1108
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1109
 msgid "Cancel Mapping"
 msgstr "取消映射"
 
 #. i18n: A button to abort a game controller calibration process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1134
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1135
 msgid "Cancel Calibration"
 msgstr "取消校准"
 
 #. i18n: A button to finalize a game controller calibration process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1138
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1139
 msgid "Finish Calibration"
 msgstr "完成校准"
 
@@ -7187,7 +7214,7 @@ msgid "Reset All"
 msgstr "全部重置"
 
 #: Source/Core/DolphinQt/Config/Mapping/MappingWidget.cpp:383
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:705
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:707
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:184
 #: Source/Core/DolphinQt/Settings/GameCubePane.cpp:102
 msgid "..."
@@ -7214,8 +7241,8 @@ msgid "Profile"
 msgstr "预设"
 
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:158
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:589
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:602
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:588
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:601
 #: Source/Core/DolphinQt/Debugger/EditSymbolDialog.cpp:29
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:102
 msgid "Delete"
@@ -7235,8 +7262,8 @@ msgstr "配置文件 '%1' 不存在"
 #: Source/Core/DolphinQt/ConvertDialog.cpp:394
 #: Source/Core/DolphinQt/GameList/GameList.cpp:682
 #: Source/Core/DolphinQt/GameList/GameList.cpp:848
-#: Source/Core/DolphinQt/MainWindow.cpp:1022
-#: Source/Core/DolphinQt/MainWindow.cpp:1844
+#: Source/Core/DolphinQt/MainWindow.cpp:1020
+#: Source/Core/DolphinQt/MainWindow.cpp:1832
 #: Source/Core/DolphinQt/WiiUpdate.cpp:137
 msgid "Confirm"
 msgstr "确定"
@@ -7396,7 +7423,7 @@ msgid "Add"
 msgstr "添加"
 
 #: Source/Core/DolphinQt/Config/NewPatchDialog.cpp:126
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:428
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:451
 msgid "Type"
@@ -7905,7 +7932,7 @@ msgid "No input"
 msgstr "无输入"
 
 #: Source/Core/DolphinQt/Debugger/AssembleInstructionDialog.cpp:120
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:628
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:630
 #: Source/Core/DolphinQt/NKitWarningDialog.cpp:57
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:708
 msgid "OK"
@@ -7920,12 +7947,12 @@ msgstr "指令: %1"
 msgid "Assembler"
 msgstr "汇编器"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:309
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:805
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:308
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:804
 msgid "Unsaved Changes"
 msgstr "未保存的更改"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:310
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:309
 msgid ""
 "You have %1 unsaved assembly tabs open\n"
 "\n"
@@ -7935,41 +7962,41 @@ msgstr ""
 "\n"
 "您要全部保存并退出吗？"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:365
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:181
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:364
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:180
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:101
 msgid "New"
 msgstr "新"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:366
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:365
 msgid "Assemble"
 msgstr "汇编"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:370
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:369
 msgid "Inject"
 msgstr "注入"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:409
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:408
 msgid "Raw"
 msgstr "Raw"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:411
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:410
 msgid "Gecko (04)"
 msgstr "Gecko (04)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:412
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:411
 msgid "Gecko (C0)"
 msgstr "Gecko (C0)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:413
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:412
 msgid "Gecko (C2)"
 msgstr "Gecko (C2)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:417
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:416
 msgid "Base Address"
 msgstr "基地址"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:438
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:437
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:276
 #: Source/Core/DolphinQt/MenuBar.cpp:1539
 #: Source/Core/DolphinQt/MenuBar.cpp:1598
@@ -7978,55 +8005,55 @@ msgstr "基地址"
 msgid "Input"
 msgstr "输入"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:446
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:445
 msgid "Output"
 msgstr "输出"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:456
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:455
 msgid "Error Log"
 msgstr "错误日志"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:528
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:527
 msgid ""
 "<span style=\"color:#ffcc00\">Warning</span> invalid base address, "
 "defaulting to 0"
 msgstr "<span style=\"color:#ffcc00\">警告</span>无效的基地址，默认为 0"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:585
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:584
 msgid "All Assembly files"
 msgstr "所有汇编文件"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:586
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:769
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:585
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:768
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:360
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:437
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:588
-#: Source/Core/DolphinQt/MainWindow.cpp:814
+#: Source/Core/DolphinQt/MainWindow.cpp:812
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:138
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:344
 #: Source/Core/DolphinQt/Settings/PathPane.cpp:53
 msgid "All Files"
 msgstr "所有文件"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:706
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:705
 msgid "New File"
 msgstr "新建文件"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:708
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:707
 msgid "New File (%1)"
 msgstr "新建文件 (%1)"
 
 #. i18n: This asterisk is added to the title of an editor to indicate that it has unsaved
 #. changes
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:714
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:713
 msgid "%1 *"
 msgstr "%1 *"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:731
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:730
 msgid "Failed to open file"
 msgstr "打开文件失败"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:732
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:731
 msgid ""
 "Failed to read the contents of file:\n"
 "%1"
@@ -8034,11 +8061,11 @@ msgstr ""
 "读取文件内容失败：\n"
 "%1"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:768
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:767
 msgid "Assembly File"
 msgstr "汇编文件"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:806
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:805
 msgid ""
 "There are unsaved changes in \"%1\".\n"
 "\n"
@@ -8185,7 +8212,7 @@ msgstr "假"
 #: Source/Core/DolphinQt/Debugger/BranchWatchDialog.cpp:475
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:155
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:274
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:286
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
 msgid "Condition"
 msgstr "条件"
 
@@ -8581,13 +8608,13 @@ msgstr "至："
 
 #. i18n: This is a selectable condition when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:130
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "Read"
 msgstr "读取"
 
 #. i18n: This is a selectable condition when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:132
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:286
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
 msgid "Write"
 msgstr "写入"
 
@@ -8603,7 +8630,7 @@ msgstr "写入到日志"
 
 #. i18n: This is a selectable action when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:139
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "Break"
 msgstr "中断"
 
@@ -8750,42 +8777,42 @@ msgstr "附带条件帮助"
 msgid "Breakpoints"
 msgstr "断点"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:180
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:521
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:179
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:520
 msgid "Disable"
 msgstr "禁用"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:249
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:248
 msgid "Edit Conditional"
 msgstr "编辑条件"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:249
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:248
 msgid "Edit conditional expression"
 msgstr "编辑条件表达式"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 msgid "Active"
 msgstr "激活"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 msgid "Function"
 msgstr "函数"
 
 #. i18n: The address where a breakpoint ends
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "End Addr"
 msgstr "结束地址"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:587
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:586
 msgid "Show in Code"
 msgstr "在代码中显示"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:588
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:601
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:587
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:600
 msgid "Edit..."
 msgstr "编辑..."
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:600
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:599
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:358
 msgid "Show in Memory"
 msgstr "在内存中显示"
@@ -8911,7 +8938,7 @@ msgid "Run Until"
 msgstr "运行直到"
 
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:701
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:316
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:315
 msgid "Keep Running"
 msgstr "保持运行"
 
@@ -8928,7 +8955,7 @@ msgstr ""
 "执行的指令： %1"
 
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:730
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:314
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:313
 msgid ""
 "<font color='#ff0000'>AutoStepping timed out. Current instruction is "
 "irrelevant."
@@ -9341,7 +9368,7 @@ msgstr "ASCII"
 #. i18n: Floating-point (non-integer) number
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:142
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:202
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:171
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:170
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:97
 msgid "Float"
 msgstr "浮点"
@@ -9349,7 +9376,7 @@ msgstr "浮点"
 #. i18n: A double precision floating point number
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:143
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:203
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:173
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:172
 msgid "Double"
 msgstr "双精度"
 
@@ -9490,7 +9517,7 @@ msgid "Labels"
 msgstr "标签"
 
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:256
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:138
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:140
 msgid "Data"
 msgstr "数据"
 
@@ -9632,7 +9659,7 @@ msgid "No"
 msgstr "否"
 
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:194
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:182
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:184
 msgid "Network"
 msgstr "网络"
 
@@ -9751,70 +9778,70 @@ msgstr "寄存器"
 
 #. i18n: This kind of "watch" is used for watching emulated memory.
 #. It's not related to timekeeping devices.
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:150
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:149
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:129
 msgid "Add to &watch"
 msgstr "添加到监视(&W)"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:155
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:154
 msgid "Add memory &breakpoint"
 msgstr "添加内存断点(&B)"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:157
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:156
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:131
 msgid "View &memory"
 msgstr "查看内存(&M)"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:159
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:158
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:132
 msgid "View &code"
 msgstr "查看代码(&C)"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:167
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:166
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:91
 msgid "Hexadecimal"
 msgstr "十六进制"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:168
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:167
 msgid "Signed Integer"
 msgstr "有符号整数"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:169
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:168
 msgid "Unsigned Integer"
 msgstr "无符号整数"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:177
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:176
 msgid "All Hexadecimal"
 msgstr "全十六进制"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:179
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:178
 msgid "All Signed Integer"
 msgstr "全部有符号整数"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:181
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:180
 msgid "All Unsigned Integer"
 msgstr "全部无符号整数"
 
 #. i18n: A floating point number
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:184
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:183
 msgid "All Float"
 msgstr "所有浮点数"
 
 #. i18n: A double precision floating point number
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:187
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:186
 msgid "All Double"
 msgstr "所有双精度"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:196
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:195
 msgid "Run until hit (ignoring breakpoints)"
 msgstr "运行直到命中（忽略断点）"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:302
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:301
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:371
 msgid "Update"
 msgstr "更新"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:313
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:312
 msgid "Timed Out"
 msgstr "超时"
 
@@ -10011,58 +10038,30 @@ msgstr ""
 "%1\n"
 "想参加你的派对。"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:28
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:23
 msgid "Logitech USB Microphone Manager"
 msgstr "罗技 USB 麦克风管理器"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:46
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:49
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:41
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:44
 msgid "Some settings cannot be changed when emulation is running."
 msgstr "模拟正在运行时某些设置无法更改。"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:65
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:60
 msgid "Emulate Logitech USB Mic %1"
 msgstr "模拟罗技 USB 麦克风 %1"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:75
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:62
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:70
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:57
 msgid "Microphone Configuration"
 msgstr "麦克风配置"
 
-#. i18n: %1 is a number from 1 to 4.
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:81
-msgid "Microphone %1 Configuration"
-msgstr "麦克风 %1 配置"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:84
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:65
-msgid "Mute"
-msgstr "静音"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:95
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:98
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:80
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:83
-#, c-format
-msgid "Volume modifier (value: %1dB)"
-msgstr "音量调节（数值: %1d 贝）"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:118
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:101
-msgid "Audio backend unsupported"
-msgstr "不支持的音频后端"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:121
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:104
-msgid "Autodetect preferred microphone"
-msgstr "自动检测首选麦克风"
-
 #. i18n: Window for managing the Wii Speak microphone
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:29
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:24
 msgid "Wii Speak Manager"
 msgstr "Wii 语音管理器"
 
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:55
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:50
 msgid "Emulate Wii Speak"
 msgstr "模拟 Wii 语音"
 
@@ -10679,7 +10678,7 @@ msgid "&Interframe Blending"
 msgstr "帧间混合(&I)"
 
 #: Source/Core/DolphinQt/GBAWidget.cpp:571
-#: Source/Core/DolphinQt/MainWindow.cpp:1823
+#: Source/Core/DolphinQt/MainWindow.cpp:1811
 #: Source/Core/DolphinQt/RenderWidget.cpp:121
 msgid "Failed to open '%1'"
 msgstr "无法打开 '%1'"
@@ -11037,69 +11036,69 @@ msgid "Unknown error."
 msgstr "未知错误。"
 
 #. i18n: Window for managing Disney Infinity figures
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:41
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:43
 msgid "Infinity Manager"
 msgstr "Infinity 管理器"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:65
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:67
 msgid "Emulate Infinity Base"
 msgstr "模拟 Infinity 底座"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:79
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:83
 msgid "Active Infinity Figures:"
 msgstr "正在使用的 Infinity 角色："
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:83
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:95
 msgid "Play Set/Power Disc"
 msgstr "玩具组合/能量盘"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:85
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:97
 msgid "Power Disc Two"
 msgstr "能量盘二"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:87
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:99
 msgid "Power Disc Three"
 msgstr "能量盘三"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:89
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:101
 msgid "Player One"
 msgstr "玩家 1"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:91
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:103
 msgid "Player One Ability One"
 msgstr "玩家 1 的第 1 项能力"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:93
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:105
 msgid "Player One Ability Two"
 msgstr "玩家 1 的第 2 项能力"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:95
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:107
 msgid "Player Two"
 msgstr "玩家 2"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:97
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:109
 msgid "Player Two Ability One"
 msgstr "玩家 2 的第 1 项能力"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:99
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:111
 msgid "Player Two Ability Two"
 msgstr "玩家 2 的第 2 项能力"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:117
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:257
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:129
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:271
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:589
 msgid "Create"
 msgstr "创建"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:147
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:159
 msgid "Select Figure File"
 msgstr "选择角色文件"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:174
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:186
 msgid "Failed to open the Infinity file!"
 msgstr "打开 Infinity 文件失败！"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:175
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:187
 msgid ""
 "Failed to open the Infinity file:\n"
 "%1\n"
@@ -11111,11 +11110,11 @@ msgstr ""
 "\n"
 "此文件可能已在底座上。"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:184
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:196
 msgid "Failed to read the Infinity file!"
 msgstr "读取 Infinity 文件失败！"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:185
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:197
 msgid ""
 "Failed to read the Infinity file:\n"
 "%1\n"
@@ -11127,46 +11126,46 @@ msgstr ""
 "\n"
 "文件过小。"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:199
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:211
 msgid "Infinity Figure Creator"
 msgstr "Infinity 角色创建器"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:230
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:242
 msgid "--Unknown--"
 msgstr "--未知--"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:248
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:260
 msgid "Figure Number:"
 msgstr "角色编号："
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:275
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:289
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:599
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:606
 msgid "Error converting value"
 msgstr "转换值时出错"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:275
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:289
 msgid "Character entered is invalid!"
 msgstr "输入的字符无效！"
 
 #. i18n: This is used to create a file name. The string must end in ".bin".
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:291
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:305
 msgid "Unknown(%1).bin"
 msgstr "Unknown(%1).bin"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:295
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:309
 msgid "Create Infinity File"
 msgstr "创建 Infinity 文件"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:296
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:310
 msgid "Infinity Object (*.bin);;"
 msgstr "Infinity 文件 (*.bin);;"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:305
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:319
 msgid "Failed to create Infinity file"
 msgstr "创建 Infinity 文件失败"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:306
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:320
 msgid ""
 "Blank figure creation failed at:\n"
 "%1\n"
@@ -11194,20 +11193,20 @@ msgstr "载入状态存档必须指定要启动的游戏。"
 msgid "Batch mode cannot be used without specifying a game to launch."
 msgstr "使用批处理模式必须指定要启动的游戏"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:312
+#: Source/Core/DolphinQt/MainWindow.cpp:310
 msgid "Error occurred while loading some texture packs"
 msgstr "加载一些纹理包时发生错误"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:320
+#: Source/Core/DolphinQt/MainWindow.cpp:318
 msgid "Invalid Pack %1 provided: %2"
 msgstr "包 %1 无效: %2"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:813
+#: Source/Core/DolphinQt/MainWindow.cpp:811
 #: Source/Core/DolphinQt/Settings/PathPane.cpp:52
 msgid "All GC/Wii files"
 msgstr "所有 GC/Wii 文件"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1007
+#: Source/Core/DolphinQt/MainWindow.cpp:1005
 msgid ""
 "A shutdown is already in progress. Unsaved data may be lost if you stop the "
 "current emulation before it completes. Force stop?"
@@ -11215,17 +11214,17 @@ msgstr ""
 "关闭命令已在进行中。如果在程序完成前停止当前模拟则未保存的数据会丢失。强制停"
 "止？"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1015
+#: Source/Core/DolphinQt/MainWindow.cpp:1013
 msgid ""
 "Do you want to stop the current emulation? Unsaved achievement modifications "
 "detected."
 msgstr "是否要停止当前模拟？检测到未保存的成就变动。"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1020
+#: Source/Core/DolphinQt/MainWindow.cpp:1018
 msgid "Do you want to stop the current emulation?"
 msgstr "您确定是否停止当前模拟?"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1192
+#: Source/Core/DolphinQt/MainWindow.cpp:1190
 msgid ""
 "Non-Triforce games cannot be booted with Triforce hardware attached.\n"
 "Please remove the Triforce Baseboard from SP1."
@@ -11233,7 +11232,7 @@ msgstr ""
 "连接 Triforce 硬件时无法启动非 Triforce 游戏。\n"
 "请从 SP1 移除 Triforce 基板。"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1199
+#: Source/Core/DolphinQt/MainWindow.cpp:1197
 msgid ""
 "Non-Triforce games cannot be booted with Triforce hardware attached.\n"
 "Please remove the Triforce Baseboard from Port 1."
@@ -11241,40 +11240,40 @@ msgstr ""
 "连接 Triforce 硬件时无法启动非 Triforce 游戏。\n"
 "请从端口 1 移除 Triforce 基板。"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1224
+#: Source/Core/DolphinQt/MainWindow.cpp:1222
 msgid "Failed to init core"
 msgstr "初始化核心失败"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1514
-#: Source/Core/DolphinQt/MainWindow.cpp:1526
+#: Source/Core/DolphinQt/MainWindow.cpp:1512
+#: Source/Core/DolphinQt/MainWindow.cpp:1524
 msgid "All Save States (*.sav *.s??);; All Files (*)"
 msgstr "所有状态存档 (*.sav *.s??);; 所有文件 (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1644
-#: Source/Core/DolphinQt/MainWindow.cpp:1711
+#: Source/Core/DolphinQt/MainWindow.cpp:1632
+#: Source/Core/DolphinQt/MainWindow.cpp:1699
 msgid "Can't start a NetPlay Session while a game is still running!"
 msgstr "游戏运行时无法启动联机会话！"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1651
-#: Source/Core/DolphinQt/MainWindow.cpp:1718
+#: Source/Core/DolphinQt/MainWindow.cpp:1639
+#: Source/Core/DolphinQt/MainWindow.cpp:1706
 msgid "A NetPlay Session is already in progress!"
 msgstr "已经有一个联机会话正在进行！"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1744
+#: Source/Core/DolphinQt/MainWindow.cpp:1732
 msgid "Failed to open server"
 msgstr "打开服务器失败"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1745
+#: Source/Core/DolphinQt/MainWindow.cpp:1733
 msgid ""
 "Failed to listen on port %1. Is another instance of the NetPlay server "
 "running?"
 msgstr "监听端口 %1 失败。是否有另一个联机服务器的实例正在运行？"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1845
+#: Source/Core/DolphinQt/MainWindow.cpp:1833
 msgid "Do you want to add \"%1\" to the list of Game Paths?"
 msgstr "是否要添加 \"%1\" 到游戏路径列表?"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1868
+#: Source/Core/DolphinQt/MainWindow.cpp:1856
 msgid ""
 "Merging a new NAND over your currently selected NAND will overwrite any "
 "channels and savegames that already exist. This process is not reversible, "
@@ -11284,49 +11283,49 @@ msgstr ""
 "将新 NAND 合并入当前 NAND 将会覆盖所有现有的频道与存档。此过程不可逆，建议您"
 "对两份 NAND 都进行备份。确定继续？"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1877
+#: Source/Core/DolphinQt/MainWindow.cpp:1865
 msgid "Select NAND Backup"
 msgstr "选择 NAND 备份"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1878
+#: Source/Core/DolphinQt/MainWindow.cpp:1866
 msgid "BootMii NAND backup file (*.bin);;All Files (*)"
 msgstr "BootMii NAND 备份文件 (*.bin);; 所有文件 (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1885
+#: Source/Core/DolphinQt/MainWindow.cpp:1873
 msgid "Importing NAND backup"
 msgstr "正在导入 NAND 备份"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1894
+#: Source/Core/DolphinQt/MainWindow.cpp:1882
 msgid "Loading NAND..."
 msgstr "正在加载 NAND..."
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1897
+#: Source/Core/DolphinQt/MainWindow.cpp:1885
 msgid "Extracting NAND..."
 msgstr "正在提取 NAND..."
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1907
+#: Source/Core/DolphinQt/MainWindow.cpp:1895
 msgid "Select Keys File (OTP/SEEPROM Dump)"
 msgstr "选择密钥文件 (OTP/SEEPROM 转储)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1908
+#: Source/Core/DolphinQt/MainWindow.cpp:1896
 msgid "BootMii keys file (*.bin);;All Files (*)"
 msgstr "BootMii 密钥文件 (*.bin);; 所有文件 (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1932
+#: Source/Core/DolphinQt/MainWindow.cpp:1920
 msgid ""
 "Playback of input recordings is disabled in RetroAchievements hardcore mode."
 msgstr "在 RetroAchievements 硬核模式下，回放输入录制已被禁用。"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1937
+#: Source/Core/DolphinQt/MainWindow.cpp:1925
 msgid "Select the Recording File to Play"
 msgstr "选择要播放的录制文件"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1937
-#: Source/Core/DolphinQt/MainWindow.cpp:2015
+#: Source/Core/DolphinQt/MainWindow.cpp:1925
+#: Source/Core/DolphinQt/MainWindow.cpp:2003
 msgid "Dolphin TAS Movies (*.dtm)"
 msgstr "Dolphin TAS 电影 (*.dtm)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:2015
+#: Source/Core/DolphinQt/MainWindow.cpp:2003
 msgid "Save Recording File As"
 msgstr "录制文件另存为"
 
@@ -12212,7 +12211,7 @@ msgid "Pick a debug font"
 msgstr "选择调试字体"
 
 #: Source/Core/DolphinQt/MenuBar.cpp:1477
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:495
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:497
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:241
 msgid "Confirmation"
 msgstr "确认"
@@ -12477,7 +12476,7 @@ msgid "Game"
 msgstr "游戏"
 
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:221
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:288
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:290
 msgid "Players"
 msgstr "玩家"
 
@@ -12506,29 +12505,29 @@ msgstr "此会话需要密码："
 msgid "Invalid password provided."
 msgstr "提交的密码无效。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:99
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:100
 msgid "NetPlay"
 msgstr "联机"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:131
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:132
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:65
 msgid "Start"
 msgstr "开始"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:133
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:950
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:135
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:952
 msgid "Buffer:"
 msgstr "缓冲区："
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:134
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:136
 msgid "Quit"
 msgstr "退出"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:141
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:143
 msgid "No Save Data"
 msgstr "无存档数据"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:143
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:145
 msgid ""
 "Netplay will start without any save data, and any created save data will be "
 "discarded at the end of the Netplay session."
@@ -12536,11 +12535,11 @@ msgstr ""
 "联机将在没有任何存档数据的情况下开始，并且任何创建的存档数据都将在联机会话结"
 "束时被丢弃。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:146
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:148
 msgid "Load Host's Save Data Only"
 msgstr "仅加载主机的存档数据"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:148
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:150
 msgid ""
 "Netplay will start using the Host's save data, but any save data created or "
 "modified during the Netplay session will be discarded at the end of the "
@@ -12549,11 +12548,11 @@ msgstr ""
 "联机将开始使用主机的存档数据，但在联机会话期间创建或修改的任何存档数据都将在"
 "会话结束时被丢弃。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:151
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:153
 msgid "Load and Write Host's Save Data"
 msgstr "加载和写入主机的存档数据"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:153
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:155
 msgid ""
 "Netplay will start using the Host's save data, and any save data created or "
 "modified during the Netplay session will remain in the Host's local saves."
@@ -12561,11 +12560,11 @@ msgstr ""
 "联机将开始使用主机的存档数据，并且在联机会话期间创建或修改的任何存档数据都将"
 "保留在主机的本地存档中。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:165
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:167
 msgid "Use All Wii Save Data"
 msgstr "使用所有 Wii 存档数据"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:167
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:169
 msgid ""
 "If checked, all Wii saves will be used instead of only the save of the game "
 "being started. Useful when switching games mid-session. Has no effect if No "
@@ -12574,15 +12573,15 @@ msgstr ""
 "如果选中，将使用所有 Wii 存档，而不是仅正在启动的游戏中存档。在会话中切换游戏"
 "时很有用。如果选择无存档数据则无效。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:173
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:175
 msgid "Sync AR/Gecko Codes"
 msgstr "同步 AR/Gecko 代码"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:175
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:177
 msgid "Strict Settings Sync"
 msgstr "严格设置同步"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:177
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:179
 msgid ""
 "This will sync additional graphics settings, and force everyone to the same "
 "internal resolution.\n"
@@ -12593,11 +12592,11 @@ msgstr ""
 "可以防止在某些使用 EFB 读取的游戏中出现不同步。请确保所有人都使用相同的视频后"
 "端。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:184
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:186
 msgid "Fair Input Delay"
 msgstr "公平输入延迟"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:186
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:188
 msgid ""
 "Each player sends their own inputs to the game, with equal buffer size for "
 "all players, configured by the host.\n"
@@ -12607,11 +12606,11 @@ msgstr ""
 "每个玩家将自己的输入发送到游戏，并且所有玩家的缓冲区大小相同，由主机配置。\n"
 "适用于对公平性和低延迟最注重的竞技型游戏。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:190
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:192
 msgid "Host Input Authority"
 msgstr "主机输入优先权"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:192
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:194
 msgid ""
 "Host has control of sending all inputs to the game, as received from other "
 "players, giving the host zero latency but increasing latency for others.\n"
@@ -12622,11 +12621,11 @@ msgstr ""
 "增加其他人的延迟。\n"
 "适合 3 人以上的休闲游戏，在连接不稳定或高延迟下或许也能运作。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:196
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:198
 msgid "Golf Mode"
 msgstr "高尔夫模式"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:198
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:200
 msgid ""
 "Identical to Host Input Authority, except the \"Host\" (who has zero "
 "latency) can be switched at any time.\n"
@@ -12635,74 +12634,74 @@ msgstr ""
 "与主机输入权限相同，除“主机”（零延迟）之外，其他可以随时切换。\n"
 "适用于需要时间敏感控制的回合制游戏，如高尔夫球。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:210
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:212
 msgid "Checksum"
 msgstr "校验"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:211
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:213
 msgid "Current game"
 msgstr "当前游戏"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:214
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:216
 msgid "Other game..."
 msgstr "其他游戏..."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:222
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:224
 msgid "SD Card"
 msgstr "SD 卡"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:228
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:230
 msgid "Record Inputs"
 msgstr "录制输入"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:230
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:232
 msgid "Show Golf Mode Overlay"
 msgstr "叠加显示高尔夫模式"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:232
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:234
 msgid "Hide Remote GBAs"
 msgstr "隐藏远程 GBA"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:265
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:267
 msgid "Chat"
 msgstr "聊天"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:268
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:270
 msgid "Send"
 msgstr "发送"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:291
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:695
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:724
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:752
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:293
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:697
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:726
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:754
 msgid "Copy"
 msgstr "复制"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:293
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:295
 msgid "Kick Player"
 msgstr "踢除玩家"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:294
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:296
 msgid "Assign Controller Ports"
 msgstr "指定控制器端口"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:406
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:408
 msgid "Stopped game"
 msgstr "游戏已停止"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:452
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:454
 msgid "Successfully added to the NetPlay index"
 msgstr "已成功加入联机索引"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:453
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:455
 msgid "Failed to add this session to the NetPlay index: %1"
 msgstr "无法将此会话添加到联机索引: %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:469
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:471
 msgid "Not all players have the game. Do you really want to start?"
 msgstr "并不是所有玩家都有该游戏。你真的要开始吗？"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:477
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:479
 msgid ""
 "Auto internal resolution is not allowed in strict sync mode, as it depends "
 "on window size.\n"
@@ -12713,47 +12712,47 @@ msgstr ""
 "\n"
 "请选择特定的内部分辨率。"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:496
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:498
 msgid "Are you sure you want to quit NetPlay?"
 msgstr "确定要退出联机吗？"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:518
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:520
 msgid "Room ID"
 msgstr "房间 ID"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:519
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:521
 msgid "External"
 msgstr "外部"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:524
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:526
 msgid "Local"
 msgstr "本地"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Player"
 msgstr "玩家"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Game Status"
 msgstr "游戏状态"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Ping"
 msgstr "延迟"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Mapping"
 msgstr "映射"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Revision"
 msgstr "修订版"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:630
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:632
 msgid "Wrong hash"
 msgstr "哈希值错误"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:631
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:633
 msgid ""
 "Game file has a different hash; right-click it, select Properties, switch to "
 "the Verify tab, and select Verify Integrity to check the hash"
@@ -12761,125 +12760,125 @@ msgstr ""
 "游戏文件具有不同的哈希值；右键单击文件，选择属性，切换到验证选项卡，然后选择"
 "验证完整性以检查哈希值"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:634
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
 msgid "Wrong disc number"
 msgstr "光盘编号错误"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:634
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
 msgid "Game has a different disc number"
 msgstr "游戏具有不同的光盘编号"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
 msgid "Wrong revision"
 msgstr "错误修订版"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
 msgid "Game has a different revision"
 msgstr "游戏具有不同的修订版"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
 msgid "Wrong region"
 msgstr "地区错误"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
 msgid "Game region does not match"
 msgstr "游戏地区不匹配"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:642
 msgid "Not found"
 msgstr "未找到"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:642
 msgid "No matching game was found"
 msgstr "未找到匹配的游戏"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:703
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:705
 msgid "Connecting"
 msgstr "正在连接"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:730
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:732
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:726
 msgid "Retry"
 msgstr "重试"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:819
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:821
 msgid "Game changed to \"%1\""
 msgstr "游戏更改为 “%1”"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:827
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:829
 msgid "GBA%1 ROM changed to \"%2\""
 msgstr "GBA%1 ROM 更改为 “%2”"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:832
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:834
 msgid "GBA%1 ROM disabled"
 msgstr "GBA%1 ROM 已禁用"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:864
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:866
 msgid "Started game"
 msgstr "游戏已启动"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:904
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:906
 msgid "%1 has joined"
 msgstr "%1 已加入"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:909
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:911
 msgid "%1 has left"
 msgstr "%1 已离开"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:918
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:920
 msgid "Max buffer size changed to %1"
 msgstr "最大缓冲区大小更改为 %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:919
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:921
 msgid "Buffer size changed to %1"
 msgstr "缓冲区大小更改为 %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:928
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:930
 msgid "Host input authority enabled"
 msgstr "主机输入优先权已启用"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:928
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:930
 msgid "Host input authority disabled"
 msgstr "主机输入优先权已禁用"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:950
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:952
 msgid "Max Buffer:"
 msgstr "最大缓冲区:"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:961
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:963
 msgid "Possible desync detected: %1 might have desynced at frame %2"
 msgstr "检测到可能的非同步异常: %1  或许已在帧 %2 处不同步 "
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:968
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:970
 msgid "Lost connection to NetPlay server..."
 msgstr "丢失联机服务器连接..."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:975
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:977
 msgid "Failed to connect to server: %1"
 msgstr "连接服务器失败: %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:985
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:989
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:987
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:991
 msgid "Traversal Error"
 msgstr "穿透错误"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:985
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:987
 msgid "Couldn't look up central server"
 msgstr "无法查找中心服务器"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:990
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:992
 msgid "Dolphin is too old for traversal server"
 msgstr "Dolphin 版本太旧，穿透服务器不支持"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1031
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1033
 msgid "%1 is now golfing"
 msgstr "%1 控制中"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1036
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1038
 msgid "Using TTL %1 for probe packet"
 msgstr "使用 TTL %1 探测数据包"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1099
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1101
 #, c++-format
 msgid ""
 "Mismatched ROMs\n"
@@ -12898,7 +12897,7 @@ msgstr ""
 "- 标题： {3}\n"
 "- 校验： {4:02X}"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1107
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1109
 msgid "%1 is not a valid ROM"
 msgstr "%1 不是有效的 ROM"
 
@@ -13107,6 +13106,20 @@ msgstr ""
 "Dolphin 以确定我们的工作重点。它们还将帮助我们发现导致故障、性能问题与稳定性"
 "问题的罕见程序设置。\n"
 "您可以随时通过 Dolphin 的程序设置取消本授权。"
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:25
+msgid "Audio backend unsupported"
+msgstr "不支持的音频后端"
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:29
+msgid "Autodetect preferred microphone"
+msgstr "自动检测首选麦克风"
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:50
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:54
+#, c-format
+msgid "Volume modifier (value: %1dB)"
+msgstr "音量调节（数值: %1d 贝）"
 
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:28
 msgid "Resource Pack Manager"
@@ -13456,86 +13469,86 @@ msgstr ""
 "\n"
 "是否继续？"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:42
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:43
 msgid "%1%"
 msgstr "%1%"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:62
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:63
 msgid "DSP Options"
 msgstr "DSP 选项"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:66
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:67
 msgid "DSP Emulation Engine:"
 msgstr "DSP 模拟引擎："
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:68
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:69
 msgid "HLE (recommended)"
 msgstr "HLE（推荐）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:69
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:70
 msgid "LLE Recompiler (slow)"
 msgstr "LLE 重编译器（较慢）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:70
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:71
 msgid "LLE Interpreter (very slow)"
 msgstr "LLE 解释器（很慢）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:103
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:104
 msgid "Backend Settings"
 msgstr "后端设置"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:106
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:107
 msgid "Audio Backend:"
 msgstr "音频后端："
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:119
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:438
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:137
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:539
 msgid "Dolby Pro Logic II Decoder"
 msgstr "杜比定向逻辑II解码器"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:120
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:138
 msgid "Decoding Quality:"
 msgstr "解码质量:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:122
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:140
 msgid "Lowest (Latency ~10 ms)"
 msgstr "最低（延迟 ~10 毫秒）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:122
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:140
 msgid "Low (Latency ~20 ms)"
 msgstr "低（延迟 ~20 毫秒）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:123
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:141
 msgid "High (Latency ~40 ms)"
 msgstr "高（延迟 ~40 毫秒）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:123
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:141
 msgid "Highest (Latency ~80 ms)"
 msgstr "最高（延迟 ~80 毫秒）"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:135
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:223
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:153
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:382
 msgid "Default Device"
 msgstr "默认设备"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:143
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:161
 msgid "Output Device:"
 msgstr "输出设备："
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:152
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:273
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:170
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:315
 msgid "Latency: %1 ms"
 msgstr "延迟: %1 毫秒"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:154
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:172
 msgid "Latency:  000 ms"
 msgstr "延迟: 000 毫秒"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:164
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:182
 msgid "Audio Playback Settings"
 msgstr "音频回放设置"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:175
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:193
 msgid ""
 "Controls the number of audio samples buffered. Lower values reduce latency "
 "but may cause more crackling or stuttering.<br><br><dolphin_emphasis>If "
@@ -13545,44 +13558,58 @@ msgstr ""
 "<br><br><dolphin_emphasis>如无法确定，请将其设置为 80 毫秒。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:183
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:187
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:201
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:205
 msgid "%1 ms"
 msgstr "%1 毫秒"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:188
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:206
 msgid " 000 ms"
 msgstr " 000 毫秒"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:190
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:464
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:208
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:565
 msgid "Fill Audio Gaps"
 msgstr "填充音频间隔"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:193
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:467
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:211
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:568
 msgid "Preserve Audio Pitch"
 msgstr "保持音频音调"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:195
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:461
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:213
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:562
 msgid "Mute When Disabling Speed Limit"
 msgstr "禁用速度限制时静音"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:200
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:218
 msgid "Audio Buffer Size:"
 msgstr "音频缓冲区大小："
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:213
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:234
 msgid "Wii Remote Audio Routing"
 msgstr "Wii 遥控器音频路由"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:217
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:487
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:238
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:588
 msgid "Enable Wii Remote Audio Routing"
 msgstr "启用 Wii 遥控器音频路由"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:395
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:260
+msgid "GBA Audio Routing"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:265
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:613
+msgid "Enable GBA Audio Routing"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:275
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:618
+msgid "GBA %1"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:496
 msgid ""
 "Selects how the Digital Signal Processor (DSP) is emulated. Determines how "
 "the audio is processed and what system features are available."
@@ -13601,7 +13628,7 @@ msgstr ""
 "b> - 通过解释器进行 DSP 的低阶模拟。速度最慢，仅用于调试目的。不推荐。"
 "<br><br><dolphin_emphasis>如无法确定，请选择 HLE。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:405
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:506
 msgid ""
 "Selects which audio API to use internally.<br><br><dolphin_emphasis>If "
 "unsure, select %1.</dolphin_emphasis>"
@@ -13609,7 +13636,7 @@ msgstr ""
 "选择内部使用的音频 API 接口。<br><br><dolphin_emphasis>如无法确定，请选择 "
 "%1。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:408
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:509
 msgid ""
 "Sets the audio latency in milliseconds. Higher values may reduce audio "
 "crackling. Certain backends only.<br><br><dolphin_emphasis>If unsure, leave "
@@ -13619,7 +13646,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>如无法确定，请将其保持为 20 毫秒。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:411
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:512
 msgid ""
 "Enables Dolby Pro Logic II emulation using 5.1 surround. Certain backends "
 "only. <br><br><dolphin_emphasis>If unsure, leave this unchecked.</"
@@ -13628,7 +13655,7 @@ msgstr ""
 "使用 5.1 环绕立体声开启杜比定向逻辑II模拟。仅限某些后端。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:414
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:515
 msgid ""
 "Adjusts the quality setting of the Dolby Pro Logic II decoder. Higher "
 "presets increases audio latency.<br><br><dolphin_emphasis>If unsure, select "
@@ -13637,7 +13664,7 @@ msgstr ""
 "调整杜比定向逻辑II解码器的质量设置。较高的预设值会增加音频延迟。"
 "<br><br><dolphin_emphasis>如无法确定，请选择“高”。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:417
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:518
 msgid ""
 "Adjusts audio output volume.<br><br><dolphin_emphasis>If unsure, leave this "
 "at 100%.</dolphin_emphasis>"
@@ -13645,7 +13672,7 @@ msgstr ""
 "调整音频输出音量。<br><br><dolphin_emphasis>如无法确定，请将其保持为 100%。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:420
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:521
 msgid ""
 "Repeat existing audio during lag spikes to prevent stuttering."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -13653,7 +13680,7 @@ msgstr ""
 "在延迟峰值期间重复现有音频以防止卡顿。<br><br><dolphin_emphasis>如无法确定，"
 "请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:423
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:524
 msgid ""
 "Keeps audio at normal pitch when changing emulation speed. Without this, "
 "audio pitch changes proportionally with speed.<br><br><dolphin_emphasis>If "
@@ -13662,7 +13689,7 @@ msgstr ""
 "改变模拟速度时保持音频在正常音调。不选中此项则音调将随速度改变。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:427
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:528
 msgid ""
 "Mutes the audio when overriding the emulation speed limit (default hotkey: "
 "Tab). <br><br><dolphin_emphasis>If unsure, leave this unchecked.</"
@@ -13671,19 +13698,19 @@ msgstr ""
 "超过模拟速度限制时静音（默认热键：Tab）。<br><br><dolphin_emphasis>如无法确"
 "定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:430
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:531
 msgid "DSP Emulation Engine"
 msgstr "DSP 模拟引擎"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:433
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:534
 msgid "Audio Backend"
 msgstr "音频后端"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:441
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:542
 msgid "Decoding Quality"
 msgstr "解码质量"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:446
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:547
 msgid ""
 "Selects an output device to use.<br><br><dolphin_emphasis>If unsure, select "
 "Default Device.</dolphin_emphasis>"
@@ -13691,15 +13718,15 @@ msgstr ""
 "选择要使用的输出设备。<br><br><dolphin_emphasis>如无法确定，请选择默认设备。"
 "</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:448
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:549
 msgid "Output Device"
 msgstr "输出设备"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:457
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:558
 msgid "Latency"
 msgstr "延迟"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:472
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:573
 msgid ""
 "Routes each Wii Remote's speaker audio to a separate audio output device. "
 "This setting cannot be changed while emulation is active.<br><br>This "
@@ -13713,12 +13740,12 @@ msgstr ""
 "Cubeb 以外的音频后端，本设置将被禁用。<br><br><dolphin_emphasis>如无法确定，"
 "请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:479
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:580
 msgid ""
 "Enables routing this Wii Remote's speaker audio to a separate output device."
 msgstr "将此 Wii 遥控器的扬声器音频路由至一个单独的输出设备。"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:481
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:582
 msgid ""
 "Selects the audio output device for this Wii Remote's speaker audio."
 "<br><br>This setting is disabled when this Wii Remote is not set to Emulated "
@@ -13726,6 +13753,24 @@ msgid ""
 msgstr ""
 "选择用于此 Wii 遥控器扬声器音频的音频输出设备。<br><br>此 Wii 遥控器没有设置"
 "为模拟 Wii 遥控器时，此选项将被禁用。"
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:599
+msgid ""
+"Routes each GBA's speaker audio to a separate audio output device. This "
+"setting cannot be changed while emulation is active.<br><br>This setting is "
+"disabled when an audio backend other than Cubeb is selected."
+"<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:605
+msgid "Enables routing this GBA's speaker audio to a separate output device."
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:607
+msgid ""
+"Selects the audio output device for this GBA's speaker audio.<br><br>This "
+"setting is disabled when this port is not set to GBA (Integrated)."
+msgstr ""
 
 #. i18n: MAC stands for Media Access Control. A MAC address uniquely identifies a network
 #. interface (physical) like a serial number. "MAC" should be kept in translations.
@@ -13973,23 +14018,23 @@ msgstr ""
 "Game Boy Advance ROMs (*.gba *.gbc *.gb *.7z *.zip *.agb *.mb *.rom *.bin);;"
 "所有文件 (*)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:138
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:127
 msgid "Basic Settings"
 msgstr "基本设置"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:143
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:132
 msgid "Enable Dual Core (speedhack)"
 msgstr "启用双核心（不稳定）"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:146
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:135
 msgid "Enable Cheats"
 msgstr "启用金手指"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:150
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:139
 msgid "Load Whole Game Into Memory"
 msgstr "将整个游戏加载进内存"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:153
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:142
 msgid ""
 "Loads the running game into memory in the background.<br><br>This may "
 "improve performance with slow or high-latency storage.<br>System memory "
@@ -14000,82 +14045,82 @@ msgstr ""
 "<br>启用此选项将大幅提高系统内存需求。<br><br><dolphin_emphasis>如无法确定，"
 "请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:159
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:148
 msgid "Allow Mismatched Region Settings"
 msgstr "允许不匹配的地区设置"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:163
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:152
 msgid "Change Discs Automatically"
 msgstr "自动切换光盘"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:167
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:157
 msgid "Show Current Game on Discord"
 msgstr "在 Discord 上显示当前游戏"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:178
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:167
 msgid "Unlimited"
 msgstr "无限制"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:185
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:174
 msgid "%1% (Normal Speed)"
 msgstr "%1%（正常速度）"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:190
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:183
 msgid "&Speed Limit:"
 msgstr "速度限制(&S):"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:195
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:188
 msgid "Auto Update Settings"
 msgstr "自动更新设置"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:205
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:198
 msgid "&Auto Update:"
 msgstr "自动更新(&A):"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:208
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:201
 msgid "Don't Update"
 msgstr "不更新"
 
 #. i18n: Releases is a noun.
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:210
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:203
 msgid "Releases (every few months)"
 msgstr "发布版（数月一次）"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:210
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:203
 msgid "Dev (multiple times a day)"
 msgstr "开发版（一天多次）"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:218
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:461
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:211
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:406
 msgid "Fallback Region"
 msgstr "备用地区"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:229
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:228
 msgid "Fallback Region:"
 msgstr "备用地区："
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:238
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:234
 msgid "Usage Statistics Reporting Settings"
 msgstr "使用情况统计报告设置"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:243
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:239
 msgid "Enable Usage Statistics Reporting"
 msgstr "启用使用情况统计报告"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:244
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:467
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:240
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:412
 msgid "Generate a New Statistics Identity"
 msgstr "生成一个新的统计标识"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:368
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:313
 msgid "Identity Generation"
 msgstr "身份标识生成"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:369
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:314
 msgid "New identity generated."
 msgstr "已生成新的标识。"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:377
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:322
 msgid ""
 "Separates CPU and GPU emulation work to separate threads. Reduces single-"
 "thread burden by spreading Dolphin's heaviest load across two cores, which "
@@ -14088,7 +14133,7 @@ msgstr ""
 "处于活动状态时无法更改此设置。<br><br><dolphin_emphasis>如无法确定，请不要选"
 "中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:383
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:328
 msgid ""
 "Enables the use of AR and Gecko cheat codes which can be used to modify "
 "games' behavior. These codes can be configured with the Cheats Manager in "
@@ -14100,7 +14145,7 @@ msgstr ""
 "金手指管理器进行配置。<br><br>模拟处于活动状态时无法更改此设置。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:388
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:333
 msgid ""
 "Lets you use languages and other region-related settings that the game may "
 "not be designed for. May cause various crashes and bugs.<br><br>This setting "
@@ -14111,7 +14156,7 @@ msgstr ""
 "<br><br>模拟处于活动状态时无法更改此设置。<br><br><dolphin_emphasis>如无法确"
 "定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:393
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:338
 msgid ""
 "Automatically changes the game disc when requested by games with two discs. "
 "This feature requires the game to be launched in one of the following ways:"
@@ -14126,7 +14171,7 @@ msgstr ""
 "命令行界面，提供两张光盘的路径。<br>- 文件 > 打开或使用命令行界面启动 M3U 文"
 "件。<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:402
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:347
 msgid ""
 "Shows which game is active and the duration of your current play session in "
 "your Discord status.<br><br>This setting cannot be changed while emulation "
@@ -14137,7 +14182,7 @@ msgstr ""
 "<br><br>模拟处于活动状态时无法更改此设置。<br><br><dolphin_emphasis>如无法确"
 "定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:408
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:353
 msgid ""
 "Selects which update track Dolphin uses when checking for updates at "
 "startup. If a new update is available, Dolphin will show a list of changes "
@@ -14169,7 +14214,7 @@ msgstr ""
 "选择“不更新”将阻止 Dolphin 自动检查更新。<br><br><dolphin_emphasis>如无法确"
 "定，请选择发布版。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:427
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:372
 msgid ""
 "Sets the region used for titles whose region cannot be determined "
 "automatically.<br><br>This setting cannot be changed while emulation is "
@@ -14177,7 +14222,7 @@ msgid ""
 msgstr ""
 "为无法自动确定地区的游戏设置地区。<br><br>模拟处于活动状态时无法更改此设置。"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:431
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:376
 msgid ""
 "If selected, Dolphin can collect data on its performance, feature usage, "
 "emulated games, and configuration, as well as data on your system's hardware "
@@ -14191,7 +14236,7 @@ msgstr ""
 "我们了解用户与被模拟的游戏怎样使用 Dolphin 以确定我们的工作重点。这还有助于我"
 "们发现导致故障、性能问题与稳定性问题的罕见程序配置。"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:437
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:382
 msgid ""
 "Generate a new anonymous ID for your usage statistics. This will cause any "
 "future statistics to be unassociated with your previous statistics."
@@ -14199,15 +14244,15 @@ msgstr ""
 "为您的使用情况统计生成一个新的匿名 ID。这将导致任何未来的统计信息与您之前的统"
 "计信息脱钩。"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:453
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:398
 msgid "Speed Limit"
 msgstr "速度限制"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:457
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:402
 msgid "Auto Update"
 msgstr "自动更新"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:477
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:422
 msgid ""
 "Controls how fast emulation runs relative to the original hardware."
 "<br><br>Values higher than 100% will emulate faster than the original "
@@ -14221,7 +14266,7 @@ msgstr ""
 "的硬件能够达到的最高速度进行模拟。<br><br><dolphin_emphasis>如无法确定，请选"
 "择 100%。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:483
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:428
 msgid ""
 "<dolphin_emphasis>When Hardcore Mode is enabled, Speed Limit values less "
 "than 100% will be treated as 100%.</dolphin_emphasis>"
@@ -14229,124 +14274,131 @@ msgstr ""
 "<dolphin_emphasis>启用硬核模式后，速度限制值小于 100% 时将被视为 100%。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:489
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:284
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:434
 msgid "%1<br><br>%2"
 msgstr "%1<br><br>%2"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:40
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:41
 msgid "<System Language>"
 msgstr "<系统语言>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:117
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:123
 msgid "User Interface"
 msgstr "用户界面"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:129
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:135
 msgid "&Language:"
 msgstr "语言(&L):"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:140
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:146
 msgid "&Theme:"
 msgstr "主题(&T):"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:144
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:150
 msgid "Style:"
 msgstr "样式："
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:149
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:155
 msgid "(System)"
 msgstr "(系统)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:153
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:159
 msgid "(Light)"
 msgstr "(浅色)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:154
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:160
 msgid "(Dark)"
 msgstr "(深色)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:157
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:163
 msgid "(Fusion Light)"
 msgstr "(融合浅)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:159
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:165
 msgid "(Fusion Dark Gray)"
 msgstr "(融合深灰)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:161
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:167
 msgid "(Fusion Dark)"
 msgstr "(融合深)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:171
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:177
 msgid "Use Built-In Database of Game Names"
 msgstr "使用内建数据库游戏名称"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:174
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:180
 msgid "Download Game Covers from GameTDB.com for Use in Grid Mode"
 msgstr "从 GameTDB.com 下载游戏封面用于网格模式"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:176
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:183
 msgid "Enable Debugging UI"
 msgstr "启用调试界面"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:178
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:185
 msgid "Hotkeys Require Window Focus"
 msgstr "仅窗口活动时响应热键"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:180
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:187
 msgid "Inhibit Screensaver During Emulation"
 msgstr "在模拟过程中禁止屏幕保护程序"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:182
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:189
 msgid "Enable Play Time Tracking"
 msgstr "启用游戏时间追踪"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:194
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:201
 msgid "Render Window"
 msgstr "渲染窗口"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:199
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:206
 msgid "Keep Window on Top"
 msgstr "窗口置顶"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:200
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:207
 msgid "Confirm on Stop"
 msgstr "停止游戏时确认"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:202
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:209
 msgid "Use Panic Handlers"
 msgstr "使用异常警告"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:204
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:211
 msgid "Show Active Title in Window Title"
 msgstr "在标题栏显示当前游戏名"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:206
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:213
 msgid "Pause on Focus Loss"
 msgstr "窗口非活动时暂停"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:208
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:215
 msgid "Mouse Cursor Visibility"
 msgstr "鼠标光标可见"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:213
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:220
 msgid "On Movement"
 msgstr "移动时"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:215
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:222
 msgid "Never"
 msgstr "从不"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:218
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:225
 msgid "Always"
 msgstr "总是"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:224
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:231
 msgid "Lock Mouse Cursor"
 msgstr "锁定鼠标光标"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:274
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:304
+msgid "Restart Required"
+msgstr "需要重启"
+
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:305
+msgid "You must restart Dolphin in order for the change to take effect."
+msgstr "您必须重新启动 Dolphin 以使改动生效。"
+
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:317
 msgid ""
 "Shows Dolphin's debugging user interface. This lets you view and modify a "
 "game's code and memory contents, set debugging breakpoints, examine network "
@@ -14357,19 +14409,13 @@ msgstr ""
 "断点、检查网络请求等。<br><br><dolphin_emphasis>如无法确定，请不要选中此项。"
 "</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:278
-msgid "<dolphin_emphasis>Disabled in Hardcore Mode.</dolphin_emphasis>"
-msgstr "<dolphin_emphasis>在硬核模式下禁用。</dolphin_emphasis>"
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:321
+msgid ""
+"<br><br><dolphin_emphasis>Disabled in RetroAchievements Hardcore Mode.</"
+"dolphin_emphasis>"
+msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:322
-msgid "Restart Required"
-msgstr "需要重启"
-
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:323
-msgid "You must restart Dolphin in order for the change to take effect."
-msgstr "您必须重新启动 Dolphin 以使改动生效。"
-
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:335
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:339
 msgid ""
 "Uses Dolphin's database of properly formatted names in the game list's Title "
 "column.<br><br><dolphin_emphasis>If unsure, leave this checked.</"
@@ -14378,7 +14424,7 @@ msgstr ""
 "在游戏列表标题列中使用 Dolphin 数据库中格式正确的名称。"
 "<br><br><dolphin_emphasis>如无法确定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:338
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:342
 msgid ""
 "Changes the appearance and color of Dolphin's buttons."
 "<br><br><dolphin_emphasis>If unsure, select Clean.</dolphin_emphasis>"
@@ -14386,7 +14432,7 @@ msgstr ""
 "改变 Dolphin 按键的外观和颜色。<br><br><dolphin_emphasis>如无法确定，请选择此"
 "项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:341
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:345
 msgid ""
 "Forces the render window to stay on top of other windows and applications."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
@@ -14394,7 +14440,7 @@ msgstr ""
 "强制渲染窗口置顶在其他窗口和应用程序之上。<br><br><dolphin_emphasis>如无法确"
 "定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:344
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:348
 msgid ""
 "Sets the language displayed by Dolphin's user interface.<br><br>Changes to "
 "this setting only take effect once Dolphin is restarted."
@@ -14405,7 +14451,7 @@ msgstr ""
 "后才会生效。<br><br><dolphin_emphasis>如无法确定，请选择&lt;系统语言&gt;。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:348
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:352
 msgid ""
 "Requires the render window to be focused for hotkeys to take effect."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14413,7 +14459,7 @@ msgstr ""
 "需要渲染窗口活动状态才能使热键生效。<br><br><dolphin_emphasis>如无法确定，请"
 "选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:351
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:355
 msgid ""
 "Downloads full game covers from GameTDB.com to display in the game list's "
 "Grid View. If this setting is unchecked, the game list displays a banner "
@@ -14427,7 +14473,7 @@ msgstr ""
 "用标图。<br><br>列表视图始终使用存档文件标图。<br><br><dolphin_emphasis>如无"
 "法确定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:358
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:362
 msgid ""
 "Disables your screensaver while running a game.<br><br><dolphin_emphasis>If "
 "unsure, leave this checked.</dolphin_emphasis>"
@@ -14435,7 +14481,7 @@ msgstr ""
 "运行游戏时禁用屏幕保护程序。<br><br><dolphin_emphasis>如无法确定，请选中此"
 "项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:361
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:365
 msgid ""
 "Tracks the time you spend playing games and shows it in the List View (as "
 "hours/minutes).<br><br>This setting cannot be changed while emulation is "
@@ -14446,7 +14492,7 @@ msgstr ""
 "于运行状态时无法更改此设置。<br><br><dolphin_emphasis>如无法确定，请选中此"
 "项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:365
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:369
 msgid ""
 "Prompts you to confirm that you want to end emulation when you press Stop."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14454,7 +14500,7 @@ msgstr ""
 "按下“停止”时会提示您确认是否要结束模拟。<br><br><dolphin_emphasis>如无法确"
 "定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:368
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:372
 msgid ""
 "In the event of an error, Dolphin will halt to inform you of the error and "
 "present choices on how to proceed. With this option disabled, Dolphin will "
@@ -14466,7 +14512,7 @@ msgstr ""
 "项后，Dolphin 将“忽略”所有错误。模拟不会暂停，您也不会收到通知。"
 "<br><br><dolphin_emphasis>如无法确定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:373
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:377
 msgid ""
 "Shows the active game title in the render window's title bar."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14474,7 +14520,7 @@ msgstr ""
 "在渲染窗口的标题栏中显示当前的游戏名称。<br><br><dolphin_emphasis>如无法确"
 "定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:376
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:380
 msgid ""
 "Pauses the game whenever the render window isn't focused."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
@@ -14482,7 +14528,7 @@ msgstr ""
 "当渲染窗口未活动时暂停游戏。<br><br><dolphin_emphasis>如无法确定，请不要选中"
 "此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:379
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:383
 msgid ""
 "Locks the mouse cursor to the Render Widget as long as it has focus. You can "
 "set a hotkey to unlock it.<br><br><dolphin_emphasis>If unsure, leave this "
@@ -14491,7 +14537,7 @@ msgstr ""
 "只要鼠标光标处于活动状态，就会将其锁定到渲染小部件上。您可以设置热键来解锁。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:383
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:387
 msgid ""
 "Shows the mouse cursor briefly whenever it has recently moved, then hides it."
 "<br><br><dolphin_emphasis>If unsure, select this mode.</dolphin_emphasis>"
@@ -14499,7 +14545,7 @@ msgstr ""
 "每当鼠标光标移动时，会短暂显示，然后隐藏。<br><br><dolphin_emphasis>如无法确"
 "定，请选择此模式。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:386
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:390
 msgid ""
 "Hides the mouse cursor whenever it is inside the render window and the "
 "render window is focused.<br><br><dolphin_emphasis>If unsure, select "
@@ -14509,7 +14555,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>如无法确定，请选择&quot;移动时&quot;。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:390
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:394
 msgid ""
 "Shows the mouse cursor at all times.<br><br><dolphin_emphasis>If unsure, "
 "select &quot;On Movement&quot;.</dolphin_emphasis>"
@@ -14517,7 +14563,7 @@ msgstr ""
 "始终显示鼠标光标。<br><br><dolphin_emphasis>如无法确定，请选择&quot;移动时"
 "&quot;。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:393
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:397
 msgid ""
 "Sets the style of Dolphin's user interface. Any custom styles that you have "
 "added will be presented here, allowing you to switch to them."
@@ -14526,15 +14572,15 @@ msgstr ""
 "设置 Dolphin 用户界面的样式。您已添加的任何自定义用户样式都将在此处显示以便切"
 "换。<br><br><dolphin_emphasis>如无法确定，请选择（系统）。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:399
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:403
 msgid "Theme"
 msgstr "主题"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:404
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:408
 msgid "Language"
 msgstr "语言"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:431
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:435
 msgid "Style"
 msgstr "样式"
 
@@ -15670,7 +15716,7 @@ msgstr "GameCube TAS 输入 %1"
 msgid "Main Stick"
 msgstr "主摇杆"
 
-#: Source/Core/DolphinQt/TAS/IRWidget.cpp:19
+#: Source/Core/DolphinQt/TAS/IRWidget.cpp:20
 msgid ""
 "Left click to set the IR value.\n"
 "Right click to re-center it."
@@ -16446,7 +16492,7 @@ msgstr ""
 msgid "Null"
 msgstr "空"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:232
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:231
 msgid ""
 "GPU: ERROR: Need GL_ARB_framebuffer_object for multiple render targets.\n"
 "GPU: Does your video card support OpenGL 3.0?"
@@ -16454,7 +16500,7 @@ msgstr ""
 "GPU：错误：需要 GL_ARB_framebuffer_object 来多重渲染目标。\n"
 "GPU：您的显卡是否支持 OpenGL 3.0？"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:241
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:240
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_vertex_array_object.\n"
 "GPU: Does your video card support OpenGL 3.0?"
@@ -16462,7 +16508,7 @@ msgstr ""
 "GPU：OGL 错误：需要 GL_ARB_vertex_array_object。\n"
 "GPU：您的显卡是否支持 OpenGL 3.0？"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:250
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:249
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_map_buffer_range.\n"
 "GPU: Does your video card support OpenGL 3.0?"
@@ -16470,7 +16516,7 @@ msgstr ""
 "GPU：错误：需要 GL_ARB_map_buffer_range。\n"
 "GPU：您的显卡是否支持 OpenGL 3.0？"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:259
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:258
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_uniform_buffer_object.\n"
 "GPU: Does your video card support OpenGL 3.1?"
@@ -16478,7 +16524,7 @@ msgstr ""
 "GPU：OGL 错误：需要 GL_ARB_uniform_buffer_object。\n"
 "GPU：您的显卡是否支持 OpenGL 3.1？"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:266
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:265
 msgid ""
 "Buggy GPU driver detected.\n"
 "Please either install the closed-source GPU driver or update your Mesa 3D "
@@ -16487,7 +16533,7 @@ msgstr ""
 "检测到错误的 GPU 驱动程序。\n"
 "请安装闭源 GPU 驱动程序或更新 Mesa 3D 版本。"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:275
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:274
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_sampler_objects.\n"
 "GPU: Does your video card support OpenGL 3.3?"
@@ -16495,7 +16541,7 @@ msgstr ""
 "GPU：OGL 错误：需要 GL_ARB_sampler_objects。\n"
 "GPU：您的显卡是否支持 OpenGL 3.3？"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:462
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:461
 #, c++-format
 msgid ""
 "GPU: OGL ERROR: Need at least GLSL 1.30\n"
@@ -16506,7 +16552,7 @@ msgstr ""
 "GPU：您的显卡是否支持 OpenGL 3.0？\n"
 "GPU：您的驱动程序支持 GLSL {0}"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:710
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:709
 #, c++-format
 msgid ""
 "The graphics driver is forcibly enabling anti-aliasing for Dolphin. You need "
@@ -16520,19 +16566,19 @@ msgstr ""
 "\n"
 "（在默认帧缓冲区上发现 MSAA 的 {0} 个样本）"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:71
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:74
 msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:73
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:76
 msgid "OpenGL"
 msgstr "OpenGL"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:95
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:98
 msgid "GPU: OGL ERROR: Does your video card support OpenGL 2.0?"
 msgstr "GPU： OGL 错误：您的显卡是否支持 OpenGL 2.0？"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:102
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:105
 msgid ""
 "GPU: OGL ERROR: Need OpenGL version 3.\n"
 "GPU: Does your video card support OpenGL 3?"
@@ -16540,7 +16586,7 @@ msgstr ""
 "GPU：OGL 错误：需要 OpenGL 版本 3 。\n"
 "GPU：您的显卡是否支持 OpenGL 3？"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:168
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:171
 #, c++-format
 msgid ""
 "GPU: OGL ERROR: Number of attributes {0} not enough.\n"
@@ -16549,7 +16595,7 @@ msgstr ""
 "GPU：OGL 错误：{0} 属性数量不足。\n"
 "GPU：您的显卡是否支持 OpenGL 2.x？"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:180
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:183
 #, c++-format
 msgid "GL_MAX_TEXTURE_SIZE is {0} - must be at least 1024."
 msgstr "GL_最大_纹理_大小 是 {0} - 必须至少 1024 。"
@@ -16573,7 +16619,7 @@ msgstr ""
 msgid "Vulkan"
 msgstr "Vulkan"
 
-#: Source/Core/VideoBackends/Vulkan/VulkanContext.cpp:530
+#: Source/Core/VideoBackends/Vulkan/VulkanContext.cpp:531
 msgid ""
 "You are attempting to use the Vulkan backend on an unsupported operating "
 "system. To prevent visual glitches and artifacts, please use the Metal "

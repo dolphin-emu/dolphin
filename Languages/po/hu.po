@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dolphin Emulator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 20:15+0200\n"
+"POT-Creation-Date: 2026-11-29 20:57+0100\n"
 "PO-Revision-Date: 2013-01-23 13:48+0000\n"
 "Last-Translator: Péter Patkós, 2023-2026\n"
 "Language-Team: Hungarian (http://app.transifex.com/dolphinemu/dolphin-emu/"
@@ -25,17 +25,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: Source/Android/jni/MainAndroid.cpp:404
-#: Source/Android/jni/MainAndroid.cpp:419
+#: Source/Android/jni/MainAndroid.cpp:411
+#: Source/Android/jni/MainAndroid.cpp:426
 msgid "JIT is not active"
 msgstr "A JIT nem aktív"
 
-#: Source/Android/jni/MainAndroid.cpp:429
+#: Source/Android/jni/MainAndroid.cpp:436
 #, c++-format
 msgid "Failed to open \"{0}\" for writing."
 msgstr "Nem sikerült megnyitni írásra: \"{0}\"."
 
-#: Source/Android/jni/MainAndroid.cpp:435
+#: Source/Android/jni/MainAndroid.cpp:442
 #, c++-format
 msgid "Wrote to \"{0}\"."
 msgstr "Sikeres írás: \"{0}\"."
@@ -78,7 +78,7 @@ msgstr ""
 "A {0} fájl nem nyitható meg írásra. Ellenőrizd, hogy nincs-e megnyitva másik "
 "programmal."
 
-#: Source/Core/Common/ChunkFile.h:318
+#: Source/Core/Common/ChunkFile.h:326
 msgid ""
 "Error: After \"{0}\", found {1} ({2:#x}) instead of save marker {3} "
 "({4:#x}). Aborting savestate load..."
@@ -105,7 +105,7 @@ msgstr "Információk"
 #: Source/Core/Common/MsgHandler.cpp:58
 #: Source/Core/DolphinQt/ConvertDialog.cpp:440
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:658
-#: Source/Core/DolphinQt/MainWindow.cpp:1867
+#: Source/Core/DolphinQt/MainWindow.cpp:1855
 msgid "Question"
 msgstr "Kérdés"
 
@@ -115,10 +115,10 @@ msgstr "Kérdés"
 #: Source/Core/DolphinQt/Config/LogConfigWidget.cpp:47
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:377
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:393
-#: Source/Core/DolphinQt/MainWindow.cpp:1191
-#: Source/Core/DolphinQt/MainWindow.cpp:1198
+#: Source/Core/DolphinQt/MainWindow.cpp:1189
+#: Source/Core/DolphinQt/MainWindow.cpp:1196
 #: Source/Core/DolphinQt/MenuBar.cpp:1747
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:468
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:470
 msgid "Warning"
 msgstr "Figyelem"
 
@@ -312,7 +312,7 @@ msgstr "A megadott vezérlő profil nem létezik"
 msgid "No Audio Output"
 msgstr "Nincs hangkimenet"
 
-#: Source/Core/Core/Config/MainSettings.h:24
+#: Source/Core/Core/Config/MainSettings.h:22
 msgid "WASAPI (Exclusive Mode)"
 msgstr "WASAPI (exklúzív mód)"
 
@@ -420,7 +420,7 @@ msgstr ""
 "Jelenlegi: MEM1 {0:08X} ({1} MiB), MEM2 {2:08X} ({3} MiB)\n"
 "DFF: MEM1 {4:08X} ({5} MiB), MEM2 {6:08X} ({7} MiB)"
 
-#: Source/Core/Core/FifoPlayer/FifoPlayer.cpp:241
+#: Source/Core/Core/FifoPlayer/FifoPlayer.cpp:243
 msgid "Cannot SingleStep the FIFO. Use Frame Advance instead."
 msgstr ""
 "Sikertelen SingleStep a FIFO-ban. Helyette használj Képkocka léptetést."
@@ -507,7 +507,7 @@ msgid "Increase"
 msgstr "Növelés"
 
 #: Source/Core/Core/FreeLookManager.cpp:98
-#: Source/Core/Core/HotkeyManager.cpp:30 Source/Core/Core/HotkeyManager.cpp:189
+#: Source/Core/Core/HotkeyManager.cpp:30 Source/Core/Core/HotkeyManager.cpp:192
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:181
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:195
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:215
@@ -520,7 +520,7 @@ msgstr "Alapbeállítások"
 #: Source/Core/DolphinQt/Config/Graphics/GeneralWidget.cpp:108
 #: Source/Core/DolphinQt/Config/Graphics/HacksWidget.cpp:97
 #: Source/Core/DolphinQt/Config/Mapping/FreeLookGeneral.cpp:29
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:227
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:229
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:355
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:430
 msgid "Other"
@@ -561,7 +561,7 @@ msgid "FreeLook"
 msgstr "Szabad nézet"
 
 #: Source/Core/Core/HotkeyManager.cpp:24
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:364
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:363
 #: Source/Core/DolphinQt/ToolBar.cpp:115
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:714
 msgid "Open"
@@ -589,522 +589,528 @@ msgstr "Szünet kapcsoló"
 msgid "Stop"
 msgstr "Stop"
 
-#: Source/Core/Core/HotkeyManager.cpp:31
+#: Source/Core/Core/HotkeyManager.cpp:32
+msgid "Emulation Menu"
+msgstr ""
+
+#: Source/Core/Core/HotkeyManager.cpp:34
 msgid "Toggle Fullscreen"
 msgstr "Teljes képernyő kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:32 Source/Core/DolphinQt/MenuBar.cpp:396
+#: Source/Core/Core/HotkeyManager.cpp:35 Source/Core/DolphinQt/MenuBar.cpp:396
 msgid "Take Screenshot"
 msgstr "Pillanatkép készítése"
 
-#: Source/Core/Core/HotkeyManager.cpp:33
+#: Source/Core/Core/HotkeyManager.cpp:36
 msgid "Exit"
 msgstr "Kilépés"
 
-#: Source/Core/Core/HotkeyManager.cpp:34
+#: Source/Core/Core/HotkeyManager.cpp:37
 msgid "Unlock Cursor"
 msgstr "Kurzor feloldása"
 
-#: Source/Core/Core/HotkeyManager.cpp:35
+#: Source/Core/Core/HotkeyManager.cpp:38
 msgid "Center Mouse"
 msgstr "Egér középre"
 
-#: Source/Core/Core/HotkeyManager.cpp:36
+#: Source/Core/Core/HotkeyManager.cpp:39
 msgid "Activate NetPlay Chat"
 msgstr "NetPlay Chat aktiválása"
 
-#: Source/Core/Core/HotkeyManager.cpp:37
+#: Source/Core/Core/HotkeyManager.cpp:40
 msgid "Control NetPlay Golf Mode"
 msgstr "NetPlay Golf mód vezérlése"
 
-#: Source/Core/Core/HotkeyManager.cpp:39
+#: Source/Core/Core/HotkeyManager.cpp:42
 msgid "Open Achievements"
 msgstr "Teljesítmények megnyitása"
 
-#: Source/Core/Core/HotkeyManager.cpp:42 Source/Core/Core/HotkeyManager.cpp:191
+#: Source/Core/Core/HotkeyManager.cpp:45 Source/Core/Core/HotkeyManager.cpp:194
 msgid "Volume Down"
 msgstr "Hangerő le"
 
-#: Source/Core/Core/HotkeyManager.cpp:43 Source/Core/Core/HotkeyManager.cpp:192
+#: Source/Core/Core/HotkeyManager.cpp:46 Source/Core/Core/HotkeyManager.cpp:195
 msgid "Volume Up"
 msgstr "Hangerő fel"
 
-#: Source/Core/Core/HotkeyManager.cpp:44 Source/Core/Core/HotkeyManager.cpp:193
+#: Source/Core/Core/HotkeyManager.cpp:47 Source/Core/Core/HotkeyManager.cpp:196
 msgid "Volume Toggle Mute"
 msgstr "Némítás kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:46
+#: Source/Core/Core/HotkeyManager.cpp:49
 msgid "Decrease Emulation Speed"
 msgstr "Emulációs sebesség csökkentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:47
+#: Source/Core/Core/HotkeyManager.cpp:50
 msgid "Increase Emulation Speed"
 msgstr "Emulációs sebesség növelése"
 
-#: Source/Core/Core/HotkeyManager.cpp:48
+#: Source/Core/Core/HotkeyManager.cpp:51
 msgid "Disable Emulation Speed Limit"
 msgstr "Emulációs sebességkorlát kikapcsolása"
 
-#: Source/Core/Core/HotkeyManager.cpp:50 Source/Core/Core/HotkeyManager.cpp:303
+#: Source/Core/Core/HotkeyManager.cpp:53 Source/Core/Core/HotkeyManager.cpp:306
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyTAS.cpp:21
 msgid "Frame Advance"
 msgstr "Képkocka léptetés"
 
-#: Source/Core/Core/HotkeyManager.cpp:51
+#: Source/Core/Core/HotkeyManager.cpp:54
 msgid "Frame Advance Decrease Speed"
 msgstr "Képkocka léptetés lassítás"
 
-#: Source/Core/Core/HotkeyManager.cpp:52
+#: Source/Core/Core/HotkeyManager.cpp:55
 msgid "Frame Advance Increase Speed"
 msgstr "Képkocka léptetés gyorsítás"
 
-#: Source/Core/Core/HotkeyManager.cpp:53
+#: Source/Core/Core/HotkeyManager.cpp:56
 msgid "Frame Advance Reset Speed"
 msgstr "Képkocka léptetés alap sebesség"
 
-#: Source/Core/Core/HotkeyManager.cpp:55
+#: Source/Core/Core/HotkeyManager.cpp:58
 msgid "Start Recording"
 msgstr "Felvétel indítása"
 
-#: Source/Core/Core/HotkeyManager.cpp:56
+#: Source/Core/Core/HotkeyManager.cpp:59
 msgid "Play Recording"
 msgstr "Felvétel lejátszása"
 
-#: Source/Core/Core/HotkeyManager.cpp:57
+#: Source/Core/Core/HotkeyManager.cpp:60
 msgid "Export Recording"
 msgstr "Felvétel exportálása"
 
-#: Source/Core/Core/HotkeyManager.cpp:58
+#: Source/Core/Core/HotkeyManager.cpp:61
 msgid "Read-Only Mode"
 msgstr "Írásvédett mód"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:62
+#: Source/Core/Core/HotkeyManager.cpp:65
 msgid "Step Into"
 msgstr "Belépés"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:65 Source/Core/DolphinQt/ToolBar.cpp:105
+#: Source/Core/Core/HotkeyManager.cpp:68 Source/Core/DolphinQt/ToolBar.cpp:105
 msgid "Step Over"
 msgstr "Átlépés"
 
 #. i18n: Here, "Step" is a verb. This feature is used for
 #. going through code step by step.
-#: Source/Core/Core/HotkeyManager.cpp:68 Source/Core/DolphinQt/ToolBar.cpp:108
+#: Source/Core/Core/HotkeyManager.cpp:71 Source/Core/DolphinQt/ToolBar.cpp:108
 msgid "Step Out"
 msgstr "Kilépés"
 
-#: Source/Core/Core/HotkeyManager.cpp:69 Source/Core/DolphinQt/ToolBar.cpp:109
+#: Source/Core/Core/HotkeyManager.cpp:72 Source/Core/DolphinQt/ToolBar.cpp:109
 msgid "Skip"
 msgstr "Átugrás"
 
 #. i18n: Here, PC is an acronym for program counter, not personal computer.
-#: Source/Core/Core/HotkeyManager.cpp:72 Source/Core/DolphinQt/ToolBar.cpp:111
+#: Source/Core/Core/HotkeyManager.cpp:75 Source/Core/DolphinQt/ToolBar.cpp:111
 msgid "Show PC"
 msgstr "Programszámláló megjelenítése"
 
 #. i18n: Here, PC is an acronym for program counter, not personal computer.
-#: Source/Core/Core/HotkeyManager.cpp:74 Source/Core/DolphinQt/ToolBar.cpp:113
+#: Source/Core/Core/HotkeyManager.cpp:77 Source/Core/DolphinQt/ToolBar.cpp:113
 msgid "Set PC"
 msgstr "Programszámláló beállítása"
 
-#: Source/Core/Core/HotkeyManager.cpp:76
+#: Source/Core/Core/HotkeyManager.cpp:79
 #: Source/Core/DolphinQt/Debugger/MemoryViewWidget.cpp:1238
 msgid "Toggle Breakpoint"
 msgstr "Töréspont kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:77
+#: Source/Core/Core/HotkeyManager.cpp:80
 msgid "Add a Breakpoint"
 msgstr "Töréspont hozzáadása"
 
-#: Source/Core/Core/HotkeyManager.cpp:78
+#: Source/Core/Core/HotkeyManager.cpp:81
 msgid "Add a Memory Breakpoint"
 msgstr "Memória töréspont hozzáadása"
 
-#: Source/Core/Core/HotkeyManager.cpp:80
+#: Source/Core/Core/HotkeyManager.cpp:83
 msgid "Press Sync Button"
 msgstr "Nyomd meg a Sync gombot"
 
-#: Source/Core/Core/HotkeyManager.cpp:81
+#: Source/Core/Core/HotkeyManager.cpp:84
 msgid "Connect Wii Remote 1"
 msgstr "Wii Remote 1 csatlakoztatása"
 
-#: Source/Core/Core/HotkeyManager.cpp:82
+#: Source/Core/Core/HotkeyManager.cpp:85
 msgid "Connect Wii Remote 2"
 msgstr "Wii Remote 2 csatlakoztatása"
 
-#: Source/Core/Core/HotkeyManager.cpp:83
+#: Source/Core/Core/HotkeyManager.cpp:86
 msgid "Connect Wii Remote 3"
 msgstr "Wii Remote 3 csatlakoztatása"
 
-#: Source/Core/Core/HotkeyManager.cpp:84
+#: Source/Core/Core/HotkeyManager.cpp:87
 msgid "Connect Wii Remote 4"
 msgstr "Wii Remote 4 csatlakoztatása"
 
-#: Source/Core/Core/HotkeyManager.cpp:85
+#: Source/Core/Core/HotkeyManager.cpp:88
 msgid "Connect Balance Board"
 msgstr "Balance Board csatlakoztatása"
 
-#: Source/Core/Core/HotkeyManager.cpp:86
+#: Source/Core/Core/HotkeyManager.cpp:89
 msgid "Toggle SD Card"
 msgstr "SD kártya kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:87
+#: Source/Core/Core/HotkeyManager.cpp:90
 msgid "Toggle USB Keyboard"
 msgstr "USB billentyűzet kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:88
+#: Source/Core/Core/HotkeyManager.cpp:91
 msgid "Toggle Wii Speak Mute"
 msgstr "Wii Speak némítás kapcsoló"
-
-#: Source/Core/Core/HotkeyManager.cpp:90 Source/Core/Core/HotkeyManager.cpp:94
-#: Source/Core/Core/HotkeyManager.cpp:98 Source/Core/Core/HotkeyManager.cpp:102
-msgid "Next Profile"
-msgstr "Következő profil"
-
-#: Source/Core/Core/HotkeyManager.cpp:91 Source/Core/Core/HotkeyManager.cpp:95
-#: Source/Core/Core/HotkeyManager.cpp:99 Source/Core/Core/HotkeyManager.cpp:103
-msgid "Previous Profile"
-msgstr "Előző profil"
-
-#: Source/Core/Core/HotkeyManager.cpp:92 Source/Core/Core/HotkeyManager.cpp:96
-#: Source/Core/Core/HotkeyManager.cpp:100
-#: Source/Core/Core/HotkeyManager.cpp:104
-msgid "Next Game Profile"
-msgstr "Következő játékprofil"
 
 #: Source/Core/Core/HotkeyManager.cpp:93 Source/Core/Core/HotkeyManager.cpp:97
 #: Source/Core/Core/HotkeyManager.cpp:101
 #: Source/Core/Core/HotkeyManager.cpp:105
+msgid "Next Profile"
+msgstr "Következő profil"
+
+#: Source/Core/Core/HotkeyManager.cpp:94 Source/Core/Core/HotkeyManager.cpp:98
+#: Source/Core/Core/HotkeyManager.cpp:102
+#: Source/Core/Core/HotkeyManager.cpp:106
+msgid "Previous Profile"
+msgstr "Előző profil"
+
+#: Source/Core/Core/HotkeyManager.cpp:95 Source/Core/Core/HotkeyManager.cpp:99
+#: Source/Core/Core/HotkeyManager.cpp:103
+#: Source/Core/Core/HotkeyManager.cpp:107
+msgid "Next Game Profile"
+msgstr "Következő játékprofil"
+
+#: Source/Core/Core/HotkeyManager.cpp:96 Source/Core/Core/HotkeyManager.cpp:100
+#: Source/Core/Core/HotkeyManager.cpp:104
+#: Source/Core/Core/HotkeyManager.cpp:108
 msgid "Previous Game Profile"
 msgstr "Előző játékos profil"
 
-#: Source/Core/Core/HotkeyManager.cpp:107
+#: Source/Core/Core/HotkeyManager.cpp:110
 msgid "Toggle Aspect Ratio Crop"
 msgstr ""
 
-#: Source/Core/Core/HotkeyManager.cpp:108
+#: Source/Core/Core/HotkeyManager.cpp:111
 msgid "Toggle Custom Crop"
 msgstr ""
 
-#: Source/Core/Core/HotkeyManager.cpp:109
+#: Source/Core/Core/HotkeyManager.cpp:112
 msgid "Toggle Aspect Ratio"
 msgstr "Képarány kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:110
+#: Source/Core/Core/HotkeyManager.cpp:113
 msgid "Toggle Skip EFB Access"
 msgstr "EFB-hozzáférés kihagyás kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:111
+#: Source/Core/Core/HotkeyManager.cpp:114
 msgid "Toggle EFB Copies"
 msgstr "EFB másolatok kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:112
+#: Source/Core/Core/HotkeyManager.cpp:115
 msgid "Toggle XFB Copies"
 msgstr "XFB másolatok kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:113
+#: Source/Core/Core/HotkeyManager.cpp:116
 msgid "Toggle XFB Immediate Mode"
 msgstr "XFB azonnali mód kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:114
+#: Source/Core/Core/HotkeyManager.cpp:117
 msgid "Toggle Fog"
 msgstr "Köd kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:115
+#: Source/Core/Core/HotkeyManager.cpp:118
 msgid "Toggle Texture Dumping"
 msgstr "Textúra kimentés kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:116
+#: Source/Core/Core/HotkeyManager.cpp:119
 msgid "Toggle Custom Textures"
 msgstr "Egyedi textúrák kapcsoló"
 
 #. i18n: IR stands for internal resolution
-#: Source/Core/Core/HotkeyManager.cpp:119
+#: Source/Core/Core/HotkeyManager.cpp:122
 msgid "Increase IR"
 msgstr "IR növelése"
 
 #. i18n: IR stands for internal resolution
-#: Source/Core/Core/HotkeyManager.cpp:121
+#: Source/Core/Core/HotkeyManager.cpp:124
 msgid "Decrease IR"
 msgstr "IR csökkentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:123
+#: Source/Core/Core/HotkeyManager.cpp:126
 msgid "Freelook Toggle"
 msgstr "Szabad nézet kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:125
+#: Source/Core/Core/HotkeyManager.cpp:128
 msgid "Toggle 3D Side-by-Side"
 msgstr "Egymás-mellett 3D kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:126
+#: Source/Core/Core/HotkeyManager.cpp:129
 msgid "Toggle 3D Top-Bottom"
 msgstr "Egymás-alatt 3D kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:127
+#: Source/Core/Core/HotkeyManager.cpp:130
 msgid "Toggle 3D Anaglyph"
 msgstr "3D anaglif kapcsoló"
 
-#: Source/Core/Core/HotkeyManager.cpp:128
+#: Source/Core/Core/HotkeyManager.cpp:131
 msgid "Decrease Depth"
 msgstr "Mélység csökkentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:129
+#: Source/Core/Core/HotkeyManager.cpp:132
 msgid "Increase Depth"
 msgstr "Mélység növelése"
 
-#: Source/Core/Core/HotkeyManager.cpp:130
+#: Source/Core/Core/HotkeyManager.cpp:133
 msgid "Decrease Convergence"
 msgstr "Konvergencia csökkentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:131
+#: Source/Core/Core/HotkeyManager.cpp:134
 msgid "Increase Convergence"
 msgstr "Konvergencia növelése"
 
-#: Source/Core/Core/HotkeyManager.cpp:133
+#: Source/Core/Core/HotkeyManager.cpp:136
 msgid "Load State Slot 1"
 msgstr "Állapot betöltése, foglalat 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:134
+#: Source/Core/Core/HotkeyManager.cpp:137
 msgid "Load State Slot 2"
 msgstr "Állapot betöltése, foglalat 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:135
+#: Source/Core/Core/HotkeyManager.cpp:138
 msgid "Load State Slot 3"
 msgstr "Állapot betöltése, foglalat 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:136
+#: Source/Core/Core/HotkeyManager.cpp:139
 msgid "Load State Slot 4"
 msgstr "Állapot betöltése, foglalat 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:137
+#: Source/Core/Core/HotkeyManager.cpp:140
 msgid "Load State Slot 5"
 msgstr "Állapot betöltése, foglalat 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:138
+#: Source/Core/Core/HotkeyManager.cpp:141
 msgid "Load State Slot 6"
 msgstr "Állapot betöltése, foglalat 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:139
+#: Source/Core/Core/HotkeyManager.cpp:142
 msgid "Load State Slot 7"
 msgstr "Állapot betöltése, foglalat 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:140
+#: Source/Core/Core/HotkeyManager.cpp:143
 msgid "Load State Slot 8"
 msgstr "Állapot betöltése, foglalat 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:141
+#: Source/Core/Core/HotkeyManager.cpp:144
 msgid "Load State Slot 9"
 msgstr "Állapot betöltése, foglalat 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:142
+#: Source/Core/Core/HotkeyManager.cpp:145
 msgid "Load State Slot 10"
 msgstr "Állapot betöltése, foglalat 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:143
+#: Source/Core/Core/HotkeyManager.cpp:146
 msgid "Load from Selected Slot"
 msgstr "Betöltés a kiválasztott foglalatból"
 
-#: Source/Core/Core/HotkeyManager.cpp:145
+#: Source/Core/Core/HotkeyManager.cpp:148
 msgid "Save State Slot 1"
 msgstr "Állapot mentése, foglalat 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:146
+#: Source/Core/Core/HotkeyManager.cpp:149
 msgid "Save State Slot 2"
 msgstr "Állapot mentése, foglalat 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:147
+#: Source/Core/Core/HotkeyManager.cpp:150
 msgid "Save State Slot 3"
 msgstr "Állapot mentése, foglalat 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:148
+#: Source/Core/Core/HotkeyManager.cpp:151
 msgid "Save State Slot 4"
 msgstr "Állapot mentése, foglalat 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:149
+#: Source/Core/Core/HotkeyManager.cpp:152
 msgid "Save State Slot 5"
 msgstr "Állapot mentése, foglalat 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:150
+#: Source/Core/Core/HotkeyManager.cpp:153
 msgid "Save State Slot 6"
 msgstr "Állapot mentése, foglalat 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:151
+#: Source/Core/Core/HotkeyManager.cpp:154
 msgid "Save State Slot 7"
 msgstr "Állapot mentése, foglalat 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:152
+#: Source/Core/Core/HotkeyManager.cpp:155
 msgid "Save State Slot 8"
 msgstr "Állapot mentése, foglalat 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:153
+#: Source/Core/Core/HotkeyManager.cpp:156
 msgid "Save State Slot 9"
 msgstr "Állapot mentése, foglalat 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:154
+#: Source/Core/Core/HotkeyManager.cpp:157
 msgid "Save State Slot 10"
 msgstr "Állapot mentése, foglalat 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:155
+#: Source/Core/Core/HotkeyManager.cpp:158
 msgid "Save to Selected Slot"
 msgstr "Mentés a kiválasztott foglalatba"
 
-#: Source/Core/Core/HotkeyManager.cpp:157
+#: Source/Core/Core/HotkeyManager.cpp:160
 msgid "Select State Slot 1"
 msgstr "Állapot kiválasztása, foglalat 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:158
+#: Source/Core/Core/HotkeyManager.cpp:161
 msgid "Select State Slot 2"
 msgstr "Állapot kiválasztása, foglalat 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:159
+#: Source/Core/Core/HotkeyManager.cpp:162
 msgid "Select State Slot 3"
 msgstr "Állapot kiválasztása, foglalat 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:160
+#: Source/Core/Core/HotkeyManager.cpp:163
 msgid "Select State Slot 4"
 msgstr "Állapot kiválasztása, foglalat 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:161
+#: Source/Core/Core/HotkeyManager.cpp:164
 msgid "Select State Slot 5"
 msgstr "Állapot kiválasztása, foglalat 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:162
+#: Source/Core/Core/HotkeyManager.cpp:165
 msgid "Select State Slot 6"
 msgstr "Állapot kiválasztása, foglalat 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:163
+#: Source/Core/Core/HotkeyManager.cpp:166
 msgid "Select State Slot 7"
 msgstr "Állapot kiválasztása, foglalat 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:164
+#: Source/Core/Core/HotkeyManager.cpp:167
 msgid "Select State Slot 8"
 msgstr "Állapot kiválasztása, foglalat 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:165
+#: Source/Core/Core/HotkeyManager.cpp:168
 msgid "Select State Slot 9"
 msgstr "Állapot kiválasztása, foglalat 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:166
+#: Source/Core/Core/HotkeyManager.cpp:169
 msgid "Select State Slot 10"
 msgstr "Állapot kiválasztása, foglalat 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:168
+#: Source/Core/Core/HotkeyManager.cpp:171
 msgid "Load State Last 1"
 msgstr "Állapot betöltése, utolsó 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:169
+#: Source/Core/Core/HotkeyManager.cpp:172
 msgid "Load State Last 2"
 msgstr "Állapot betöltése, utolsó 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:170
+#: Source/Core/Core/HotkeyManager.cpp:173
 msgid "Load State Last 3"
 msgstr "Állapot betöltése, utolsó 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:171
+#: Source/Core/Core/HotkeyManager.cpp:174
 msgid "Load State Last 4"
 msgstr "Állapot betöltése, utolsó 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:172
+#: Source/Core/Core/HotkeyManager.cpp:175
 msgid "Load State Last 5"
 msgstr "Állapot betöltése, utolsó 5"
 
-#: Source/Core/Core/HotkeyManager.cpp:173
+#: Source/Core/Core/HotkeyManager.cpp:176
 msgid "Load State Last 6"
 msgstr "Állapot betöltése, utolsó 6"
 
-#: Source/Core/Core/HotkeyManager.cpp:174
+#: Source/Core/Core/HotkeyManager.cpp:177
 msgid "Load State Last 7"
 msgstr "Állapot betöltése, utolsó 7"
 
-#: Source/Core/Core/HotkeyManager.cpp:175
+#: Source/Core/Core/HotkeyManager.cpp:178
 msgid "Load State Last 8"
 msgstr "Állapot betöltése, utolsó 8"
 
-#: Source/Core/Core/HotkeyManager.cpp:176
+#: Source/Core/Core/HotkeyManager.cpp:179
 msgid "Load State Last 9"
 msgstr "Állapot betöltése, utolsó 9"
 
-#: Source/Core/Core/HotkeyManager.cpp:177
+#: Source/Core/Core/HotkeyManager.cpp:180
 msgid "Load State Last 10"
 msgstr "Állapot betöltése, utolsó 10"
 
-#: Source/Core/Core/HotkeyManager.cpp:179
+#: Source/Core/Core/HotkeyManager.cpp:182
 msgid "Save Oldest State"
 msgstr "Legrégebbi állapot mentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:180 Source/Core/DolphinQt/MenuBar.cpp:415
+#: Source/Core/Core/HotkeyManager.cpp:183 Source/Core/DolphinQt/MenuBar.cpp:415
 msgid "Undo Load State"
 msgstr "Állapot betöltésének visszavonása"
 
-#: Source/Core/Core/HotkeyManager.cpp:181 Source/Core/DolphinQt/MenuBar.cpp:432
+#: Source/Core/Core/HotkeyManager.cpp:184 Source/Core/DolphinQt/MenuBar.cpp:432
 msgid "Undo Save State"
 msgstr "Állapot mentésének visszavonása"
 
-#: Source/Core/Core/HotkeyManager.cpp:182
-#: Source/Core/Core/HotkeyManager.cpp:321
+#: Source/Core/Core/HotkeyManager.cpp:185
+#: Source/Core/Core/HotkeyManager.cpp:324
 #: Source/Core/DolphinQt/GBAWidget.cpp:412
 msgid "Save State"
 msgstr "Állapot mentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:183
-#: Source/Core/Core/HotkeyManager.cpp:320
+#: Source/Core/Core/HotkeyManager.cpp:186
+#: Source/Core/Core/HotkeyManager.cpp:323
 msgid "Load State"
 msgstr "Állapot betöltése"
 
-#: Source/Core/Core/HotkeyManager.cpp:184
+#: Source/Core/Core/HotkeyManager.cpp:187
 msgid "Increase Selected State Slot"
 msgstr "Kiválasztott állapot foglalatának növelése"
 
-#: Source/Core/Core/HotkeyManager.cpp:185
+#: Source/Core/Core/HotkeyManager.cpp:188
 msgid "Decrease Selected State Slot"
 msgstr "Kiválasztott állapot foglalatának csökkentése"
 
-#: Source/Core/Core/HotkeyManager.cpp:187
+#: Source/Core/Core/HotkeyManager.cpp:190
 msgid "Load ROM"
 msgstr "ROM betöltése"
 
-#: Source/Core/Core/HotkeyManager.cpp:188
+#: Source/Core/Core/HotkeyManager.cpp:191
 msgid "Unload ROM"
 msgstr "ROM ürítése"
 
-#: Source/Core/Core/HotkeyManager.cpp:194
+#: Source/Core/Core/HotkeyManager.cpp:197
 msgid "1x"
 msgstr "1x"
 
-#: Source/Core/Core/HotkeyManager.cpp:195
+#: Source/Core/Core/HotkeyManager.cpp:198
 msgid "2x"
 msgstr "2x"
 
-#: Source/Core/Core/HotkeyManager.cpp:196
+#: Source/Core/Core/HotkeyManager.cpp:199
 msgid "3x"
 msgstr "3x"
 
-#: Source/Core/Core/HotkeyManager.cpp:197
+#: Source/Core/Core/HotkeyManager.cpp:200
 msgid "4x"
 msgstr "4x"
 
-#: Source/Core/Core/HotkeyManager.cpp:199
+#: Source/Core/Core/HotkeyManager.cpp:202
 msgid "Show Skylanders Portal"
 msgstr "Skylanders Portal megjelenítése"
 
-#: Source/Core/Core/HotkeyManager.cpp:200
+#: Source/Core/Core/HotkeyManager.cpp:203
 msgid "Show Infinity Base"
 msgstr "Infinity Base megjelenítése"
 
-#: Source/Core/Core/HotkeyManager.cpp:211
+#: Source/Core/Core/HotkeyManager.cpp:214
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:261
 #: Source/Core/DolphinQt/Config/Mapping/WiimoteEmuGeneral.cpp:41
 msgid "Hotkeys"
 msgstr "Gyorsbillentyűk"
 
-#: Source/Core/Core/HotkeyManager.cpp:297
-#: Source/Core/Core/HotkeyManager.cpp:299
+#: Source/Core/Core/HotkeyManager.cpp:300
+#: Source/Core/Core/HotkeyManager.cpp:302
 #: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:206
 #: Source/Core/DolphinQt/Config/Graphics/GraphicsPane.cpp:58
-#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:120
+#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:122
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:21
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:495
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:517
@@ -1113,116 +1119,116 @@ msgstr "Gyorsbillentyűk"
 msgid "General"
 msgstr "Általános"
 
-#: Source/Core/Core/HotkeyManager.cpp:301
+#: Source/Core/Core/HotkeyManager.cpp:304
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGBA.cpp:23
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:24
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:78
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:452
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:79
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:553
 msgid "Volume"
 msgstr "Hangerő"
 
-#: Source/Core/Core/HotkeyManager.cpp:302
+#: Source/Core/Core/HotkeyManager.cpp:305
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:26
 msgid "Emulation Speed"
 msgstr "Emuláció sebessége"
 
-#: Source/Core/Core/HotkeyManager.cpp:304
+#: Source/Core/Core/HotkeyManager.cpp:307
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyTAS.cpp:23
 msgid "Movie"
 msgstr "Film"
 
-#: Source/Core/Core/HotkeyManager.cpp:305
+#: Source/Core/Core/HotkeyManager.cpp:308
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:21
 msgid "Stepping"
 msgstr "Lépés"
 
-#: Source/Core/Core/HotkeyManager.cpp:306
+#: Source/Core/Core/HotkeyManager.cpp:309
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:24
 msgid "Program Counter"
 msgstr "Programszámláló"
 
-#: Source/Core/Core/HotkeyManager.cpp:307
+#: Source/Core/Core/HotkeyManager.cpp:310
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyDebugging.cpp:26
 msgid "Breakpoint"
 msgstr "Töréspont"
 
-#: Source/Core/Core/HotkeyManager.cpp:308
+#: Source/Core/Core/HotkeyManager.cpp:311
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyWii.cpp:20
 #: Source/Core/DolphinQt/Config/SettingsWindow.cpp:202
 msgid "Wii"
 msgstr "Wii"
 
-#: Source/Core/Core/HotkeyManager.cpp:309
+#: Source/Core/Core/HotkeyManager.cpp:312
 msgid "Controller Profile 1"
 msgstr "Vezérlő profil 1"
 
-#: Source/Core/Core/HotkeyManager.cpp:310
+#: Source/Core/Core/HotkeyManager.cpp:313
 msgid "Controller Profile 2"
 msgstr "Vezérlő profil 2"
 
-#: Source/Core/Core/HotkeyManager.cpp:311
+#: Source/Core/Core/HotkeyManager.cpp:314
 msgid "Controller Profile 3"
 msgstr "Vezérlő profil 3"
 
-#: Source/Core/Core/HotkeyManager.cpp:312
+#: Source/Core/Core/HotkeyManager.cpp:315
 msgid "Controller Profile 4"
 msgstr "Vezérlő profil 4"
 
-#: Source/Core/Core/HotkeyManager.cpp:313
+#: Source/Core/Core/HotkeyManager.cpp:316
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGraphics.cpp:20
 msgid "Graphics Toggles"
 msgstr "Grafikai kapcsolók"
 
-#: Source/Core/Core/HotkeyManager.cpp:314
+#: Source/Core/Core/HotkeyManager.cpp:317
 #: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:571
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGraphics.cpp:27
 msgid "Internal Resolution"
 msgstr "Belső felbontás"
 
-#: Source/Core/Core/HotkeyManager.cpp:315
+#: Source/Core/Core/HotkeyManager.cpp:318
 msgid "Freelook"
 msgstr "Szabad nézet"
 
 #. i18n: Stereoscopic 3D
-#: Source/Core/Core/HotkeyManager.cpp:317
+#: Source/Core/Core/HotkeyManager.cpp:320
 #: Source/Core/DolphinQt/Config/Mapping/Hotkey3D.cpp:22
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:507
 msgid "3D"
 msgstr "3D"
 
 #. i18n: Stereoscopic 3D
-#: Source/Core/Core/HotkeyManager.cpp:319
+#: Source/Core/Core/HotkeyManager.cpp:322
 #: Source/Core/DolphinQt/Config/Mapping/Hotkey3D.cpp:25
 msgid "3D Depth"
 msgstr "3D mélység"
 
-#: Source/Core/Core/HotkeyManager.cpp:322
+#: Source/Core/Core/HotkeyManager.cpp:325
 msgid "Select State"
 msgstr "Állapot kiválasztása"
 
-#: Source/Core/Core/HotkeyManager.cpp:323
+#: Source/Core/Core/HotkeyManager.cpp:326
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStatesOther.cpp:22
 msgid "Load Last State"
 msgstr "Legutóbbi állapot betöltése"
 
-#: Source/Core/Core/HotkeyManager.cpp:324
+#: Source/Core/Core/HotkeyManager.cpp:327
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStatesOther.cpp:25
 msgid "Other State Hotkeys"
 msgstr "Egyéb állapot gyorsbillentyűk"
 
-#: Source/Core/Core/HotkeyManager.cpp:325
+#: Source/Core/Core/HotkeyManager.cpp:328
 msgid "GBA Core"
 msgstr "GBA mag"
 
-#: Source/Core/Core/HotkeyManager.cpp:326
+#: Source/Core/Core/HotkeyManager.cpp:329
 msgid "GBA Volume"
 msgstr "GBA hangerő"
 
-#: Source/Core/Core/HotkeyManager.cpp:327
+#: Source/Core/Core/HotkeyManager.cpp:330
 msgid "GBA Window Size"
 msgstr "GBA ablakméret"
 
-#: Source/Core/Core/HotkeyManager.cpp:328
+#: Source/Core/Core/HotkeyManager.cpp:331
 msgid "USB Emulation Devices"
 msgstr "USB emulációs eszközök"
 
@@ -1252,33 +1258,33 @@ msgstr ""
 "\n"
 "DSPHLE: Ismeretlen ucode (CRC = {0:08x}) - AX erőltetése."
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1490
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1832
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1500
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:1842
 #, c++-format
 msgid "Unhandled Media Board Read: offset={0:08x} length={0:08x}"
 msgstr ""
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2030
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2040
 #, c++-format
 msgid "Unhandled Media Board Command:{0:04x}"
 msgstr ""
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2070
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2080
 #, c++-format
 msgid "Unhandled Media Board Write: offset={0:08x} length={0:08x}"
 msgstr ""
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2265
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2275
 #, c++-format
 msgid "Unhandled Media Board Execute:{0:04x}"
 msgstr ""
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2270
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2280
 #, c++-format
 msgid "Unhandled Media Board Command:{0:02x}"
 msgstr ""
 
-#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2318
+#: Source/Core/Core/HW/DVD/AMMediaboard.cpp:2328
 #, c++-format
 msgid "Unknown game ID:{0:08x}, using default controls."
 msgstr ""
@@ -1383,7 +1389,7 @@ msgid "AD16"
 msgstr "AD16"
 
 #: Source/Core/Core/HW/EXI/EXI_Device.h:98 Source/Core/Core/HW/GCPadEmu.h:63
-#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:26
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:32
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:471
 msgid "Microphone"
 msgstr "Mikrofon"
@@ -1495,7 +1501,7 @@ msgstr "Hiba: GBA{0} nem tudta betölteni a mentést {1} alatt"
 msgid "Pad"
 msgstr "Irányító"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:38 Source/Core/Core/HW/GCPadEmu.h:57
+#: Source/Core/Core/HW/GBAPadEmu.h:53 Source/Core/Core/HW/GCPadEmu.h:57
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Classic.h:221
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Drums.cpp:72
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Guitar.cpp:80
@@ -1519,7 +1525,7 @@ msgstr "Irányító"
 msgid "Buttons"
 msgstr "Gombok"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:39 Source/Core/Core/HW/GCPadEmu.h:60
+#: Source/Core/Core/HW/GBAPadEmu.h:54 Source/Core/Core/HW/GCPadEmu.h:60
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Classic.h:225
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.h:122
 #: Source/Core/DolphinQt/Config/Mapping/GBAPadEmu.cpp:23
@@ -1529,13 +1535,13 @@ msgstr "Gombok"
 msgid "D-Pad"
 msgstr "Digitális irányok"
 
-#: Source/Core/Core/HW/GBAPadEmu.h:45
+#: Source/Core/Core/HW/GBAPadEmu.h:60
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Shinkansen.cpp:42
 msgid "SELECT"
 msgstr "SELECT"
 
 #. i18n: The START/PAUSE button on GameCube controllers
-#: Source/Core/Core/HW/GBAPadEmu.h:46 Source/Core/Core/HW/GCPadEmu.cpp:50
+#: Source/Core/Core/HW/GBAPadEmu.h:61 Source/Core/Core/HW/GCPadEmu.cpp:50
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Shinkansen.cpp:43
 msgid "START"
 msgstr "START"
@@ -1840,7 +1846,7 @@ msgstr ""
 #: Source/Core/Core/HW/WiimoteEmu/Extension/Drums.cpp:68
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:295
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:301
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:389
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:393
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/AnalogStick.cpp:93
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/ControlGroup.cpp:50
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/IMUCursor.cpp:43
@@ -2300,12 +2306,12 @@ msgstr ""
 "\n"
 "Letöltöd a gitlab.com webhelyről most?"
 
-#: Source/Core/Core/Movie.cpp:207
+#: Source/Core/Core/Movie.cpp:208
 #, c++-format
 msgid "The recorded game ({0}) is not the same as the selected game ({1})"
 msgstr "A rögzített játék  ({0}) nem egyezik meg a kiválasztott játékkal ({1})"
 
-#: Source/Core/Core/Movie.cpp:350
+#: Source/Core/Core/Movie.cpp:351
 #, c++-format
 msgid ""
 "The disc change to \"{0}\" could not be saved in the .dtm file.\n"
@@ -2314,28 +2320,28 @@ msgstr ""
 "Nem menthető a .dtm fájlba, hogy a lemez erre változik: „{0}”.\n"
 "A lemezkép fájlneve nem lehet hosszabb 40 karakternél."
 
-#: Source/Core/Core/Movie.cpp:871
+#: Source/Core/Core/Movie.cpp:872
 msgid "Invalid recording file"
 msgstr "Érvénytelen rögzített fájl"
 
-#: Source/Core/Core/Movie.cpp:910
+#: Source/Core/Core/Movie.cpp:911
 #, c++-format
 msgid ""
 "Movie {0} indicates that it starts from a savestate, but {1} doesn't exist. "
 "The movie will likely not sync!"
 msgstr ""
 
-#: Source/Core/Core/Movie.cpp:947
+#: Source/Core/Core/Movie.cpp:948
 #, c++-format
 msgid "Failed to read {0}"
 msgstr "{0} olvasása sikertelen"
 
-#: Source/Core/Core/Movie.cpp:956
+#: Source/Core/Core/Movie.cpp:957
 #, c++-format
 msgid "Savestate movie {0} is corrupted, movie recording stopping..."
 msgstr " {0} állapotmentés videó sérült, a felvétel leáll..."
 
-#: Source/Core/Core/Movie.cpp:980
+#: Source/Core/Core/Movie.cpp:981
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie ends before the current frame in the "
@@ -2346,7 +2352,7 @@ msgstr ""
 "előtti. ({0} < {1} bájt) ({2} < {3} képkocka). Folytatás előtt betölthetsz "
 "egy másik mentést."
 
-#: Source/Core/Core/Movie.cpp:1005
+#: Source/Core/Core/Movie.cpp:1006
 #, c++-format
 msgid ""
 "Warning: You loaded a save that's after the end of the current movie. (byte "
@@ -2357,7 +2363,7 @@ msgstr ""
 "utáni. ({0} > {1} bájt) ({2} > {3} bemenet). Folytatás előtt betölthetsz egy "
 "másik mentést, vagy betöltheted ezt a mentést kikapcsolt írásvédett móddal."
 
-#: Source/Core/Core/Movie.cpp:1031
+#: Source/Core/Core/Movie.cpp:1032
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie mismatches on byte {0} ({1:#x}). You "
@@ -2369,7 +2375,7 @@ msgstr ""
 "betöltheted ezt a mentést kikapcsolt írásvédett móddal. Ellenkező esetben "
 "szinkronizációs hibák jelentkezhetnek."
 
-#: Source/Core/Core/Movie.cpp:1047
+#: Source/Core/Core/Movie.cpp:1048
 #, c++-format
 msgid ""
 "Warning: You loaded a save whose movie mismatches on frame {0}. You should "
@@ -2407,32 +2413,32 @@ msgstr ""
 "DLeft={32}, DRight={33}, L={34}, R={35}, LT={36}, RT={37}, AnalogX={38}, "
 "AnalogY={39}, CX={40}, CY={41}, Connected={42}"
 
-#: Source/Core/Core/Movie.cpp:1128
+#: Source/Core/Core/Movie.cpp:1129
 #, c++-format
 msgid "Premature movie end in PlayController. {0} + {1} > {2}"
 msgstr "Túl korai PlayController videó befejezés. {0} + {1} > {2}"
 
-#: Source/Core/Core/Movie.cpp:1193
+#: Source/Core/Core/Movie.cpp:1194
 #, c++-format
 msgid "Change the disc to {0}"
 msgstr "Lemez váltása erre: {0}"
 
-#: Source/Core/Core/Movie.cpp:1218
+#: Source/Core/Core/Movie.cpp:1219
 #, c++-format
 msgid "Premature movie end in PlayWiimote. {0} + 1 > {1}"
 msgstr "Túl korai PlayWiimote videó befejezés. {0} + 1 > {1}"
 
-#: Source/Core/Core/Movie.cpp:1229
+#: Source/Core/Core/Movie.cpp:1230
 #, c++-format
 msgid "Invalid serialized length:{0} in PlayWiimote. byte:{1}"
 msgstr "Érvénytelen szerializált hossz a PlayWiimote-ban: {0}. bájt: {1}"
 
-#: Source/Core/Core/Movie.cpp:1238
+#: Source/Core/Core/Movie.cpp:1239
 #, c++-format
 msgid "Premature movie end in PlayWiimote. {0} + {1} > {2}"
 msgstr "Túl korai PlayWiimote videó befejezés. {0} + {1} > {2}"
 
-#: Source/Core/Core/Movie.cpp:1247
+#: Source/Core/Core/Movie.cpp:1248
 #, c++-format
 msgid "Aborting playback. Error in DeserializeDesiredState. byte:{0}{1}"
 msgstr "Lejátszás megszakítása. Hiba: DeserializeDesiredState. bájt:{0}{1}"
@@ -2483,52 +2489,52 @@ msgstr "A szerver egy ismeretlen hibaüzenetet küldött."
 msgid "Unknown message received with id : {0}"
 msgstr "Ismeretlen üzenet érkezett az alábbi azonosítóval: {0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1037
+#: Source/Core/Core/NetPlayClient.cpp:1042
 #, c++-format
 msgid "Unknown SYNC_SAVE_DATA message received with id: {0}"
 msgstr "Ismeretlen SYNC_SAVE_DATA üzenet érkezett az alábbi azonosítóval: {0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1052
+#: Source/Core/Core/NetPlayClient.cpp:1057
 msgid "Synchronizing save data..."
 msgstr "Mentett adatok szinkronizálása..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1084
+#: Source/Core/Core/NetPlayClient.cpp:1089
 msgid "Failed to delete NetPlay memory card. Verify your write permissions."
 msgstr ""
 "A NetPlay memóriakártya törlése nem sikerült. Ellenőrizd az írási "
 "jogosultságaidat."
 
-#: Source/Core/Core/NetPlayClient.cpp:1108
+#: Source/Core/Core/NetPlayClient.cpp:1113
 msgid "Failed to reset NetPlay GCI folder. Verify your write permissions."
 msgstr ""
 "A NetPlay GCI mappa visszaállítása sikertelen. Ellenőrizd az írási "
 "jogosultságaidat."
 
-#: Source/Core/Core/NetPlayClient.cpp:1139
+#: Source/Core/Core/NetPlayClient.cpp:1144
 msgid "Failed to reset NetPlay NAND folder. Verify your write permissions."
 msgstr ""
 "A NetPlay NAND mappa visszaállítása sikertelen. Ellenőrizd az írási "
 "jogosultságaidat."
 
-#: Source/Core/Core/NetPlayClient.cpp:1145
+#: Source/Core/Core/NetPlayClient.cpp:1150
 msgid "Failed to reset NetPlay redirect folder. Verify your write permissions."
 msgstr ""
 "A NetPlay átirányítási mappa visszaállítása sikertelen. Ellenőrizd az írási "
 "jogosultságaidat."
 
-#: Source/Core/Core/NetPlayClient.cpp:1175
+#: Source/Core/Core/NetPlayClient.cpp:1180
 msgid "Failed to write Mii data."
 msgstr "Mii adat írása sikertelen."
 
-#: Source/Core/Core/NetPlayClient.cpp:1260
+#: Source/Core/Core/NetPlayClient.cpp:1271
 msgid "Failed to write Wii save."
 msgstr "Wii mentés írása sikertelen."
 
-#: Source/Core/Core/NetPlayClient.cpp:1273
+#: Source/Core/Core/NetPlayClient.cpp:1284
 msgid "Failed to write redirected save."
 msgstr "Átirányított mentés írása sikertelen."
 
-#: Source/Core/Core/NetPlayClient.cpp:1294
+#: Source/Core/Core/NetPlayClient.cpp:1305
 #, c++-format
 msgid ""
 "Failed to delete NetPlay GBA{0} save file. Verify your write permissions."
@@ -2536,60 +2542,60 @@ msgstr ""
 "A NetPlay GBA{0} mentési fájl törlése sikertelen. Ellenőrizd az írási "
 "jogosultságaidat."
 
-#: Source/Core/Core/NetPlayClient.cpp:1336
+#: Source/Core/Core/NetPlayClient.cpp:1347
 #, c++-format
 msgid "Unknown SYNC_CODES message received with id: {0}"
 msgstr "Ismeretlen SYNC_CODES üzenet érkezett az alábbi azonosítóval: {0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1369
+#: Source/Core/Core/NetPlayClient.cpp:1380
 msgid "Synchronizing Gecko codes..."
 msgstr "Gecko kódok szinkronizálása..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1436
+#: Source/Core/Core/NetPlayClient.cpp:1447
 msgid "Synchronizing AR codes..."
 msgstr "AR kódok szinkronizálása..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1596
+#: Source/Core/Core/NetPlayClient.cpp:1607
 msgid "Quality of Service (QoS) was successfully enabled."
 msgstr "Quality of Service (QoS) sikeresen engedélyezve."
 
-#: Source/Core/Core/NetPlayClient.cpp:1600
+#: Source/Core/Core/NetPlayClient.cpp:1611
 msgid "Quality of Service (QoS) couldn't be enabled."
 msgstr "Quality of Service (QoS) nem engedélyezhető."
 
-#: Source/Core/Core/NetPlayClient.cpp:1750
+#: Source/Core/Core/NetPlayClient.cpp:1761
 msgid "Game is already running!"
 msgstr "A játék már fut!"
 
-#: Source/Core/Core/NetPlayClient.cpp:1818
+#: Source/Core/Core/NetPlayClient.cpp:1829
 msgid "Data received!"
 msgstr "Adatok fogadva!"
 
-#: Source/Core/Core/NetPlayClient.cpp:1819
+#: Source/Core/Core/NetPlayClient.cpp:1830
 msgid "Error processing data."
 msgstr "Adatfeldolgozási hiba."
 
-#: Source/Core/Core/NetPlayClient.cpp:1847
+#: Source/Core/Core/NetPlayClient.cpp:1858
 msgid "Error processing codes."
 msgstr "Kódfeldolgozási hiba."
 
-#: Source/Core/Core/NetPlayClient.cpp:1860
+#: Source/Core/Core/NetPlayClient.cpp:1871
 msgid "Codes received!"
 msgstr "Kódok fogadva!"
 
-#: Source/Core/Core/NetPlayClient.cpp:1928
+#: Source/Core/Core/NetPlayClient.cpp:1939
 msgid "Traversal server timed out connecting to the host"
 msgstr "Időtúllépés az átjárási szerver és a gazda csatlakozásakor"
 
-#: Source/Core/Core/NetPlayClient.cpp:1931
+#: Source/Core/Core/NetPlayClient.cpp:1942
 msgid "Server rejected traversal attempt"
 msgstr "A szerver elutasította az átjárási kérelmet"
 
-#: Source/Core/Core/NetPlayClient.cpp:1934
+#: Source/Core/Core/NetPlayClient.cpp:1945
 msgid "Invalid host"
 msgstr "Érvénytelen gazda"
 
-#: Source/Core/Core/NetPlayClient.cpp:1937
+#: Source/Core/Core/NetPlayClient.cpp:1948
 #, c++-format
 msgid "Unknown error {0:x}"
 msgstr "Ismeretlen hiba {0:x}"
@@ -2682,8 +2688,8 @@ msgstr ""
 #: Source/Core/Core/NetPlayServer.cpp:1364
 #: Source/Core/Core/NetPlayServer.cpp:1743
 #: Source/Core/Core/NetPlayServer.cpp:2071
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:485
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:882
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:487
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:884
 msgid "Selected game doesn't exist in game list!"
 msgstr "A kiválasztott játék nem létezik a játéklistában!"
 
@@ -2699,15 +2705,15 @@ msgstr "Hiba a mentett adatok szinkronizálásakor!"
 msgid "Error synchronizing cheat codes!"
 msgstr "Hiba a csaláskódok szinkronizálása közben!"
 
-#: Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp:337
-#: Source/Core/Core/PowerPC/Jit64/Jit.cpp:887
-#: Source/Core/Core/PowerPC/JitArm64/Jit.cpp:1079
+#: Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp:343
+#: Source/Core/Core/PowerPC/Jit64/Jit.cpp:909
+#: Source/Core/Core/PowerPC/JitArm64/Jit.cpp:1091
 msgid ""
 "JIT failed to find code space after a cache clear. This should never happen. "
 "Please report this incident on the bug tracker. Dolphin will now exit."
 msgstr ""
 
-#: Source/Core/Core/PowerPC/MMU.cpp:1219
+#: Source/Core/Core/PowerPC/MMU.cpp:1229
 #, c++-format
 msgid ""
 "Invalid write to {0:#010x}, PC = {1:#010x}.\n"
@@ -2716,7 +2722,7 @@ msgid ""
 "advanced settings to accurately emulate game crashes."
 msgstr ""
 
-#: Source/Core/Core/PowerPC/MMU.cpp:1226
+#: Source/Core/Core/PowerPC/MMU.cpp:1236
 #, c++-format
 msgid ""
 "Invalid read from {0:#010x}, PC = {1:#010x}.\n"
@@ -2725,11 +2731,11 @@ msgid ""
 "advanced settings to accurately emulate game crashes."
 msgstr ""
 
-#: Source/Core/Core/State.cpp:344
+#: Source/Core/Core/State.cpp:347
 msgid "Internal LZ4 Error - compression failed"
 msgstr "Belső LZ4 hiba - sikertelen tömörítés"
 
-#: Source/Core/Core/State.cpp:521
+#: Source/Core/Core/State.cpp:524
 #, c++-format
 msgid ""
 "Internal LZO Error - decompression failed ({0}) ({1}) \n"
@@ -2738,24 +2744,24 @@ msgstr ""
 "Belső LZO hiba - sikertelen kibontás ({0}) ({1})\n"
 "Nem sikerült lekérni az elavult savestate verziójának adatait."
 
-#: Source/Core/Core/State.cpp:534
+#: Source/Core/Core/State.cpp:537
 #, c++-format
 msgid ""
 "Internal LZO Error - failed to parse decompressed version cookie and version "
 "string length ({0})"
 msgstr ""
 
-#: Source/Core/Core/State.cpp:549
+#: Source/Core/Core/State.cpp:552
 #, c++-format
 msgid ""
 "Internal LZO Error - failed to parse decompressed version string ({0} / {1})"
 msgstr ""
 
-#: Source/Core/Core/State.cpp:617
+#: Source/Core/Core/State.cpp:620
 msgid "Empty"
 msgstr "Üres"
 
-#: Source/Core/Core/State.cpp:621 Source/Core/DiscIO/Enums.cpp:62
+#: Source/Core/Core/State.cpp:624 Source/Core/DiscIO/Enums.cpp:62
 #: Source/Core/DiscIO/Enums.cpp:106 Source/Core/DiscIO/Enums.cpp:132
 #: Source/Core/DolphinQt/Config/InfoWidget.cpp:87
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:48
@@ -2763,30 +2769,30 @@ msgstr "Üres"
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:129
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:133
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:354
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:748
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:750
 msgid "Unknown"
 msgstr "Ismeretlen"
 
-#: Source/Core/Core/State.cpp:655
+#: Source/Core/Core/State.cpp:658
 #, c++-format
 msgid "Internal LZ4 Error - Tried decompressing {0} bytes"
 msgstr ""
 
-#: Source/Core/Core/State.cpp:675
+#: Source/Core/Core/State.cpp:678
 #, c++-format
 msgid "Internal LZ4 Error - decompression failed ({0}, {1}, {2})"
 msgstr "Belső LZ4 hiba - sikertelen kibontás ({0}, {1}, {2})"
 
-#: Source/Core/Core/State.cpp:689
+#: Source/Core/Core/State.cpp:692
 #, c++-format
 msgid "Internal LZ4 Error - payload size mismatch ({0} / {1}))"
 msgstr ""
 
-#: Source/Core/Core/State.cpp:964
+#: Source/Core/Core/State.cpp:1006
 msgid "There is nothing to undo!"
 msgstr "Nincs mit visszavonni!"
 
-#: Source/Core/Core/State.cpp:980
+#: Source/Core/Core/State.cpp:1022
 msgid "No undo.dtm found, aborting undo load state to prevent movie desyncs"
 msgstr ""
 "Nem található undo.dtm, állás betöltésének megszakítása a videó "
@@ -2994,22 +3000,22 @@ msgid "Korean"
 msgstr "Koreai"
 
 #: Source/Core/DiscIO/Enums.cpp:120
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:222
 msgid "NTSC-J"
 msgstr "NTSC-J"
 
 #: Source/Core/DiscIO/Enums.cpp:123
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:223
 msgid "NTSC-U"
 msgstr "NTSC-U"
 
 #: Source/Core/DiscIO/Enums.cpp:126
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:224
 msgid "PAL"
 msgstr "PAL"
 
 #: Source/Core/DiscIO/Enums.cpp:129
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:231
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:225
 msgid "NTSC-K"
 msgstr "NTSC-K"
 
@@ -3030,16 +3036,16 @@ msgstr "Ez a fájl nem tartalmaz érvényes Wii fájlrendszert."
 msgid "Unable to write to file {0}"
 msgstr "Nem sikerült a fájlba írni {0}"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:106
+#: Source/Core/DiscIO/VolumeVerifier.cpp:105
 msgid "Failed to connect to Redump.info"
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:213
-#: Source/Core/DiscIO/VolumeVerifier.cpp:312
+#: Source/Core/DiscIO/VolumeVerifier.cpp:212
+#: Source/Core/DiscIO/VolumeVerifier.cpp:311
 msgid "Failed to parse Redump.info data"
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:308
+#: Source/Core/DiscIO/VolumeVerifier.cpp:307
 #, c++-format
 msgid ""
 "Serial and/or version data is missing from {0}\n"
@@ -3048,39 +3054,39 @@ msgid ""
 "Example: {2}"
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:338
+#: Source/Core/DiscIO/VolumeVerifier.cpp:337
 msgid "Good dump"
 msgstr "Jó kimentés"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:348
+#: Source/Core/DiscIO/VolumeVerifier.cpp:347
 msgid "Bad dump"
 msgstr "Rossz kimentés"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:350
+#: Source/Core/DiscIO/VolumeVerifier.cpp:349
 msgid "Unknown disc"
 msgstr "Ismeretlen lemez"
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:425
+#: Source/Core/DiscIO/VolumeVerifier.cpp:424
 msgid "The filesystem is invalid or could not be read."
 msgstr "A fájlrendszer érvénytelen, vagy nem olvasható."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:439
+#: Source/Core/DiscIO/VolumeVerifier.cpp:438
 msgid "There are too many partitions in the first partition table."
 msgstr "Túl sok partíció van az első partíciós táblán."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:451
+#: Source/Core/DiscIO/VolumeVerifier.cpp:450
 msgid "The update partition is missing."
 msgstr "A frissítési partíció hiányzik."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:455
+#: Source/Core/DiscIO/VolumeVerifier.cpp:454
 msgid "The data partition is missing."
 msgstr "Az adatpartíció hiányzik."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:459
+#: Source/Core/DiscIO/VolumeVerifier.cpp:458
 msgid "The channel partition is missing."
 msgstr "A csatorna partíció hiányzik."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:463
+#: Source/Core/DiscIO/VolumeVerifier.cpp:462
 msgid "The install partition is missing."
 msgstr "A telepítési partíció hiányzik."
 
@@ -3090,69 +3096,69 @@ msgstr "A telepítési partíció hiányzik."
 #. (French), Clásicos (Spanish), Capolavori (Italian), 클래식 게임 체험판 (Korean).
 #. If your language is not one of the languages above, consider leaving the string untranslated
 #. so that people will recognize it as the name of the game mode.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:474
+#: Source/Core/DiscIO/VolumeVerifier.cpp:473
 msgid "The Masterpiece partitions are missing."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:482
+#: Source/Core/DiscIO/VolumeVerifier.cpp:481
 msgid "The update partition is not at its normal position."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:491
+#: Source/Core/DiscIO/VolumeVerifier.cpp:490
 msgid ""
 "The data partition is not at its normal position. This will affect the "
 "emulated loading times. You will be unable to share input recordings and use "
 "NetPlay with anyone who is using a good dump."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:513
+#: Source/Core/DiscIO/VolumeVerifier.cpp:512
 msgid "The type of a partition could not be read."
 msgstr "A particiótípus nem olvasható."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:529
+#: Source/Core/DiscIO/VolumeVerifier.cpp:528
 #, c++-format
 msgid "The {0} partition is not properly aligned."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:562
+#: Source/Core/DiscIO/VolumeVerifier.cpp:561
 #, c++-format
 msgid "The {0} partition does not seem to contain valid data."
 msgstr "Úgy tűnik, hogy a {0} partíció nem tartalmaz érvényes adatokat."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:584
+#: Source/Core/DiscIO/VolumeVerifier.cpp:583
 #, c++-format
 msgid "The {0} partition is not correctly signed."
 msgstr "A {0} partíció aláírása nem megfelelő."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:591
+#: Source/Core/DiscIO/VolumeVerifier.cpp:590
 #, c++-format
 msgid "The H3 hash table for the {0} partition is not correct."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:604
+#: Source/Core/DiscIO/VolumeVerifier.cpp:603
 #, c++-format
 msgid ""
 "The data size for the {0} partition is not evenly divisible by the block "
 "size."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:633
+#: Source/Core/DiscIO/VolumeVerifier.cpp:632
 #, c++-format
 msgid "The {0} partition does not have a valid file system."
 msgstr "A {0} partíció nem rendelkezik érvényes fájlrendszerrel."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:679
+#: Source/Core/DiscIO/VolumeVerifier.cpp:678
 msgid "The update partition does not contain the IOS used by this title."
 msgstr ""
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title
 #. (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:690
+#: Source/Core/DiscIO/VolumeVerifier.cpp:689
 #, c++-format
 msgid "The {0} partition does not have a valid ticket."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:696
+#: Source/Core/DiscIO/VolumeVerifier.cpp:695
 #, c++-format
 msgid "The {0} partition does not have a valid TMD."
 msgstr ""
@@ -3164,25 +3170,25 @@ msgstr ""
 #. (French), Clásicos (Spanish), Capolavori (Italian), 클래식 게임 체험판 (Korean).
 #. If your language is not one of the languages above, consider leaving the string untranslated
 #. so that people will recognize it as the name of the game mode.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:717
+#: Source/Core/DiscIO/VolumeVerifier.cpp:716
 #, c++-format
 msgid "{0} (Masterpiece)"
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:781
+#: Source/Core/DiscIO/VolumeVerifier.cpp:780
 msgid ""
 "This game has been hacked to fit on a single-layer DVD. Some content such as "
 "pre-rendered videos, extra languages or entire game modes will be broken. "
 "This problem generally only exists in illegal copies of games."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:789
+#: Source/Core/DiscIO/VolumeVerifier.cpp:788
 msgid ""
 "The format that the disc image is saved in does not store the size of the "
 "disc image."
 msgstr "A lemezképfájl formátuma nem tárolja a lemezkép méretét."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:806
+#: Source/Core/DiscIO/VolumeVerifier.cpp:805
 msgid ""
 "This disc image is too small and lacks some data. The problem is most likely "
 "that this is a dual-layer disc that has been dumped as a single-layer disc."
@@ -3190,7 +3196,7 @@ msgstr ""
 "A lemezképfájl túl kicsi, és hiányosak az adatok. A probléma oka nagy "
 "valószínűséggel, hogy egy kétrétegű lemezt egyrétegűként mentettek le."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:809
+#: Source/Core/DiscIO/VolumeVerifier.cpp:808
 msgid ""
 "This disc image is too small and lacks some data. If your dumping program "
 "saved the disc image as several parts, you need to merge them into one file."
@@ -3199,11 +3205,11 @@ msgstr ""
 "több részletben mentette el a lemezképet, össze kell őket egyesítened "
 "egyetlen fájllá."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:836
+#: Source/Core/DiscIO/VolumeVerifier.cpp:835
 msgid "This debug disc image has the size of a retail disc image."
 msgstr "A hibakereső lemezkép mérete megegyezik a retail lemezkép méretével."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:853
+#: Source/Core/DiscIO/VolumeVerifier.cpp:852
 msgid ""
 "This disc image has an unusual size. This will likely make the emulated "
 "loading times longer. You will likely be unable to share input recordings "
@@ -3213,24 +3219,24 @@ msgstr ""
 "időt. Valószínűleg nem fogsz tudni megosztani beviteli felvételeket, és a "
 "NetPlay sem fog működni senkivel, akinek a lemezképe megfelelő."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:859
+#: Source/Core/DiscIO/VolumeVerifier.cpp:858
 msgid "This disc image has an unusual size."
 msgstr "A lemezkép szokatlan méretű."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:887
+#: Source/Core/DiscIO/VolumeVerifier.cpp:886
 #, c++-format
 msgid "The game ID is {0} but should be {1}."
 msgstr "A játék azonosítója {0}, de ennyinek kellene lennie: {1}."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:895
+#: Source/Core/DiscIO/VolumeVerifier.cpp:894
 msgid "The game ID is inconsistent."
 msgstr "A játék azonosítója inkonzisztens."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:906
+#: Source/Core/DiscIO/VolumeVerifier.cpp:905
 msgid "The game ID is unusually short."
 msgstr "A játék azonosítója szokatlanul rövid."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:924
+#: Source/Core/DiscIO/VolumeVerifier.cpp:923
 msgid ""
 "The region code does not match the game ID. If this is because the region "
 "code has been modified, the game might run at the wrong speed, graphical "
@@ -3242,49 +3248,49 @@ msgstr ""
 
 #. i18n: You may want to leave the term "ERROR #002" untranslated,
 #. since the emulated software always displays it in English.
-#: Source/Core/DiscIO/VolumeVerifier.cpp:949
+#: Source/Core/DiscIO/VolumeVerifier.cpp:948
 msgid ""
 "This Korean title is set to use an IOS that typically isn't used on Korean "
 "consoles. This is likely to lead to ERROR #002."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:957
+#: Source/Core/DiscIO/VolumeVerifier.cpp:956
 msgid "This title is set to use an invalid IOS."
 msgstr ""
 
 #. i18n: This is "common" as in "shared", not the opposite of "uncommon"
-#: Source/Core/DiscIO/VolumeVerifier.cpp:971
+#: Source/Core/DiscIO/VolumeVerifier.cpp:970
 msgid "This title is set to use an invalid common key."
 msgstr ""
 
 #. i18n: This is "common" as in "shared", not the opposite of "uncommon"
-#: Source/Core/DiscIO/VolumeVerifier.cpp:984
+#: Source/Core/DiscIO/VolumeVerifier.cpp:983
 #, c++-format
 msgid "The specified common key index is {0} but should be {1}."
 msgstr ""
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:999
+#: Source/Core/DiscIO/VolumeVerifier.cpp:998
 msgid "The ticket is invalid."
 msgstr ""
 
 #. i18n: "Ticket" here is a kind of digital authorization to use a certain title (e.g. a game)
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1007
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1006
 msgid "The ticket is not correctly signed."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1012
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1011
 msgid "The TMD is invalid."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1021
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1020
 msgid ""
 "The TMD is not correctly signed. If you move or copy this title to the SD "
 "Card, the Wii System Menu will not launch it anymore and will also refuse to "
 "copy or move it back to the NAND."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1031
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1030
 msgid ""
 "This disc image is in the NKit format. It is not a good dump in its current "
 "form, but it might become a good dump if converted back. The CRC32 of this "
@@ -3292,7 +3298,7 @@ msgid ""
 "identical."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1066
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1065
 msgid ""
 "Some padding data that should be zero is not zero. This can make the game "
 "freeze at certain points."
@@ -3300,57 +3306,57 @@ msgstr ""
 "A kitöltő adatok egy része, aminek nullának kéne lennie, nem az. Ez a "
 "probléma bizonyos helyeken a játék lefagyásához vezethet."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1251
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1249
 #, c++-format
 msgid "Content {0:08x} is corrupt."
 msgstr "Sérült {0:08x} tartalom."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1338
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1336
 msgid "Some of the data could not be read."
 msgstr "Az adat egy része nem olvasható."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1348
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1346
 #, c++-format
 msgid "Errors were found in {0} blocks in the {1} partition."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1359
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1357
 #, c++-format
 msgid "Errors were found in {0} unused blocks in the {1} partition."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1378
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1376
 msgid "This is a good dump."
 msgstr "Ez egy jó kimentés."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1383
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1381
 msgid ""
 "This is a good dump according to Redump.info, but Dolphin has found "
 "problems. This might be a bug in Dolphin."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1391
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1389
 msgid "Dolphin is unable to verify unlicensed discs."
 msgstr "A Dolphin nem képes ellenőrizni a licensz nélküli lemezeket."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1398
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1396
 msgid ""
 "Dolphin is unable to verify typical TGC files properly, since they are not "
 "dumps of actual discs."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1406
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1404
 msgid "Dolphin is currently unable to verify Triforce games."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1416
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1414
 msgid ""
 "Compared to the Wii disc release of the game, this is a bad dump. Despite "
 "this, it's possible that this is a good dump compared to the Wii U eShop "
 "release of the game. Dolphin can't verify this."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1423
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1421
 msgid ""
 "This is a bad dump. This doesn't necessarily mean that the game won't run "
 "correctly."
@@ -3358,29 +3364,29 @@ msgstr ""
 "Ez egy rossz másolat. Ez nem feltétlenül jelenti azt, hogy a játék nem fog "
 "helyesen futni."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1430
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1428
 msgid "This is a bad dump."
 msgstr "Ez egy rossz kimentés."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1439
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1437
 msgid ""
 "No problems were found. This does not guarantee that this is a good dump, "
 "but since Wii titles contain a lot of verification data, it does mean that "
 "there most likely are no problems that will affect emulation."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1445
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1443
 msgid "No problems were found."
 msgstr "Nem találtunk problémát."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1452
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1450
 msgid ""
 "Compared to the Wii disc release of the game, problems of low severity were "
 "found. Despite this, it's possible that this is a good dump compared to the "
 "Wii U eShop release of the game. Dolphin can't verify this."
 msgstr ""
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1459
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1457
 msgid ""
 "Problems with low severity were found. They will most likely not prevent the "
 "game from running."
@@ -3388,7 +3394,7 @@ msgstr ""
 "Alacsony súlyosságú hibákra bukkantunk. Ezek valószínűleg nem akadályozzák "
 "meg a játék elindulását."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1465
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1463
 msgid ""
 "Problems with medium severity were found. The whole game or certain parts of "
 "the game might not work correctly."
@@ -3396,14 +3402,14 @@ msgstr ""
 "Közepes súlyosságú hibákra bukkantunk. A teljes játék vagy annak bizonyos "
 "részei valószínűleg nem fognak megfelelően működni."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1470
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1468
 msgid ""
 "Problems with high severity were found. The game will most likely not work "
 "at all."
 msgstr ""
 "Súlyos hibákra bukkantunk. A játék nagy valószínűséggel nem fog elindulni."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1478
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1476
 msgid ""
 "\n"
 "\n"
@@ -3415,7 +3421,7 @@ msgstr ""
 "Mivel a GameCube lemezképfájlok kevés hitelesítő adatot tartalmaznak, ezért "
 "előfordulhatnak olyan hibák, amiket a Dolphin nem képes észlelni."
 
-#: Source/Core/DiscIO/VolumeVerifier.cpp:1484
+#: Source/Core/DiscIO/VolumeVerifier.cpp:1482
 msgid ""
 "\n"
 "\n"
@@ -3582,7 +3588,7 @@ msgid "Password"
 msgstr "Jelszó"
 
 #: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:76
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:214
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:221
 msgid "Log In"
 msgstr "Bejelentkezés"
 
@@ -3700,33 +3706,42 @@ msgid ""
 "accumulated value, such as 60 out of 120 stars."
 msgstr ""
 
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:134
+msgid "Play Sounds for Notifications"
+msgstr ""
+
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:136
+msgid ""
+"Play audio cues for unlocking achievements and submitting to leaderboards."
+msgstr ""
+
 #. i18n: Settings that affect the functionality of unlocking achievements.
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:143
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:147
 msgid "Function Settings"
 msgstr "Funkció beállítások"
 
 #. i18n: Settings that affect how achievements are displayed while playing.
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:149
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:153
 msgid "Display Settings"
 msgstr "Megjelenési beállítások"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:216
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:223
 msgid "To log in, stop the current emulation."
 msgstr "A bejelentkezéshez le kell állítanod a jelenlegi emulációt."
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:302
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:315
 msgid "Confirm Logout"
 msgstr "Kijelentkezés megerősítése"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:302
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:315
 msgid "Are you sure you want to log out of RetroAchievements?"
 msgstr "Biztosan kijelentkezel a RetroAchievementsből?"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:316
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:329
 msgid "Confirm Hardcore Off"
 msgstr "Hardcore kikapcsolásának megerősítése"
 
-#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:316
+#: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:329
 msgid "Are you sure you want to turn hardcore mode off?"
 msgstr "Biztosan ki szeretnéd kapcsolni a hardcore módot?"
 
@@ -3741,7 +3756,7 @@ msgid "Settings"
 msgstr "Beállítások"
 
 #: Source/Core/DolphinQt/Achievements/AchievementsWindow.cpp:62
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:346
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:345
 #: Source/Core/DolphinQt/ConvertDialog.cpp:422
 #: Source/Core/DolphinQt/Settings/WiiPane.cpp:238
 #: Source/Core/DolphinQt/Settings/WiiPane.cpp:262
@@ -4143,7 +4158,7 @@ msgstr "Leírás"
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:119
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:284
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:296
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:159
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:188
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:240
@@ -4164,21 +4179,21 @@ msgstr "Jelenlegi érték"
 msgid "Cheats Manager"
 msgstr "Csalás kezelő"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:133
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:410
+#: Source/Core/DolphinQt/CheatsManager.cpp:143
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:409
 msgid "AR Code"
 msgstr "AR kód"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:137
+#: Source/Core/DolphinQt/CheatsManager.cpp:147
 #: Source/Core/DolphinQt/Config/PropertiesDialog.cpp:64
 msgid "Gecko Codes"
 msgstr "Gecko kódok"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:142
+#: Source/Core/DolphinQt/CheatsManager.cpp:152
 msgid "Start New Cheat Search"
 msgstr "Új csalás keresés indítása"
 
-#: Source/Core/DolphinQt/CheatsManager.cpp:155
+#: Source/Core/DolphinQt/CheatsManager.cpp:165
 msgid "Cheat Search"
 msgstr "Csalás keresése"
 
@@ -4282,13 +4297,13 @@ msgstr ""
 
 #: Source/Core/DolphinQt/Config/CheatCodeEditor.cpp:195
 #: Source/Core/DolphinQt/Config/CheatCodeEditor.cpp:251
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:263
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:386
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:262
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:385
 #: Source/Core/DolphinQt/Config/GameConfigEdit.cpp:185
 #: Source/Core/DolphinQt/Config/GameConfigEdit.cpp:195
 #: Source/Core/DolphinQt/Config/GeckoCodeWidget.cpp:437
 #: Source/Core/DolphinQt/Config/LogConfigWidget.cpp:46
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:649
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:653
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:287
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:326
 #: Source/Core/DolphinQt/Config/NewPatchDialog.cpp:228
@@ -4321,15 +4336,15 @@ msgstr ""
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:344
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:374
 #: Source/Core/DolphinQt/Main.cpp:238 Source/Core/DolphinQt/Main.cpp:254
-#: Source/Core/DolphinQt/Main.cpp:261 Source/Core/DolphinQt/MainWindow.cpp:311
-#: Source/Core/DolphinQt/MainWindow.cpp:319
-#: Source/Core/DolphinQt/MainWindow.cpp:1224
-#: Source/Core/DolphinQt/MainWindow.cpp:1643
-#: Source/Core/DolphinQt/MainWindow.cpp:1650
-#: Source/Core/DolphinQt/MainWindow.cpp:1710
-#: Source/Core/DolphinQt/MainWindow.cpp:1717
-#: Source/Core/DolphinQt/MainWindow.cpp:1823
-#: Source/Core/DolphinQt/MainWindow.cpp:1931
+#: Source/Core/DolphinQt/Main.cpp:261 Source/Core/DolphinQt/MainWindow.cpp:309
+#: Source/Core/DolphinQt/MainWindow.cpp:317
+#: Source/Core/DolphinQt/MainWindow.cpp:1222
+#: Source/Core/DolphinQt/MainWindow.cpp:1631
+#: Source/Core/DolphinQt/MainWindow.cpp:1638
+#: Source/Core/DolphinQt/MainWindow.cpp:1698
+#: Source/Core/DolphinQt/MainWindow.cpp:1705
+#: Source/Core/DolphinQt/MainWindow.cpp:1811
+#: Source/Core/DolphinQt/MainWindow.cpp:1919
 #: Source/Core/DolphinQt/MenuBar.cpp:223 Source/Core/DolphinQt/MenuBar.cpp:1433
 #: Source/Core/DolphinQt/MenuBar.cpp:1523
 #: Source/Core/DolphinQt/MenuBar.cpp:1546
@@ -4343,11 +4358,11 @@ msgstr ""
 #: Source/Core/DolphinQt/MenuBar.cpp:1906
 #: Source/Core/DolphinQt/MenuBar.cpp:1958
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:311
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:476
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:729
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:974
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1097
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1107
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:478
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:731
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:976
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1099
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1109
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:339
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:345
 #: Source/Core/DolphinQt/NetPlay/NetPlaySetupDialog.cpp:352
@@ -4468,7 +4483,7 @@ msgstr "Mégse"
 #: Source/Core/DolphinQt/Config/ControllerInterface/DualShockUDPClientWidget.cpp:28
 #: Source/Core/DolphinQt/Config/FreeLookWidget.cpp:31
 #: Source/Core/DolphinQt/Config/Graphics/AdvancedWidget.cpp:107
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:513
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:512
 msgid "Enable"
 msgstr "Engedélyezés"
 
@@ -4542,16 +4557,16 @@ msgstr "Egyéb partíció (%1)"
 msgid "Choose Folder to Extract To"
 msgstr "Válassz mappát a kitömörítéshez"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:243
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:242
 msgid "Extract Files..."
 msgstr "Fájlok kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:253
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:252
 msgid "Extract System Data..."
 msgstr "Rendszeradatok kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:260
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:384
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:259
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:383
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:314
 #: Source/Core/DolphinQt/ConvertDialog.cpp:522
 #: Source/Core/DolphinQt/GameList/GameList.cpp:667
@@ -4561,44 +4576,44 @@ msgstr "Rendszeradatok kibontása..."
 msgid "Success"
 msgstr "Siker"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:261
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:260
 msgid "Successfully extracted system data."
 msgstr "Rendszeradatok sikeresen kibontva."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:263
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:262
 msgid "Failed to extract system data."
 msgstr "Rendszeradatok kibontása sikertelen."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:270
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:269
 msgid "Extract Entire Disc..."
 msgstr "Teljes lemez kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:294
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:293
 msgid "Extract Entire Partition..."
 msgstr "Teljes partíció kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:301
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:300
 msgid "Extract File..."
 msgstr "Fájl kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:303
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:773
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:302
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:772
 msgid "Save File To"
 msgstr "Fájl mentése ide"
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:357
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:356
 msgid "Extracting All Files..."
 msgstr "Összes fájl kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:358
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:357
 msgid "Extracting Directory..."
 msgstr "Könyvtár kibontása..."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:384
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:383
 msgid "Successfully extracted file."
 msgstr "Fájl sikeresen kibontva."
 
-#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:386
+#: Source/Core/DolphinQt/Config/FilesystemWidget.cpp:385
 msgid "Failed to extract file."
 msgstr "Fájl kibontása sikertelen."
 
@@ -4908,8 +4923,8 @@ msgstr "Ezek a beállítások felülírják a Dolphin alapbeállításait."
 #: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:413
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:259
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:522
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:121
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:139
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:133
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:151
 #: Source/Core/DolphinQt/NetPlay/PadMappingDialog.cpp:83
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:860
 msgid "None"
@@ -6500,7 +6515,7 @@ msgstr "Leírás: %1"
 msgid "Graphics mods are currently disabled."
 msgstr "A grafikai modok jelenleg ki vannak kapcsolva."
 
-#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:43
+#: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:45
 msgid "Post-Processing Shader Configuration"
 msgstr ""
 
@@ -6595,12 +6610,12 @@ msgid "Save as..."
 msgstr "Mentés másként..."
 
 #: Source/Core/DolphinQt/Config/InfoWidget.cpp:199
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:583
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:582
 #: Source/Core/DolphinQt/GBAWidget.cpp:210
 #: Source/Core/DolphinQt/GBAWidget.cpp:240
-#: Source/Core/DolphinQt/MainWindow.cpp:809
-#: Source/Core/DolphinQt/MainWindow.cpp:1514
-#: Source/Core/DolphinQt/MainWindow.cpp:1526
+#: Source/Core/DolphinQt/MainWindow.cpp:807
+#: Source/Core/DolphinQt/MainWindow.cpp:1512
+#: Source/Core/DolphinQt/MainWindow.cpp:1524
 msgid "Select a File"
 msgstr "Válassz egy fájlt"
 
@@ -6656,7 +6671,7 @@ msgid "Toggle All Log Types"
 msgstr "Minden naplótípus kapcsoló"
 
 #: Source/Core/DolphinQt/Config/LogWidget.cpp:32
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:241
 msgid "Log"
 msgstr "Napló"
@@ -6668,9 +6683,9 @@ msgstr "Sortörés"
 #: Source/Core/DolphinQt/Config/LogWidget.cpp:135
 #: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:292
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:182
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:182
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:181
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:103
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:116
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:128
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:94
 msgid "Clear"
 msgstr "Törlés"
@@ -6703,6 +6718,18 @@ msgid ""
 "for \"Phantasy Star Online Episode I & II\". If you are unsure, turn back "
 "now and configure a \"Standard Controller\"."
 msgstr ""
+
+#. i18n: %1 is a number from 1 to 4.
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:35
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:76
+msgid "Microphone %1 Configuration"
+msgstr "Mikrofon %1 konfiguráció"
+
+#: Source/Core/DolphinQt/Config/Mapping/GCMicrophone.cpp:39
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:79
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:60
+msgid "Mute"
+msgstr "Némítás"
 
 #: Source/Core/DolphinQt/Config/Mapping/GCPadWiiUConfigDialog.cpp:27
 msgid "GameCube Controller Adapter at Port %1"
@@ -6740,8 +6767,8 @@ msgstr "Frissítési gyakoriság: %1 Hz"
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:479
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:255
 #: Source/Core/DolphinQt/NetPlay/PadMappingDialog.cpp:42
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:233
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:492
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:248
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:593
 msgid "Wii Remote %1"
 msgstr "Wii Remote %1"
 
@@ -6752,8 +6779,8 @@ msgstr "Ablakméret"
 
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStates.cpp:21
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:150
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:371
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:185
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:370
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:184
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:105
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:710
 msgid "Save"
@@ -6761,9 +6788,9 @@ msgstr "Mentés"
 
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyStates.cpp:23
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:149
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:184
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:183
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:104
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:118
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:130
 msgid "Load"
 msgstr "Betöltés"
 
@@ -6863,51 +6890,51 @@ msgstr ", vessző"
 msgid "Functions"
 msgstr "Funkciók"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:365
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:369
 msgid "User Variables"
 msgstr "Felhasználói változók"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:367
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:371
 msgid ""
 "User defined variables usable in the control expression.\n"
 "You can use them to save or retrieve values between\n"
 "inputs and outputs of the same parent controller."
 msgstr ""
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:370
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:374
 msgid "Reset Values"
 msgstr "Értékek visszaállítása"
 
 #. i18n: Controller input values are multiplied by this percentage value.
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:379
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:383
 msgid "Multiplier"
 msgstr "Szorzó"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:529
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:533
 msgid "[ ... ]"
 msgstr "[ ... ]"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:533
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:537
 #: Source/Core/DolphinQt/Config/Mapping/MappingCommon.cpp:57
 msgid "[ Press Now ]"
 msgstr "[ Most nyomd ]"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:649
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:653
 msgid "The expression contains a syntax error."
 msgstr "A kifejezés szintaxis hibát tartalmaz."
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:722
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:742
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:726
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:746
 msgid "default"
 msgstr "alapértelmezett"
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:744
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:748
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:436
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:125
 msgid "disconnected"
 msgstr ""
 
-#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:796
+#: Source/Core/DolphinQt/Config/Mapping/IOWindow.cpp:800
 msgid "Invalid Expression."
 msgstr "Érvénytelen kifejezés."
 
@@ -6930,37 +6957,37 @@ msgstr ""
 "Középső kattintás a törléshez."
 
 #. i18n: A button to start the process of game controller analog stick mapping and calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1072
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1073
 msgid "Map and Calibrate"
 msgstr "Hozzárendelés és kalibrálás"
 
 #. i18n: A button to start the process of game controller analog stick calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1075
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1076
 msgid "Calibrate"
 msgstr "Kalibrálás"
 
 #. i18n: A button to calibrate the center and extremities of a game controller analog stick.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1078
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1079
 msgid "Center and Calibrate"
 msgstr "Középpont és kalibrálás"
 
 #. i18n: A button to reset game controller analog stick calibration.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1081
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1082
 msgid "Reset Calibration"
 msgstr "Kalibrálás visszaállítása"
 
 #. i18n: A button to stop a game controller button mapping process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1108
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1109
 msgid "Cancel Mapping"
 msgstr "Hozzárendelés megszakítása"
 
 #. i18n: A button to abort a game controller calibration process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1134
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1135
 msgid "Cancel Calibration"
 msgstr "Kalibrálás megszakítása"
 
 #. i18n: A button to finalize a game controller calibration process.
-#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1138
+#: Source/Core/DolphinQt/Config/Mapping/MappingIndicator.cpp:1139
 msgid "Finish Calibration"
 msgstr "Kalibrálás befejezése"
 
@@ -6977,7 +7004,7 @@ msgid "Reset All"
 msgstr "Összes visszaállítása"
 
 #: Source/Core/DolphinQt/Config/Mapping/MappingWidget.cpp:383
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:705
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:707
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:184
 #: Source/Core/DolphinQt/Settings/GameCubePane.cpp:102
 msgid "..."
@@ -7004,8 +7031,8 @@ msgid "Profile"
 msgstr "Profil"
 
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:158
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:589
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:602
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:588
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:601
 #: Source/Core/DolphinQt/Debugger/EditSymbolDialog.cpp:29
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:102
 msgid "Delete"
@@ -7025,8 +7052,8 @@ msgstr "A profil '%1' nem létezik"
 #: Source/Core/DolphinQt/ConvertDialog.cpp:394
 #: Source/Core/DolphinQt/GameList/GameList.cpp:682
 #: Source/Core/DolphinQt/GameList/GameList.cpp:848
-#: Source/Core/DolphinQt/MainWindow.cpp:1022
-#: Source/Core/DolphinQt/MainWindow.cpp:1844
+#: Source/Core/DolphinQt/MainWindow.cpp:1020
+#: Source/Core/DolphinQt/MainWindow.cpp:1832
 #: Source/Core/DolphinQt/WiiUpdate.cpp:137
 msgid "Confirm"
 msgstr "Megerősítés"
@@ -7182,7 +7209,7 @@ msgid "Add"
 msgstr "Hozzáadás"
 
 #: Source/Core/DolphinQt/Config/NewPatchDialog.cpp:126
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:428
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:451
 msgid "Type"
@@ -7661,7 +7688,7 @@ msgid "No input"
 msgstr "Nincs bemenet"
 
 #: Source/Core/DolphinQt/Debugger/AssembleInstructionDialog.cpp:120
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:628
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:630
 #: Source/Core/DolphinQt/NKitWarningDialog.cpp:57
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:708
 msgid "OK"
@@ -7676,53 +7703,53 @@ msgstr "Utasítás: %1"
 msgid "Assembler"
 msgstr "Összeállító"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:309
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:805
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:308
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:804
 msgid "Unsaved Changes"
 msgstr "Mentetlen változtatások"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:310
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:309
 msgid ""
 "You have %1 unsaved assembly tabs open\n"
 "\n"
 "Do you want to save all and exit?"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:365
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:181
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:364
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:180
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:101
 msgid "New"
 msgstr "Új"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:366
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:365
 msgid "Assemble"
 msgstr "Összeállítás"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:370
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:369
 msgid "Inject"
 msgstr "Beszúrás"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:409
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:408
 msgid "Raw"
 msgstr "Nyers"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:411
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:410
 msgid "Gecko (04)"
 msgstr "Gecko (04)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:412
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:411
 msgid "Gecko (C0)"
 msgstr "Gecko (C0)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:413
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:412
 msgid "Gecko (C2)"
 msgstr "Gecko (C2)"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:417
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:416
 msgid "Base Address"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:438
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:437
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:276
 #: Source/Core/DolphinQt/MenuBar.cpp:1539
 #: Source/Core/DolphinQt/MenuBar.cpp:1598
@@ -7731,55 +7758,55 @@ msgstr ""
 msgid "Input"
 msgstr "Bemenet"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:446
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:445
 msgid "Output"
 msgstr "Kimenet"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:456
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:455
 msgid "Error Log"
 msgstr "Hibanapló"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:528
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:527
 msgid ""
 "<span style=\"color:#ffcc00\">Warning</span> invalid base address, "
 "defaulting to 0"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:585
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:584
 msgid "All Assembly files"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:586
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:769
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:585
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:768
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:360
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:437
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:588
-#: Source/Core/DolphinQt/MainWindow.cpp:814
+#: Source/Core/DolphinQt/MainWindow.cpp:812
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:138
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:344
 #: Source/Core/DolphinQt/Settings/PathPane.cpp:53
 msgid "All Files"
 msgstr "Minden fájl"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:706
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:705
 msgid "New File"
 msgstr "Új fájl"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:708
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:707
 msgid "New File (%1)"
 msgstr "Új fájl (%1)"
 
 #. i18n: This asterisk is added to the title of an editor to indicate that it has unsaved
 #. changes
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:714
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:713
 msgid "%1 *"
 msgstr "%1 *"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:731
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:730
 msgid "Failed to open file"
 msgstr "Nem sikerült megnyitni a fájlt"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:732
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:731
 msgid ""
 "Failed to read the contents of file:\n"
 "%1"
@@ -7787,11 +7814,11 @@ msgstr ""
 "Nem sikerült beolvasni a fájl tartalmát:\n"
 "%1"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:768
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:767
 msgid "Assembly File"
 msgstr "Összeállítási fájl"
 
-#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:806
+#: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:805
 msgid ""
 "There are unsaved changes in \"%1\".\n"
 "\n"
@@ -7935,7 +7962,7 @@ msgstr "hamis"
 #: Source/Core/DolphinQt/Debugger/BranchWatchDialog.cpp:475
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:155
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:274
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:286
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
 msgid "Condition"
 msgstr ""
 
@@ -8288,13 +8315,13 @@ msgstr "Eddig:"
 
 #. i18n: This is a selectable condition when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:130
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "Read"
 msgstr ""
 
 #. i18n: This is a selectable condition when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:132
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:286
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
 msgid "Write"
 msgstr ""
 
@@ -8310,7 +8337,7 @@ msgstr "Naplóba írás"
 
 #. i18n: This is a selectable action when adding a breakpoint
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:139
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "Break"
 msgstr ""
 
@@ -8464,42 +8491,42 @@ msgstr ""
 msgid "Breakpoints"
 msgstr "Töréspontok"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:180
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:521
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:179
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:520
 msgid "Disable"
 msgstr "Letiltás"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:249
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:248
 msgid "Edit Conditional"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:249
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:248
 msgid "Edit conditional expression"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 msgid "Active"
 msgstr "Aktív"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:283
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:282
 msgid "Function"
 msgstr "Funkció"
 
 #. i18n: The address where a breakpoint ends
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:285
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:284
 msgid "End Addr"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:587
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:586
 msgid "Show in Code"
 msgstr "Megjelenítés a Kódban"
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:588
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:601
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:587
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:600
 msgid "Edit..."
 msgstr "Szerkesztés..."
 
-#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:600
+#: Source/Core/DolphinQt/Debugger/BreakpointWidget.cpp:599
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:358
 msgid "Show in Memory"
 msgstr "Megjelenítés a Memóriában"
@@ -8625,7 +8652,7 @@ msgid "Run Until"
 msgstr ""
 
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:701
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:316
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:315
 msgid "Keep Running"
 msgstr ""
 
@@ -8642,7 +8669,7 @@ msgstr ""
 "Végrehajtott utasítások:  %1"
 
 #: Source/Core/DolphinQt/Debugger/CodeViewWidget.cpp:730
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:314
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:313
 msgid ""
 "<font color='#ff0000'>AutoStepping timed out. Current instruction is "
 "irrelevant."
@@ -9048,7 +9075,7 @@ msgstr "ASCII"
 #. i18n: Floating-point (non-integer) number
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:142
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:202
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:171
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:170
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:97
 msgid "Float"
 msgstr ""
@@ -9056,7 +9083,7 @@ msgstr ""
 #. i18n: A double precision floating point number
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:143
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:203
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:173
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:172
 msgid "Double"
 msgstr ""
 
@@ -9197,7 +9224,7 @@ msgid "Labels"
 msgstr "Címkék"
 
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:256
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:138
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:140
 msgid "Data"
 msgstr "Adat"
 
@@ -9339,7 +9366,7 @@ msgid "No"
 msgstr "Nem"
 
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:194
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:182
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:184
 msgid "Network"
 msgstr "Hálózat"
 
@@ -9458,70 +9485,70 @@ msgstr "Regiszterek"
 
 #. i18n: This kind of "watch" is used for watching emulated memory.
 #. It's not related to timekeeping devices.
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:150
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:149
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:129
 msgid "Add to &watch"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:155
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:154
 msgid "Add memory &breakpoint"
 msgstr "Memória &töréspont hozzáadása"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:157
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:156
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:131
 msgid "View &memory"
 msgstr "&memória megtekintése"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:159
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:158
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:132
 msgid "View &code"
 msgstr " &kód megtekintése"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:167
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:166
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:91
 msgid "Hexadecimal"
 msgstr "Hexadecimális"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:168
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:167
 msgid "Signed Integer"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:169
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:168
 msgid "Unsigned Integer"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:177
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:176
 msgid "All Hexadecimal"
 msgstr "Minden hexadecimális"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:179
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:178
 msgid "All Signed Integer"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:181
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:180
 msgid "All Unsigned Integer"
 msgstr ""
 
 #. i18n: A floating point number
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:184
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:183
 msgid "All Float"
 msgstr ""
 
 #. i18n: A double precision floating point number
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:187
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:186
 msgid "All Double"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:196
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:195
 msgid "Run until hit (ignoring breakpoints)"
 msgstr ""
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:302
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:301
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:371
 msgid "Update"
 msgstr "Frissítés"
 
-#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:313
+#: Source/Core/DolphinQt/Debugger/RegisterWidget.cpp:312
 msgid "Timed Out"
 msgstr "Lejárt az idő"
 
@@ -9718,58 +9745,30 @@ msgstr ""
 "%1\n"
 "csatlakozni szeretne a partidhoz."
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:28
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:23
 msgid "Logitech USB Microphone Manager"
 msgstr "Logitech USB mikrofonkezelő"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:46
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:49
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:41
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:44
 msgid "Some settings cannot be changed when emulation is running."
 msgstr "Egyes beállítások nem módosíthatók emuláció közben."
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:65
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:60
 msgid "Emulate Logitech USB Mic %1"
 msgstr "Logitech USB mikrofon %1 emulálása"
 
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:75
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:62
+#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:70
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:57
 msgid "Microphone Configuration"
 msgstr "Mikrofon konfiguráció"
 
-#. i18n: %1 is a number from 1 to 4.
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:81
-msgid "Microphone %1 Configuration"
-msgstr "Mikrofon %1 konfiguráció"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:84
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:65
-msgid "Mute"
-msgstr "Némítás"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:95
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:98
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:80
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:83
-#, c-format
-msgid "Volume modifier (value: %1dB)"
-msgstr "Hangerő szabályozó (érték: %1dB)"
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:118
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:101
-msgid "Audio backend unsupported"
-msgstr ""
-
-#: Source/Core/DolphinQt/EmulatedUSB/LogitechMicWindow.cpp:121
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:104
-msgid "Autodetect preferred microphone"
-msgstr "Preferált mikrofon automatikus felismerése"
-
 #. i18n: Window for managing the Wii Speak microphone
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:29
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:24
 msgid "Wii Speak Manager"
 msgstr "Wii Speak kezelő"
 
-#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:55
+#: Source/Core/DolphinQt/EmulatedUSB/WiiSpeakWindow.cpp:50
 msgid "Emulate Wii Speak"
 msgstr "Wii Speak emulálása"
 
@@ -10380,7 +10379,7 @@ msgid "&Interframe Blending"
 msgstr ""
 
 #: Source/Core/DolphinQt/GBAWidget.cpp:571
-#: Source/Core/DolphinQt/MainWindow.cpp:1823
+#: Source/Core/DolphinQt/MainWindow.cpp:1811
 #: Source/Core/DolphinQt/RenderWidget.cpp:121
 msgid "Failed to open '%1'"
 msgstr "'%1' megnyitása sikertelen"
@@ -10735,69 +10734,69 @@ msgid "Unknown error."
 msgstr "Ismeretlen hiba."
 
 #. i18n: Window for managing Disney Infinity figures
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:41
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:43
 msgid "Infinity Manager"
 msgstr "Infinity kezelő"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:65
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:67
 msgid "Emulate Infinity Base"
 msgstr "Infinity Base emulálása"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:79
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:83
 msgid "Active Infinity Figures:"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:83
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:95
 msgid "Play Set/Power Disc"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:85
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:97
 msgid "Power Disc Two"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:87
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:99
 msgid "Power Disc Three"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:89
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:101
 msgid "Player One"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:91
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:103
 msgid "Player One Ability One"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:93
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:105
 msgid "Player One Ability Two"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:95
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:107
 msgid "Player Two"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:97
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:109
 msgid "Player Two Ability One"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:99
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:111
 msgid "Player Two Ability Two"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:117
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:257
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:129
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:271
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:589
 msgid "Create"
 msgstr "Létrehozás"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:147
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:159
 msgid "Select Figure File"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:174
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:186
 msgid "Failed to open the Infinity file!"
 msgstr "Nem sikerült megnyitni az Infinity fájlt!"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:175
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:187
 msgid ""
 "Failed to open the Infinity file:\n"
 "%1\n"
@@ -10805,11 +10804,11 @@ msgid ""
 "The file may already be in use on the base."
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:184
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:196
 msgid "Failed to read the Infinity file!"
 msgstr "Nem sikerült beolvasni az Infinity fájlt!"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:185
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:197
 msgid ""
 "Failed to read the Infinity file:\n"
 "%1\n"
@@ -10821,46 +10820,46 @@ msgstr ""
 "\n"
 "A fájl túl kicsi."
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:199
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:211
 msgid "Infinity Figure Creator"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:230
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:242
 msgid "--Unknown--"
 msgstr "--Ismeretlen--"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:248
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:260
 msgid "Figure Number:"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:275
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:289
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:599
 #: Source/Core/DolphinQt/SkylanderPortal/SkylanderPortalWindow.cpp:606
 msgid "Error converting value"
 msgstr "Érték konvertálási hiba"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:275
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:289
 msgid "Character entered is invalid!"
 msgstr "A megadott karakter érvénytelen!"
 
 #. i18n: This is used to create a file name. The string must end in ".bin".
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:291
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:305
 msgid "Unknown(%1).bin"
 msgstr "Ismeretlen(%1).bin"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:295
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:309
 msgid "Create Infinity File"
 msgstr "Infinity fájl létrehozása"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:296
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:310
 msgid "Infinity Object (*.bin);;"
 msgstr ""
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:305
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:319
 msgid "Failed to create Infinity file"
 msgstr "Nem sikerült létrehozni az Infinity fájlt"
 
-#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:306
+#: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:320
 msgid ""
 "Blank figure creation failed at:\n"
 "%1\n"
@@ -10886,20 +10885,20 @@ msgstr ""
 msgid "Batch mode cannot be used without specifying a game to launch."
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:312
+#: Source/Core/DolphinQt/MainWindow.cpp:310
 msgid "Error occurred while loading some texture packs"
 msgstr "Hiba történt bizonyos textúracsomagok betöltése közben"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:320
+#: Source/Core/DolphinQt/MainWindow.cpp:318
 msgid "Invalid Pack %1 provided: %2"
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:813
+#: Source/Core/DolphinQt/MainWindow.cpp:811
 #: Source/Core/DolphinQt/Settings/PathPane.cpp:52
 msgid "All GC/Wii files"
 msgstr "Minden GC/Wii fájl"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1007
+#: Source/Core/DolphinQt/MainWindow.cpp:1005
 msgid ""
 "A shutdown is already in progress. Unsaved data may be lost if you stop the "
 "current emulation before it completes. Force stop?"
@@ -10908,7 +10907,7 @@ msgstr ""
 "leállítod a jelenlegi emulációt, mielőtt az befejeződik. Kényszeríted a "
 "leállítást?"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1015
+#: Source/Core/DolphinQt/MainWindow.cpp:1013
 msgid ""
 "Do you want to stop the current emulation? Unsaved achievement modifications "
 "detected."
@@ -10916,57 +10915,57 @@ msgstr ""
 "Biztosan leállítod a jelenlegi emulációt? Nem mentett "
 "teljesítményváltozásokat észleltünk."
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1020
+#: Source/Core/DolphinQt/MainWindow.cpp:1018
 msgid "Do you want to stop the current emulation?"
 msgstr "Biztos leállítod az aktuális emulációt?"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1192
+#: Source/Core/DolphinQt/MainWindow.cpp:1190
 msgid ""
 "Non-Triforce games cannot be booted with Triforce hardware attached.\n"
 "Please remove the Triforce Baseboard from SP1."
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1199
+#: Source/Core/DolphinQt/MainWindow.cpp:1197
 msgid ""
 "Non-Triforce games cannot be booted with Triforce hardware attached.\n"
 "Please remove the Triforce Baseboard from Port 1."
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1224
+#: Source/Core/DolphinQt/MainWindow.cpp:1222
 msgid "Failed to init core"
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1514
-#: Source/Core/DolphinQt/MainWindow.cpp:1526
+#: Source/Core/DolphinQt/MainWindow.cpp:1512
+#: Source/Core/DolphinQt/MainWindow.cpp:1524
 msgid "All Save States (*.sav *.s??);; All Files (*)"
 msgstr "Minden állapotmentés (*.sav *.s??);; Minden fájl (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1644
-#: Source/Core/DolphinQt/MainWindow.cpp:1711
+#: Source/Core/DolphinQt/MainWindow.cpp:1632
+#: Source/Core/DolphinQt/MainWindow.cpp:1699
 msgid "Can't start a NetPlay Session while a game is still running!"
 msgstr "Nem indítható NetPlay munkamenet, amíg egy játék fut!"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1651
-#: Source/Core/DolphinQt/MainWindow.cpp:1718
+#: Source/Core/DolphinQt/MainWindow.cpp:1639
+#: Source/Core/DolphinQt/MainWindow.cpp:1706
 msgid "A NetPlay Session is already in progress!"
 msgstr "Egy NetPlay játékmenet már folyamatban van!"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1744
+#: Source/Core/DolphinQt/MainWindow.cpp:1732
 msgid "Failed to open server"
 msgstr "Nem sikerült megnyitni a szervert"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1745
+#: Source/Core/DolphinQt/MainWindow.cpp:1733
 msgid ""
 "Failed to listen on port %1. Is another instance of the NetPlay server "
 "running?"
 msgstr ""
 "Sikertelen figyelés a(z) %1 porton. Egy másik NetPlay szerver példány fut?"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1845
+#: Source/Core/DolphinQt/MainWindow.cpp:1833
 msgid "Do you want to add \"%1\" to the list of Game Paths?"
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1868
+#: Source/Core/DolphinQt/MainWindow.cpp:1856
 msgid ""
 "Merging a new NAND over your currently selected NAND will overwrite any "
 "channels and savegames that already exist. This process is not reversible, "
@@ -10974,51 +10973,51 @@ msgid ""
 "want to continue?"
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1877
+#: Source/Core/DolphinQt/MainWindow.cpp:1865
 msgid "Select NAND Backup"
 msgstr "NAND Backup kiválasztása"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1878
+#: Source/Core/DolphinQt/MainWindow.cpp:1866
 msgid "BootMii NAND backup file (*.bin);;All Files (*)"
 msgstr "BootMii NAND backup fájl(*.bin);;Minden fájl (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1885
+#: Source/Core/DolphinQt/MainWindow.cpp:1873
 msgid "Importing NAND backup"
 msgstr "NAND biztonsági másolat importálása"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1894
+#: Source/Core/DolphinQt/MainWindow.cpp:1882
 msgid "Loading NAND..."
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1897
+#: Source/Core/DolphinQt/MainWindow.cpp:1885
 msgid "Extracting NAND..."
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1907
+#: Source/Core/DolphinQt/MainWindow.cpp:1895
 msgid "Select Keys File (OTP/SEEPROM Dump)"
 msgstr ""
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1908
+#: Source/Core/DolphinQt/MainWindow.cpp:1896
 msgid "BootMii keys file (*.bin);;All Files (*)"
 msgstr "BootMii keys fájl (*.bin);;Minden fájl (*)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1932
+#: Source/Core/DolphinQt/MainWindow.cpp:1920
 msgid ""
 "Playback of input recordings is disabled in RetroAchievements hardcore mode."
 msgstr ""
 "A bemeneti felvételek lejátszása RetroAchievements hardcore módban le van "
 "tiltva."
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1937
+#: Source/Core/DolphinQt/MainWindow.cpp:1925
 msgid "Select the Recording File to Play"
 msgstr "Válaszd ki a lejátszandó felvételt"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:1937
-#: Source/Core/DolphinQt/MainWindow.cpp:2015
+#: Source/Core/DolphinQt/MainWindow.cpp:1925
+#: Source/Core/DolphinQt/MainWindow.cpp:2003
 msgid "Dolphin TAS Movies (*.dtm)"
 msgstr "Dolphin TAS videók (*.dtm)"
 
-#: Source/Core/DolphinQt/MainWindow.cpp:2015
+#: Source/Core/DolphinQt/MainWindow.cpp:2003
 msgid "Save Recording File As"
 msgstr "Rögzített fájl mentése, mint"
 
@@ -11917,7 +11916,7 @@ msgid "Pick a debug font"
 msgstr "Válassz egy hibakereső betűtípust"
 
 #: Source/Core/DolphinQt/MenuBar.cpp:1477
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:495
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:497
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:241
 msgid "Confirmation"
 msgstr "Megerősítés"
@@ -12175,7 +12174,7 @@ msgid "Game"
 msgstr "Játék"
 
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:221
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:288
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:290
 msgid "Players"
 msgstr "Játékosok"
 
@@ -12204,75 +12203,75 @@ msgstr "Ez a játékmenet jelszót igényel:"
 msgid "Invalid password provided."
 msgstr "A megadott jelszó érvénytelen."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:99
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:100
 msgid "NetPlay"
 msgstr "NetPlay"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:131
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:132
 #: Source/Core/DolphinQt/RiivolutionBootWidget.cpp:65
 msgid "Start"
 msgstr "Start"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:133
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:950
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:135
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:952
 msgid "Buffer:"
 msgstr "Puffer:"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:134
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:136
 msgid "Quit"
 msgstr "Kilépés"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:141
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:143
 msgid "No Save Data"
 msgstr "Nincs mentett adat"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:143
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:145
 msgid ""
 "Netplay will start without any save data, and any created save data will be "
 "discarded at the end of the Netplay session."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:146
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:148
 msgid "Load Host's Save Data Only"
 msgstr "Házigazda mentett adatainak betöltése"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:148
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:150
 msgid ""
 "Netplay will start using the Host's save data, but any save data created or "
 "modified during the Netplay session will be discarded at the end of the "
 "session."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:151
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:153
 msgid "Load and Write Host's Save Data"
 msgstr "Házigazda mentett adatainak írása és betöltése"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:153
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:155
 msgid ""
 "Netplay will start using the Host's save data, and any save data created or "
 "modified during the Netplay session will remain in the Host's local saves."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:165
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:167
 msgid "Use All Wii Save Data"
 msgstr "Minden Wii mentett adat használata"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:167
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:169
 msgid ""
 "If checked, all Wii saves will be used instead of only the save of the game "
 "being started. Useful when switching games mid-session. Has no effect if No "
 "Save Data is selected."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:173
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:175
 msgid "Sync AR/Gecko Codes"
 msgstr "AR/Gecko kódok szinkronizálása"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:175
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:177
 msgid "Strict Settings Sync"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:177
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:179
 msgid ""
 "This will sync additional graphics settings, and force everyone to the same "
 "internal resolution.\n"
@@ -12280,11 +12279,11 @@ msgid ""
 "uses the same video backend."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:184
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:186
 msgid "Fair Input Delay"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:186
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:188
 msgid ""
 "Each player sends their own inputs to the game, with equal buffer size for "
 "all players, configured by the host.\n"
@@ -12292,11 +12291,11 @@ msgid ""
 "important."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:190
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:192
 msgid "Host Input Authority"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:192
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:194
 msgid ""
 "Host has control of sending all inputs to the game, as received from other "
 "players, giving the host zero latency but increasing latency for others.\n"
@@ -12304,85 +12303,85 @@ msgid ""
 "latency connections."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:196
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:198
 msgid "Golf Mode"
 msgstr "Golf mód"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:198
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:200
 msgid ""
 "Identical to Host Input Authority, except the \"Host\" (who has zero "
 "latency) can be switched at any time.\n"
 "Suitable for turn-based games with timing-sensitive controls, such as golf."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:210
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:212
 msgid "Checksum"
 msgstr "Ellenőrzés"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:211
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:213
 msgid "Current game"
 msgstr "Jelenlegi játék"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:214
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:216
 msgid "Other game..."
 msgstr "Egyéb játék..."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:222
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:224
 msgid "SD Card"
 msgstr "SD kártya"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:228
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:230
 msgid "Record Inputs"
 msgstr "Bemenet felvétele"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:230
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:232
 msgid "Show Golf Mode Overlay"
 msgstr "Golf mód átfedés megjelenítése"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:232
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:234
 msgid "Hide Remote GBAs"
 msgstr "Távoli GBAk elrejtése"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:265
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:267
 msgid "Chat"
 msgstr "Chat"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:268
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:270
 msgid "Send"
 msgstr "Küldés"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:291
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:695
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:724
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:752
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:293
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:697
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:726
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:754
 msgid "Copy"
 msgstr "Másolás"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:293
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:295
 msgid "Kick Player"
 msgstr "Játékos kirúgása"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:294
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:296
 msgid "Assign Controller Ports"
 msgstr "Vezérlő portjainak társítása"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:406
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:408
 msgid "Stopped game"
 msgstr "Megállított játék"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:452
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:454
 msgid "Successfully added to the NetPlay index"
 msgstr "Sikeresen hozzáadva a NetPlay indexhez"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:453
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:455
 msgid "Failed to add this session to the NetPlay index: %1"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:469
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:471
 msgid "Not all players have the game. Do you really want to start?"
 msgstr "Nem minden játékos rendelkezik a játékkal. Biztos elindítod?"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:477
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:479
 msgid ""
 "Auto internal resolution is not allowed in strict sync mode, as it depends "
 "on window size.\n"
@@ -12390,171 +12389,171 @@ msgid ""
 "Please select a specific internal resolution."
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:496
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:498
 msgid "Are you sure you want to quit NetPlay?"
 msgstr "Biztosan ki akarsz lépni a NetPlay-ből?"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:518
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:520
 msgid "Room ID"
 msgstr "Szoba ID"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:519
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:521
 msgid "External"
 msgstr "Külső"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:524
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:526
 msgid "Local"
 msgstr "Helyi"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Player"
 msgstr "Játékos"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Game Status"
 msgstr "Játék állapot"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Ping"
 msgstr "Ping"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Mapping"
 msgstr "Hozzárendelés"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:623
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:625
 msgid "Revision"
 msgstr "Revízió"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:630
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:632
 msgid "Wrong hash"
 msgstr "Helytelen hash"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:631
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:633
 msgid ""
 "Game file has a different hash; right-click it, select Properties, switch to "
 "the Verify tab, and select Verify Integrity to check the hash"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:634
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
 msgid "Wrong disc number"
 msgstr "Helytelen lemezszám"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:634
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
 msgid "Game has a different disc number"
 msgstr "A játéknak eltér a lemezszáma."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
 msgid "Wrong revision"
 msgstr "Helytelen revízió"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:636
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
 msgid "Game has a different revision"
 msgstr "A játéknak eltér a verziója"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
 msgid "Wrong region"
 msgstr "Helytelen régió"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:638
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
 msgid "Game region does not match"
 msgstr "A játék régiója nem egyezik."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:642
 msgid "Not found"
 msgstr "Nem található"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:640
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:642
 msgid "No matching game was found"
 msgstr "Nem található megfelelő játék"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:703
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:705
 msgid "Connecting"
 msgstr "Csatlakozás"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:730
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:732
 #: qtbase/src/gui/kernel/qplatformtheme.cpp:726
 msgid "Retry"
 msgstr "Újra"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:819
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:821
 msgid "Game changed to \"%1\""
 msgstr "A játék megváltozott erre: \"%1\""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:827
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:829
 msgid "GBA%1 ROM changed to \"%2\""
 msgstr "GBA%1 ROM megváltozott erre: \"%2\""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:832
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:834
 msgid "GBA%1 ROM disabled"
 msgstr "GBA%1 ROM letiltva"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:864
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:866
 msgid "Started game"
 msgstr "Elindított játék"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:904
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:906
 msgid "%1 has joined"
 msgstr "%1 csatlakozott"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:909
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:911
 msgid "%1 has left"
 msgstr "%1 kilépett"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:918
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:920
 msgid "Max buffer size changed to %1"
 msgstr "A maximális pufferméret %1 értékre változott"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:919
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:921
 msgid "Buffer size changed to %1"
 msgstr "Pufferméret megváltozott erre: %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:928
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:930
 msgid "Host input authority enabled"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:928
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:930
 msgid "Host input authority disabled"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:950
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:952
 msgid "Max Buffer:"
 msgstr "Max puffer:"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:961
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:963
 msgid "Possible desync detected: %1 might have desynced at frame %2"
 msgstr "Lehetséges szinkronhiba: %1 eltérhetett a %2. képkockánál."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:968
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:970
 msgid "Lost connection to NetPlay server..."
 msgstr "Elveszett a kapcsolat a NetPlay szerverrel..."
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:975
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:977
 msgid "Failed to connect to server: %1"
 msgstr "Nem sikerült kapcsolódni a szerverhez: %1"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:985
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:989
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:987
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:991
 msgid "Traversal Error"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:985
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:987
 msgid "Couldn't look up central server"
 msgstr "A központi szerver nem található"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:990
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:992
 msgid "Dolphin is too old for traversal server"
 msgstr "A Dolphin túl régi az átjárási szerverhez"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1031
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1033
 msgid "%1 is now golfing"
 msgstr "%1 éppen golfozik"
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1036
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1038
 msgid "Using TTL %1 for probe packet"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1099
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1101
 #, c++-format
 msgid ""
 "Mismatched ROMs\n"
@@ -12566,7 +12565,7 @@ msgid ""
 "- Hash: {4:02X}"
 msgstr ""
 
-#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1107
+#: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:1109
 msgid "%1 is not a valid ROM"
 msgstr "%1 nem egy valid ROM"
 
@@ -12764,6 +12763,20 @@ msgid ""
 "stability issues.\n"
 "This authorization can be revoked at any time through Dolphin's settings."
 msgstr ""
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:25
+msgid "Audio backend unsupported"
+msgstr ""
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:29
+msgid "Autodetect preferred microphone"
+msgstr "Preferált mikrofon automatikus felismerése"
+
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:50
+#: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:54
+#, c-format
+msgid "Volume modifier (value: %1dB)"
+msgstr "Hangerő szabályozó (érték: %1dB)"
 
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:28
 msgid "Resource Pack Manager"
@@ -13106,86 +13119,86 @@ msgid ""
 "Do you want to proceed?"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:42
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:43
 msgid "%1%"
 msgstr "%1%"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:62
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:63
 msgid "DSP Options"
 msgstr "DSP beállítások"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:66
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:67
 msgid "DSP Emulation Engine:"
 msgstr "DSP emulációs motor:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:68
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:69
 msgid "HLE (recommended)"
 msgstr "HLE (ajánlott)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:69
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:70
 msgid "LLE Recompiler (slow)"
 msgstr "LLE újrafordító (lassú)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:70
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:71
 msgid "LLE Interpreter (very slow)"
 msgstr "LLE értelmező (nagyon lassú)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:103
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:104
 msgid "Backend Settings"
 msgstr "Háttéralkalmazás beállításai"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:106
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:107
 msgid "Audio Backend:"
 msgstr "Audió feldolgozó:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:119
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:438
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:137
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:539
 msgid "Dolby Pro Logic II Decoder"
 msgstr "Dolby Pro Logic II dekóder"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:120
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:138
 msgid "Decoding Quality:"
 msgstr "Dekódolás minősége:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:122
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:140
 msgid "Lowest (Latency ~10 ms)"
 msgstr "Legalacsonyabb (Késleltetés ~10 ms)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:122
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:140
 msgid "Low (Latency ~20 ms)"
 msgstr "Alacsony (Késleltetés ~20 ms)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:123
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:141
 msgid "High (Latency ~40 ms)"
 msgstr "Magas (Késleltetés ~40 ms)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:123
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:141
 msgid "Highest (Latency ~80 ms)"
 msgstr "Legmagasabb (Késleltetés ~80 ms)"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:135
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:223
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:153
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:382
 msgid "Default Device"
 msgstr "Alapértelmezett eszköz"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:143
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:161
 msgid "Output Device:"
 msgstr "Kimeneti eszköz:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:152
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:273
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:170
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:315
 msgid "Latency: %1 ms"
 msgstr "Késleltetés: %1 ms"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:154
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:172
 msgid "Latency:  000 ms"
 msgstr "Késleltetés:  000 ms"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:164
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:182
 msgid "Audio Playback Settings"
 msgstr "Hanglejátszás beállítások"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:175
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:193
 msgid ""
 "Controls the number of audio samples buffered. Lower values reduce latency "
 "but may cause more crackling or stuttering.<br><br><dolphin_emphasis>If "
@@ -13196,44 +13209,58 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, állítsd 80 ms értékre.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:183
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:187
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:201
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:205
 msgid "%1 ms"
 msgstr "%1 ms"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:188
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:206
 msgid " 000 ms"
 msgstr " 000 ms"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:190
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:464
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:208
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:565
 msgid "Fill Audio Gaps"
 msgstr "Audio hézagok kitöltése"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:193
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:467
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:211
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:568
 msgid "Preserve Audio Pitch"
 msgstr "Hangmagasság megőrzése"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:195
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:461
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:213
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:562
 msgid "Mute When Disabling Speed Limit"
 msgstr "Némítás a sebességkorlátozás letiltásakor"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:200
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:218
 msgid "Audio Buffer Size:"
 msgstr "Audio pufferméret:"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:213
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:234
 msgid "Wii Remote Audio Routing"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:217
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:487
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:238
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:588
 msgid "Enable Wii Remote Audio Routing"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:395
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:260
+msgid "GBA Audio Routing"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:265
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:613
+msgid "Enable GBA Audio Routing"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:275
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:618
+msgid "GBA %1"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:496
 msgid ""
 "Selects how the Digital Signal Processor (DSP) is emulated. Determines how "
 "the audio is processed and what system features are available."
@@ -13246,13 +13273,13 @@ msgid ""
 "<br><br><dolphin_emphasis>If unsure, select HLE.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:405
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:506
 msgid ""
 "Selects which audio API to use internally.<br><br><dolphin_emphasis>If "
 "unsure, select %1.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:408
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:509
 msgid ""
 "Sets the audio latency in milliseconds. Higher values may reduce audio "
 "crackling. Certain backends only.<br><br><dolphin_emphasis>If unsure, leave "
@@ -13263,7 +13290,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd 20 ms értéken.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:411
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:512
 msgid ""
 "Enables Dolby Pro Logic II emulation using 5.1 surround. Certain backends "
 "only. <br><br><dolphin_emphasis>If unsure, leave this unchecked.</"
@@ -13273,7 +13300,7 @@ msgstr ""
 "bizonyos backendekkel működik. <br><br><dolphin_emphasis>Ha bizonytalan "
 "vagy, hagyd üresen.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:414
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:515
 msgid ""
 "Adjusts the quality setting of the Dolby Pro Logic II decoder. Higher "
 "presets increases audio latency.<br><br><dolphin_emphasis>If unsure, select "
@@ -13283,7 +13310,7 @@ msgstr ""
 "előbeállítások növelik a hang késleltetését.<br><br><dolphin_emphasis>Ha "
 "bizonytalan vagy, válaszd a Magas opciót.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:417
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:518
 msgid ""
 "Adjusts audio output volume.<br><br><dolphin_emphasis>If unsure, leave this "
 "at 100%.</dolphin_emphasis>"
@@ -13291,7 +13318,7 @@ msgstr ""
 "A kimeneti hangerő beállítása. <br><br><dolphin_emphasis>Ha bizonytalan "
 "vagy, hagyd 100 százalékon.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:420
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:521
 msgid ""
 "Repeat existing audio during lag spikes to prevent stuttering."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -13300,7 +13327,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd kipipálva.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:423
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:524
 msgid ""
 "Keeps audio at normal pitch when changing emulation speed. Without this, "
 "audio pitch changes proportionally with speed.<br><br><dolphin_emphasis>If "
@@ -13311,7 +13338,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd üresen.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:427
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:528
 msgid ""
 "Mutes the audio when overriding the emulation speed limit (default hotkey: "
 "Tab). <br><br><dolphin_emphasis>If unsure, leave this unchecked.</"
@@ -13321,19 +13348,19 @@ msgstr ""
 "gyorsgomb: Tab). <br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd üresen."
 "</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:430
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:531
 msgid "DSP Emulation Engine"
 msgstr "DSP emulációs motor"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:433
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:534
 msgid "Audio Backend"
 msgstr "Audió feldolgozó"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:441
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:542
 msgid "Decoding Quality"
 msgstr "Dekódolás minősége"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:446
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:547
 msgid ""
 "Selects an output device to use.<br><br><dolphin_emphasis>If unsure, select "
 "Default Device.</dolphin_emphasis>"
@@ -13342,15 +13369,15 @@ msgstr ""
 "bizonytalan vagy, válaszd az Alapértelmezett eszköz opciót.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:448
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:549
 msgid "Output Device"
 msgstr "Kimeneti eszköz"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:457
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:558
 msgid "Latency"
 msgstr "Késleltetés"
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:472
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:573
 msgid ""
 "Routes each Wii Remote's speaker audio to a separate audio output device. "
 "This setting cannot be changed while emulation is active.<br><br>This "
@@ -13360,16 +13387,34 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:479
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:580
 msgid ""
 "Enables routing this Wii Remote's speaker audio to a separate output device."
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/AudioPane.cpp:481
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:582
 msgid ""
 "Selects the audio output device for this Wii Remote's speaker audio."
 "<br><br>This setting is disabled when this Wii Remote is not set to Emulated "
 "Wii Remote."
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:599
+msgid ""
+"Routes each GBA's speaker audio to a separate audio output device. This "
+"setting cannot be changed while emulation is active.<br><br>This setting is "
+"disabled when an audio backend other than Cubeb is selected."
+"<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:605
+msgid "Enables routing this GBA's speaker audio to a separate output device."
+msgstr ""
+
+#: Source/Core/DolphinQt/Settings/AudioPane.cpp:607
+msgid ""
+"Selects the audio output device for this GBA's speaker audio.<br><br>This "
+"setting is disabled when this port is not set to GBA (Integrated)."
 msgstr ""
 
 #. i18n: MAC stands for Media Access Control. A MAC address uniquely identifies a network
@@ -13612,23 +13657,23 @@ msgstr ""
 "Game Boy Advance ROMok (*.gba *.gbc *.gb *.7z *.zip *.agb *.mb *.rom "
 "*.bin);;Minden fájl (*)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:138
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:127
 msgid "Basic Settings"
 msgstr "Alapok beállítása"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:143
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:132
 msgid "Enable Dual Core (speedhack)"
 msgstr "Kétmagos mód használata (speedhack)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:146
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:135
 msgid "Enable Cheats"
 msgstr "Csalások használata"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:150
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:139
 msgid "Load Whole Game Into Memory"
 msgstr "Teljes játék memóriába olvasása"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:153
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:142
 msgid ""
 "Loads the running game into memory in the background.<br><br>This may "
 "improve performance with slow or high-latency storage.<br>System memory "
@@ -13636,82 +13681,82 @@ msgid ""
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:159
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:148
 msgid "Allow Mismatched Region Settings"
 msgstr "Eltérő régióbeállítások engedélyezése"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:163
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:152
 msgid "Change Discs Automatically"
 msgstr "Automatikus lemezváltás"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:167
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:157
 msgid "Show Current Game on Discord"
 msgstr "Jelenlegi játék megjelenítése Discordon"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:178
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:167
 msgid "Unlimited"
 msgstr "Végtelen"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:185
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:174
 msgid "%1% (Normal Speed)"
 msgstr "%1% (Normál sebesség)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:190
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:183
 msgid "&Speed Limit:"
 msgstr "&Sebességkorlát:"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:195
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:188
 msgid "Auto Update Settings"
 msgstr "Automatikus frissítés beállításai"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:205
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:198
 msgid "&Auto Update:"
 msgstr "&Automatikus frissítés:"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:208
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:201
 msgid "Don't Update"
 msgstr "Ne frissítsen"
 
 #. i18n: Releases is a noun.
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:210
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:203
 msgid "Releases (every few months)"
 msgstr "Releasek (néhány havonta)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:210
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:203
 msgid "Dev (multiple times a day)"
 msgstr "Fejlesztői (naponta többször)"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:218
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:461
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:211
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:406
 msgid "Fallback Region"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:229
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:228
 msgid "Fallback Region:"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:238
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:234
 msgid "Usage Statistics Reporting Settings"
 msgstr "Használati statisztika-jelentés beállítások"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:243
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:239
 msgid "Enable Usage Statistics Reporting"
 msgstr "Használati statisztika jelentése"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:244
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:467
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:240
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:412
 msgid "Generate a New Statistics Identity"
 msgstr "Új statisztikai azonosító generálása"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:368
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:313
 msgid "Identity Generation"
 msgstr "Azonosító generálása"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:369
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:314
 msgid "New identity generated."
 msgstr "Új azonosító generálva."
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:377
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:322
 msgid ""
 "Separates CPU and GPU emulation work to separate threads. Reduces single-"
 "thread burden by spreading Dolphin's heaviest load across two cores, which "
@@ -13726,7 +13771,7 @@ msgstr ""
 "módosítható, amíg az emuláció fut.<br><br><dolphin_emphasis> Ha bizonytalan "
 "vagy, hagyd üresen.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:383
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:328
 msgid ""
 "Enables the use of AR and Gecko cheat codes which can be used to modify "
 "games' behavior. These codes can be configured with the Cheats Manager in "
@@ -13735,7 +13780,7 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:388
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:333
 msgid ""
 "Lets you use languages and other region-related settings that the game may "
 "not be designed for. May cause various crashes and bugs.<br><br>This setting "
@@ -13743,7 +13788,7 @@ msgid ""
 "unsure, leave this unchecked.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:393
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:338
 msgid ""
 "Automatically changes the game disc when requested by games with two discs. "
 "This feature requires the game to be launched in one of the following ways:"
@@ -13754,7 +13799,7 @@ msgid ""
 "unchecked.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:402
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:347
 msgid ""
 "Shows which game is active and the duration of your current play session in "
 "your Discord status.<br><br>This setting cannot be changed while emulation "
@@ -13766,7 +13811,7 @@ msgstr ""
 "közben.<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd kipipálva.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:408
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:353
 msgid ""
 "Selects which update track Dolphin uses when checking for updates at "
 "startup. If a new update is available, Dolphin will show a list of changes "
@@ -13787,7 +13832,7 @@ msgid ""
 "<br><br><dolphin_emphasis>If unsure, select Releases.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:427
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:372
 msgid ""
 "Sets the region used for titles whose region cannot be determined "
 "automatically.<br><br>This setting cannot be changed while emulation is "
@@ -13796,7 +13841,7 @@ msgstr ""
 "Beállítja a régiót azoknál a játékoknál, amelyek régiója nem határozható meg "
 "automatikusan.<br><br>Ez a beállítás nem módosítható, amíg az emuláció aktív."
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:431
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:376
 msgid ""
 "If selected, Dolphin can collect data on its performance, feature usage, "
 "emulated games, and configuration, as well as data on your system's hardware "
@@ -13806,21 +13851,21 @@ msgid ""
 "bugs, performance and stability issues."
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:437
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:382
 msgid ""
 "Generate a new anonymous ID for your usage statistics. This will cause any "
 "future statistics to be unassociated with your previous statistics."
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:453
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:398
 msgid "Speed Limit"
 msgstr "Sebességkorlát"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:457
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:402
 msgid "Auto Update"
 msgstr "Automatikus frissítés"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:477
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:422
 msgid ""
 "Controls how fast emulation runs relative to the original hardware."
 "<br><br>Values higher than 100% will emulate faster than the original "
@@ -13830,7 +13875,7 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:483
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:428
 msgid ""
 "<dolphin_emphasis>When Hardcore Mode is enabled, Speed Limit values less "
 "than 100% will be treated as 100%.</dolphin_emphasis>"
@@ -13838,124 +13883,132 @@ msgstr ""
 "<dolphin_emphasis>Hardcore mód használatakor a 100% alatti sebesség limit "
 "100%-ként lesz kezelve.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:489
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:284
+#: Source/Core/DolphinQt/Settings/GeneralPane.cpp:434
 msgid "%1<br><br>%2"
 msgstr "%1<br><br>%2"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:40
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:41
 msgid "<System Language>"
 msgstr "<Rendszer nyelve>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:117
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:123
 msgid "User Interface"
 msgstr "Felhasználói kezelőfelület"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:129
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:135
 msgid "&Language:"
 msgstr "&Nyelv:"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:140
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:146
 msgid "&Theme:"
 msgstr "&Téma:"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:144
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:150
 msgid "Style:"
 msgstr "Stílus:"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:149
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:155
 msgid "(System)"
 msgstr "(Rendszer)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:153
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:159
 msgid "(Light)"
 msgstr "(Világos)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:154
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:160
 msgid "(Dark)"
 msgstr "(Sötét)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:157
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:163
 msgid "(Fusion Light)"
 msgstr "(Világos Fusion)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:159
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:165
 msgid "(Fusion Dark Gray)"
 msgstr "(Sötétszürke Fusion)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:161
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:167
 msgid "(Fusion Dark)"
 msgstr "(Sötét Fusion)"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:171
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:177
 msgid "Use Built-In Database of Game Names"
 msgstr "Beépített játéknév-adatbázis használata"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:174
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:180
 msgid "Download Game Covers from GameTDB.com for Use in Grid Mode"
 msgstr "Játékborítók letöltése a GameTDB.com-ról Rács módban való használatra"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:176
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:183
 msgid "Enable Debugging UI"
 msgstr "Hibakereső felület engedélyezése"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:178
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:185
 msgid "Hotkeys Require Window Focus"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:180
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:187
 msgid "Inhibit Screensaver During Emulation"
 msgstr "Képernyőkímélő letiltása emuláció közben"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:182
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:189
 msgid "Enable Play Time Tracking"
 msgstr "Játékidő nyilvántartás engedélyezése"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:194
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:201
 msgid "Render Window"
 msgstr "Render ablak"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:199
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:206
 msgid "Keep Window on Top"
 msgstr "Ablak mindig felül"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:200
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:207
 msgid "Confirm on Stop"
 msgstr "Megerősítés leállításkor"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:202
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:209
 msgid "Use Panic Handlers"
 msgstr "Hibakezelők használata"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:204
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:211
 msgid "Show Active Title in Window Title"
 msgstr "Aktív játék megjelenítése az ablakcímben"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:206
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:213
 msgid "Pause on Focus Loss"
 msgstr "Szünet fókuszvesztéskor"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:208
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:215
 msgid "Mouse Cursor Visibility"
 msgstr "Egérkurzor láthatósága"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:213
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:220
 msgid "On Movement"
 msgstr "Mozgatáskor"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:215
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:222
 msgid "Never"
 msgstr "Soha"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:218
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:225
 msgid "Always"
 msgstr "Mindig"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:224
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:231
 msgid "Lock Mouse Cursor"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:274
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:304
+msgid "Restart Required"
+msgstr "Újraindítás szükséges"
+
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:305
+msgid "You must restart Dolphin in order for the change to take effect."
+msgstr ""
+"Újra kell indítanod a Dolphin emulátort a változtatások érvényesítéséhez."
+
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:317
 msgid ""
 "Shows Dolphin's debugging user interface. This lets you view and modify a "
 "game's code and memory contents, set debugging breakpoints, examine network "
@@ -13963,27 +14016,20 @@ msgid ""
 "</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:278
-msgid "<dolphin_emphasis>Disabled in Hardcore Mode.</dolphin_emphasis>"
-msgstr "<dolphin_emphasis>Hardcore módban le van tiltva.</dolphin_emphasis>"
-
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:322
-msgid "Restart Required"
-msgstr "Újraindítás szükséges"
-
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:323
-msgid "You must restart Dolphin in order for the change to take effect."
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:321
+msgid ""
+"<br><br><dolphin_emphasis>Disabled in RetroAchievements Hardcore Mode.</"
+"dolphin_emphasis>"
 msgstr ""
-"Újra kell indítanod a Dolphin emulátort a változtatások érvényesítéséhez."
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:335
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:339
 msgid ""
 "Uses Dolphin's database of properly formatted names in the game list's Title "
 "column.<br><br><dolphin_emphasis>If unsure, leave this checked.</"
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:338
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:342
 msgid ""
 "Changes the appearance and color of Dolphin's buttons."
 "<br><br><dolphin_emphasis>If unsure, select Clean.</dolphin_emphasis>"
@@ -13992,13 +14038,13 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, válaszd a Clean opciót.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:341
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:345
 msgid ""
 "Forces the render window to stay on top of other windows and applications."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:344
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:348
 msgid ""
 "Sets the language displayed by Dolphin's user interface.<br><br>Changes to "
 "this setting only take effect once Dolphin is restarted."
@@ -14010,7 +14056,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, válaszd a &lt;Rendszer "
 "nyelve&gt; opciót.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:348
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:352
 msgid ""
 "Requires the render window to be focused for hotkeys to take effect."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14019,7 +14065,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd kipipálva.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:351
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:355
 msgid ""
 "Downloads full game covers from GameTDB.com to display in the game list's "
 "Grid View. If this setting is unchecked, the game list displays a banner "
@@ -14029,7 +14075,7 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:358
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:362
 msgid ""
 "Disables your screensaver while running a game.<br><br><dolphin_emphasis>If "
 "unsure, leave this checked.</dolphin_emphasis>"
@@ -14037,7 +14083,7 @@ msgstr ""
 "Letiltja a képernyőkímélőt játék közben.<br><br><dolphin_emphasis>Ha "
 "bizonytalan vagy, hagyd kipipálva.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:361
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:365
 msgid ""
 "Tracks the time you spend playing games and shows it in the List View (as "
 "hours/minutes).<br><br>This setting cannot be changed while emulation is "
@@ -14045,7 +14091,7 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:365
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:369
 msgid ""
 "Prompts you to confirm that you want to end emulation when you press Stop."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14054,7 +14100,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd kipipálva.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:368
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:372
 msgid ""
 "In the event of an error, Dolphin will halt to inform you of the error and "
 "present choices on how to proceed. With this option disabled, Dolphin will "
@@ -14063,7 +14109,7 @@ msgid ""
 "dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:373
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:377
 msgid ""
 "Shows the active game title in the render window's title bar."
 "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"
@@ -14072,7 +14118,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd kipipálva.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:376
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:380
 msgid ""
 "Pauses the game whenever the render window isn't focused."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
@@ -14081,14 +14127,14 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, hagyd üresen.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:379
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:383
 msgid ""
 "Locks the mouse cursor to the Render Widget as long as it has focus. You can "
 "set a hotkey to unlock it.<br><br><dolphin_emphasis>If unsure, leave this "
 "unchecked.</dolphin_emphasis>"
 msgstr ""
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:383
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:387
 msgid ""
 "Shows the mouse cursor briefly whenever it has recently moved, then hides it."
 "<br><br><dolphin_emphasis>If unsure, select this mode.</dolphin_emphasis>"
@@ -14097,7 +14143,7 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, válaszd ezt a módot.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:386
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:390
 msgid ""
 "Hides the mouse cursor whenever it is inside the render window and the "
 "render window is focused.<br><br><dolphin_emphasis>If unsure, select "
@@ -14107,7 +14153,7 @@ msgstr ""
 "fókuszban.<br><br><dolphin_emphasis>Ha bizonytalan vagy, válaszd a "
 "&quot;Mozgatáskor&quot; opciót.</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:390
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:394
 msgid ""
 "Shows the mouse cursor at all times.<br><br><dolphin_emphasis>If unsure, "
 "select &quot;On Movement&quot;.</dolphin_emphasis>"
@@ -14115,7 +14161,7 @@ msgstr ""
 "Mindig mutatja az egérkurzort.<br><br><dolphin_emphasis>Ha bizonytalan vagy, "
 "válaszd a &quot;Mozgatáskor&quot; lehetőséget. </dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:393
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:397
 msgid ""
 "Sets the style of Dolphin's user interface. Any custom styles that you have "
 "added will be presented here, allowing you to switch to them."
@@ -14126,15 +14172,15 @@ msgstr ""
 "<br><br><dolphin_emphasis>Ha bizonytalan vagy, válaszd a (Rendszer) opciót.</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:399
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:403
 msgid "Theme"
 msgstr "Téma"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:404
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:408
 msgid "Language"
 msgstr "Nyelv"
 
-#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:431
+#: Source/Core/DolphinQt/Settings/InterfacePane.cpp:435
 msgid "Style"
 msgstr "Stílus"
 
@@ -15229,7 +15275,7 @@ msgstr "GameCube TAS bemenet %1"
 msgid "Main Stick"
 msgstr "Főkar"
 
-#: Source/Core/DolphinQt/TAS/IRWidget.cpp:19
+#: Source/Core/DolphinQt/TAS/IRWidget.cpp:20
 msgid ""
 "Left click to set the IR value.\n"
 "Right click to re-center it."
@@ -16005,13 +16051,13 @@ msgstr ""
 msgid "Null"
 msgstr "Null"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:232
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:231
 msgid ""
 "GPU: ERROR: Need GL_ARB_framebuffer_object for multiple render targets.\n"
 "GPU: Does your video card support OpenGL 3.0?"
 msgstr ""
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:241
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:240
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_vertex_array_object.\n"
 "GPU: Does your video card support OpenGL 3.0?"
@@ -16019,7 +16065,7 @@ msgstr ""
 "GPU: OGL ERROR: Need GL_ARB_vertex_array_object.\n"
 "GPU: Támogatja az OpenGL 3.0-t a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:250
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:249
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_map_buffer_range.\n"
 "GPU: Does your video card support OpenGL 3.0?"
@@ -16027,7 +16073,7 @@ msgstr ""
 "GPU: OGL ERROR: Need GL_ARB_map_buffer_range.\n"
 "GPU: Támogatja az OpenGL 3.0-t a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:259
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:258
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_uniform_buffer_object.\n"
 "GPU: Does your video card support OpenGL 3.1?"
@@ -16035,14 +16081,14 @@ msgstr ""
 "GPU: OGL ERROR: Need GL_ARB_uniform_buffer_object.\n"
 "GPU: Támogatja az OpenGL 3.1-et a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:266
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:265
 msgid ""
 "Buggy GPU driver detected.\n"
 "Please either install the closed-source GPU driver or update your Mesa 3D "
 "version."
 msgstr ""
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:275
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:274
 msgid ""
 "GPU: OGL ERROR: Need GL_ARB_sampler_objects.\n"
 "GPU: Does your video card support OpenGL 3.3?"
@@ -16050,7 +16096,7 @@ msgstr ""
 "GPU: OGL ERROR: Need GL_ARB_sampler_objects.\n"
 "GPU: Támogatja az OpenGL 3.3-at a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:462
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:461
 #, c++-format
 msgid ""
 "GPU: OGL ERROR: Need at least GLSL 1.30\n"
@@ -16058,7 +16104,7 @@ msgid ""
 "GPU: Your driver supports GLSL {0}"
 msgstr ""
 
-#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:710
+#: Source/Core/VideoBackends/OGL/OGLConfig.cpp:709
 #, c++-format
 msgid ""
 "The graphics driver is forcibly enabling anti-aliasing for Dolphin. You need "
@@ -16068,19 +16114,19 @@ msgid ""
 "(MSAA with {0} samples found on default framebuffer)"
 msgstr ""
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:71
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:74
 msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:73
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:76
 msgid "OpenGL"
 msgstr "OpenGL"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:95
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:98
 msgid "GPU: OGL ERROR: Does your video card support OpenGL 2.0?"
 msgstr "GPU: OGL ERROR: Támogatja az OpenGL 2.0-t a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:102
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:105
 msgid ""
 "GPU: OGL ERROR: Need OpenGL version 3.\n"
 "GPU: Does your video card support OpenGL 3?"
@@ -16088,7 +16134,7 @@ msgstr ""
 "GPU: OGL ERROR: Need OpenGL version 3.\n"
 "GPU: Támogatja az OpenGL 3-at a videokártyád?"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:168
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:171
 #, c++-format
 msgid ""
 "GPU: OGL ERROR: Number of attributes {0} not enough.\n"
@@ -16097,7 +16143,7 @@ msgstr ""
 "GPU: OGL ERROR: Az attribútumok száma {0} nem elegendő.\n"
 "GPU: Támogatja a videokártyád az OpenGL 2.x verziót?"
 
-#: Source/Core/VideoBackends/OGL/OGLMain.cpp:180
+#: Source/Core/VideoBackends/OGL/OGLMain.cpp:183
 #, c++-format
 msgid "GL_MAX_TEXTURE_SIZE is {0} - must be at least 1024."
 msgstr "GL_MAX_TEXTURE_SIZE mérete {0} - legalább 1024-nek kell lennie."
@@ -16118,7 +16164,7 @@ msgstr ""
 msgid "Vulkan"
 msgstr "Vulkan"
 
-#: Source/Core/VideoBackends/Vulkan/VulkanContext.cpp:530
+#: Source/Core/VideoBackends/Vulkan/VulkanContext.cpp:531
 msgid ""
 "You are attempting to use the Vulkan backend on an unsupported operating "
 "system. To prevent visual glitches and artifacts, please use the Metal "
