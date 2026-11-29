@@ -51,33 +51,33 @@ void DSPLLE::DoState(PointerWrap& p)
 }
 
 // Regular thread
-void DSPLLE::DSPThread(DSPLLE* dsp_lle)
+void DSPLLE::DSPThread()
 {
   Common::SetCurrentThreadName("DSP thread");
 
-  while (dsp_lle->m_is_running.IsSet())
+  while (m_is_running.IsSet())
   {
-    const int cycles = static_cast<int>(dsp_lle->m_cycle_count.load());
+    const int cycles = static_cast<int>(m_cycle_count.load());
     if (cycles > 0)
     {
-      std::unique_lock dsp_thread_lock(dsp_lle->m_dsp_thread_mutex, std::try_to_lock);
+      std::unique_lock dsp_thread_lock(m_dsp_thread_mutex, std::try_to_lock);
       if (dsp_thread_lock)
       {
-        if (dsp_lle->m_dsp_core.IsJITCreated())
+        if (m_dsp_core.IsJITCreated())
         {
-          dsp_lle->m_dsp_core.RunCycles(cycles);
+          m_dsp_core.RunCycles(cycles);
         }
         else
         {
-          dsp_lle->m_dsp_core.GetInterpreter().RunCyclesThread(cycles);
+          m_dsp_core.GetInterpreter().RunCyclesThread(cycles);
         }
-        dsp_lle->m_cycle_count.store(0);
+        m_cycle_count.store(0);
         continue;
       }
     }
 
-    dsp_lle->m_ppc_event.Set();
-    dsp_lle->m_dsp_event.Wait();
+    m_ppc_event.Set();
+    m_dsp_event.Wait();
   }
 }
 
@@ -155,7 +155,7 @@ bool DSPLLE::Initialize(bool wii, bool dsp_thread)
   if (dsp_thread)
   {
     m_is_running.Set(true);
-    m_dsp_thread = std::thread(DSPThread, this);
+    m_dsp_thread = std::thread(&DSPLLE::DSPThread, this);
   }
 
   return true;
