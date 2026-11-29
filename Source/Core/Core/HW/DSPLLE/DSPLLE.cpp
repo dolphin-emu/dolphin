@@ -32,7 +32,7 @@ DSPLLE::DSPLLE() = default;
 DSPLLE::~DSPLLE()
 {
   m_dsp_core.Shutdown();
-  DSP_StopSoundStream();
+  StopThread();
 }
 
 void DSPLLE::DoState(PointerWrap& p)
@@ -161,7 +161,7 @@ bool DSPLLE::Initialize(bool wii, bool dsp_thread)
   return true;
 }
 
-void DSPLLE::DSP_StopSoundStream()
+void DSPLLE::StopThread()
 {
   if (!m_is_dsp_on_thread)
     return;
@@ -257,7 +257,7 @@ void DSPLLE::DSP_Update(int cycles)
   {
     if (m_request_disable_thread || Core::WantsDeterminism())
     {
-      DSP_StopSoundStream();
+      StopThread();
       m_is_dsp_on_thread = false;
       m_request_disable_thread = false;
       Config::SetBaseOrCurrent(Config::MAIN_DSP_THREAD, false);
