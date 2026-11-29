@@ -38,10 +38,6 @@ bool DSPHLE::Initialize(bool wii, bool dsp_thread)
   return true;
 }
 
-void DSPHLE::DSP_StopSoundStream()
-{
-}
-
 void DSPHLE::Shutdown()
 {
   m_ucode = nullptr;
