@@ -3,6 +3,7 @@
 
 #include "Core/HW/DSPLLE/DSPLLE.h"
 
+#include <functional>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -10,7 +11,6 @@
 #include "Common/ChunkFile.h"
 #include "Common/CommonPaths.h"
 #include "Common/CommonTypes.h"
-#include "Common/Event.h"
 #include "Common/FileUtil.h"
 #include "Common/Logging/Log.h"
 #include "Common/Thread.h"
@@ -31,8 +31,7 @@ DSPLLE::DSPLLE() = default;
 
 DSPLLE::~DSPLLE()
 {
-  m_dsp_core.Shutdown();
-  StopThread();
+  Shutdown();
 }
 
 void DSPLLE::DoState(PointerWrap& p)
@@ -51,34 +50,67 @@ void DSPLLE::DoState(PointerWrap& p)
 }
 
 // Regular thread
-void DSPLLE::DSPThread()
+void DSPLLE::DSPThread(std::stop_token stoken)
 {
   Common::SetCurrentThreadName("DSP thread");
 
-  while (m_is_running.IsSet())
+  // Our loop solely waits on the atomic to become non-zero.
+  // We set the high bit to give it a kick on shutdown.
+  static constexpr u32 SHUTDOWN_BIT{1u << 31};
+  std::stop_callback cb{stoken, [this] {
+                          m_cycle_count.fetch_or(SHUTDOWN_BIT, std::memory_order_relaxed);
+                          m_cycle_count.notify_all();
+                        }};
+  while (true)
   {
-    const int cycles = static_cast<int>(m_cycle_count.load());
-    if (cycles > 0)
-    {
-      std::unique_lock dsp_thread_lock(m_dsp_thread_mutex, std::try_to_lock);
-      if (dsp_thread_lock)
-      {
-        if (m_dsp_core.IsJITCreated())
-        {
-          m_dsp_core.RunCycles(cycles);
-        }
-        else
-        {
-          m_dsp_core.GetInterpreter().RunCyclesThread(cycles);
-        }
-        m_cycle_count.store(0);
-        continue;
-      }
+    m_cycle_count.wait(0, std::memory_order_relaxed);
+    const u32 cycles = m_cycle_count.load(std::memory_order_acquire) & ~SHUTDOWN_BIT;
+
+    if (cycles == 0)
+    {  // If we get here, the shutdown bit has been set and we've already finished our cycles.
+      m_cycle_count.fetch_and(~SHUTDOWN_BIT, std::memory_order_relaxed);
+      m_cycle_count.notify_all();
+      break;
     }
 
-    m_ppc_event.Set();
-    m_dsp_event.Wait();
+    std::lock_guard l{m_dsp_thread_mutex};
+
+    if (m_dsp_core.IsJITCreated())
+    {
+      m_dsp_core.RunCycles(static_cast<int>(cycles));
+    }
+    else
+    {
+      m_dsp_core.GetInterpreter().RunCyclesThread(static_cast<int>(cycles));
+    }
+
+    m_cycle_count.fetch_sub(cycles, std::memory_order_release);
+    m_cycle_count.notify_all();
   }
+}
+
+void DSPLLE::WaitForThread()
+{
+  // Wait for the atomic cycle count to be zero.
+  while (u32 cycle_count = m_cycle_count.load(std::memory_order_acquire))
+    m_cycle_count.wait(cycle_count, std::memory_order_relaxed);
+}
+
+void DSPLLE::WaitForThreadAndScheduleCycles(int cycles)
+{
+  // Assign a new cycle count after our worker has set it back to zero.
+  u32 expected = 0;
+  while (!m_cycle_count.compare_exchange_weak(expected, cycles, std::memory_order_acq_rel,
+                                              std::memory_order_relaxed))
+  {
+    if (expected == 0)
+      continue;
+
+    m_cycle_count.wait(expected, std::memory_order_relaxed);
+    expected = 0;
+  }
+
+  m_cycle_count.notify_all();
 }
 
 static bool LoadDSPRom(u16* rom, const std::string& filename, u32 size_in_bytes)
@@ -146,7 +178,6 @@ bool DSPLLE::Initialize(bool wii, bool dsp_thread)
     dsp_thread = false;
 
   m_wii = wii;
-  m_is_dsp_on_thread = dsp_thread;
 
   m_dsp_core.Reset();
 
@@ -154,26 +185,15 @@ bool DSPLLE::Initialize(bool wii, bool dsp_thread)
 
   if (dsp_thread)
   {
-    m_is_running.Set(true);
-    m_dsp_thread = std::thread(&DSPLLE::DSPThread, this);
+    m_dsp_thread = std::jthread(std::bind_front(&DSPLLE::DSPThread, this));
   }
 
   return true;
 }
 
-void DSPLLE::StopThread()
-{
-  if (!m_is_dsp_on_thread)
-    return;
-
-  m_is_running.Clear();
-  m_ppc_event.Set();
-  m_dsp_event.Set();
-  m_dsp_thread.join();
-}
-
 void DSPLLE::Shutdown()
 {
+  m_dsp_thread = {};
   m_dsp_core.Shutdown();
 }
 
@@ -183,7 +203,7 @@ u16 DSPLLE::DSP_WriteControlRegister(u16 value)
 
   if ((value & CR_EXTERNAL_INT) != 0)
   {
-    if (m_is_dsp_on_thread)
+    if (IsDSPOnThread())
     {
       // External interrupt pending: this is the zelda ucode.
       // Disable the DSP thread because there is no performance gain.
@@ -253,29 +273,25 @@ void DSPLLE::DSP_Update(int cycles)
   if (dsp_cycles <= 0)
     return;
 
-  if (m_is_dsp_on_thread)
+  if (IsDSPOnThread())
   {
     if (m_request_disable_thread || Core::WantsDeterminism())
     {
-      StopThread();
-      m_is_dsp_on_thread = false;
+      m_dsp_thread = {};
       m_request_disable_thread = false;
       Config::SetBaseOrCurrent(Config::MAIN_DSP_THREAD, false);
     }
   }
 
   // If we're not on a thread, run cycles here.
-  if (!m_is_dsp_on_thread)
+  if (!IsDSPOnThread())
   {
     // ~1/6th as many cycles as the period PPC-side.
     m_dsp_core.RunCycles(dsp_cycles);
   }
   else
   {
-    // Wait for DSP thread to complete its cycle. Note: this logic should be thought through.
-    m_ppc_event.Wait();
-    m_cycle_count.fetch_add(dsp_cycles);
-    m_dsp_event.Set();
+    WaitForThreadAndScheduleCycles(dsp_cycles);
   }
 }
 
@@ -292,12 +308,5 @@ void DSPLLE::PauseAndLock()
 void DSPLLE::UnpauseAndUnlock()
 {
   m_dsp_thread_mutex.unlock();
-
-  if (m_is_dsp_on_thread)
-  {
-    // Signal the DSP thread so it can perform any outstanding work now (if any)
-    m_ppc_event.Wait();
-    m_dsp_event.Set();
-  }
 }
 }  // namespace DSP::LLE

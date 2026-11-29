@@ -5,10 +5,10 @@
 
 #include <atomic>
 #include <mutex>
+#include <stop_token>
 #include <thread>
 
 #include "Common/CommonTypes.h"
-#include "Common/Flag.h"
 #include "Core/DSP/DSPCore.h"
 #include "Core/DSPEmulator.h"
 
@@ -39,18 +39,22 @@ public:
   u32 DSP_UpdateRate() override;
 
 private:
-  void DSPThread();
-  void StopThread();
+  void DSPThread(std::stop_token stoken);
+  bool IsDSPOnThread() const { return m_dsp_thread.joinable(); }
+
+  // Waits until the thread has finished previously scheduled cycles.
+  void WaitForThread();
+  void WaitForThreadAndScheduleCycles(int cycles);
 
   DSPCore m_dsp_core;
-  std::thread m_dsp_thread;
+
+  // Used by PauseAndLock.
   std::mutex m_dsp_thread_mutex;
-  bool m_is_dsp_on_thread = false;
-  Common::Flag m_is_running;
+
   std::atomic<u32> m_cycle_count{};
 
-  Common::Event m_dsp_event;
-  Common::Event m_ppc_event;
   bool m_request_disable_thread = false;
+
+  std::jthread m_dsp_thread;
 };
 }  // namespace DSP::LLE
