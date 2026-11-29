@@ -40,7 +40,7 @@ public:
   u32 DSP_UpdateRate() override;
 
 private:
-  static void DSPThread(DSPLLE* dsp_lle);
+  void DSPThread();
 
   DSPCore m_dsp_core;
   std::thread m_dsp_thread;
