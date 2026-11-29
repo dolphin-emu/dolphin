@@ -144,8 +144,8 @@ void GameConfigWidget::CreateWidgets()
       new ConfigFloatSlider(100, 200, Config::GFX_STEREO_DEPTH_PERCENTAGE, 1.0f, layer);
   m_convergence_slider =
       new ConfigFloatSlider(0, 1000, Config::GFX_STEREO_CONVERGENCE, 0.01f, layer);
-  auto* const depth_slider_value = new QLabel();
-  auto* const convergence_slider_value = new QLabel();
+  auto* const depth_slider_value = new QtUtils::FixedSizeLabel();
+  auto* const convergence_slider_value = new QtUtils::FixedSizeLabel();
   m_use_monoscopic_shadows =
       new ConfigBool(tr("Monoscopic Shadows"), Config::GFX_STEREO_EFB_MONO_DEPTH, layer);
 
@@ -168,6 +168,10 @@ void GameConfigWidget::CreateWidgets()
 
   depth_slider_value->setText(QString::asprintf("%.0f%%", m_depth_slider->GetValue()));
   convergence_slider_value->setText(QString::asprintf("%.2f", m_convergence_slider->GetValue()));
+  // Reserve space for the widest possible values so the changing label text doesn't resize the
+  // column and jiggle the sliders.
+  depth_slider_value->SetSizeHintText(QStringLiteral("999%"));
+  convergence_slider_value->SetSizeHintText(QStringLiteral("1000.00"));
 
   auto* general_layout = new QVBoxLayout;
   general_layout->addWidget(core_box);

@@ -4,11 +4,12 @@
 #pragma once
 
 #include <string_view>
+#include <utility>
 
+#include <QLabel>
 #include <QStyle>
 
 class QDateTimeEdit;
-class QLabel;
 class QWidget;
 
 namespace QtUtils
@@ -37,6 +38,35 @@ public:
   // Note: Some widget (e.g. QPushButton) minimumSizeHint implementations themselves use sizeHint,
   //  which would cause this to stack overflow.
   QSize sizeHint() const override { return Widget::minimumSizeHint(); }
+};
+
+// A QLabel that determines its size hints from an alternate, fixed string instead of its text.
+// Useful for labels whose displayed text changes (e.g. slider values) while the allocated space
+// should remain stable. Call SetSizeHintText with the widest expected value.
+class FixedSizeLabel : public QLabel
+{
+public:
+  using QLabel::QLabel;
+
+  void SetSizeHintText(QString text)
+  {
+    m_size_hint_text = std::move(text);
+    updateGeometry();
+  }
+
+  QSize sizeHint() const override
+  {
+    if (m_size_hint_text.isEmpty())
+      return QLabel::sizeHint();
+    return fontMetrics().boundingRect(m_size_hint_text).size();
+  }
+
+  // Pin the minimum size as well, otherwise the layout can still resize the label below the
+  // hinted width (a simple QLabel refuses to shrink below its text).
+  QSize minimumSizeHint() const override { return sizeHint(); }
+
+private:
+  QString m_size_hint_text;
 };
 
 // Opens the folder of the given file (and also selects the file on supported platforms).
