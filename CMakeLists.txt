@@ -728,7 +728,7 @@ if(USE_DISCORD_PRESENCE)
 endif()
 
 if(USE_MGBA)
-  # mGBA releases are outdated and API incompatible. We require a recent HEAD version.
+  # System libraries may be API incompatible. We require our bundled version for now.
   dolphin_add_bundled_library(LIBMGBA Externals/mGBA)
 endif()
 
