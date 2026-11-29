@@ -14,11 +14,6 @@
 
 #include <mgba/core/core.h>
 #include <mgba/core/interface.h>
-#if !defined(_WIN32)
-#define USE_PTHREADS  // Required for Mutex/Condition in mCoreSync.
-#endif
-#include <mgba/core/sync.h>
-#undef USE_PTHREADS
 #include <mgba/gba/interface.h>
 
 #include "Common/CommonTypes.h"
@@ -130,7 +125,6 @@ private:
   void SetAudioBufferSize();
   void AddCallbacks();
   void SetAVStream();
-  void SetupEvent();
 
   const int m_device_number;
 
@@ -141,9 +135,6 @@ private:
   std::string m_game_title;
 
   mCore* m_core{};
-  mCoreSync m_core_sync{};
-  mTimingEvent m_event{};
-  bool m_waiting_for_event = false;
   SIODriver m_sio_driver{};
   AVStream m_stream{};
   std::vector<u32> m_video_buffer;
