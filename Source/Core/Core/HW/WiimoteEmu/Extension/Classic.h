@@ -62,7 +62,7 @@ public:
   static constexpr int RIGHT_STICK_BITS = 5;
   static constexpr int TRIGGER_BITS = 5;
 
-  struct DataFormat
+  struct DataFormat01
   {
     using StickType = Common::TVec2<u8>;
     using LeftStickRawValue = ControllerEmu::RawValue<StickType, LEFT_STICK_BITS>;
@@ -127,17 +127,17 @@ public:
 
     ButtonFormat bt;  // byte 4, 5
   };
-  static_assert(sizeof(DataFormat) == 6, "Wrong size");
+  static_assert(sizeof(DataFormat01) == 6, "Wrong size");
 
-  using DesiredState = DataFormat;
+  using DesiredState = DataFormat01;
 
   static constexpr int CAL_STICK_BITS = 8;
   static constexpr int CAL_TRIGGER_BITS = 8;
 
   struct CalibrationData
   {
-    using StickType = DataFormat::StickType;
-    using TriggerType = DataFormat::TriggerType;
+    using StickType = Common::TVec2<u8>;
+    using TriggerType = u8;
 
     using StickCalibration = ControllerEmu::ThreePointCalibration<StickType, CAL_STICK_BITS>;
     using TriggerCalibration = ControllerEmu::TwoPointCalibration<TriggerType, CAL_TRIGGER_BITS>;

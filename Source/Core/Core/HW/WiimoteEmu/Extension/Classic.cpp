@@ -86,7 +86,7 @@ void Classic::BuildDesiredExtensionState(DesiredExtensionState* target_state)
 {
   using ControllerEmu::MapFloat;
 
-  DataFormat classic_data = {};
+  DataFormat01 classic_data = {};
 
   // left stick
   {
@@ -136,7 +136,7 @@ void Classic::BuildDesiredExtensionState(DesiredExtensionState* target_state)
 
 void Classic::Update(const DesiredExtensionState& target_state)
 {
-  DefaultExtensionUpdate<DataFormat>(&m_reg, target_state);
+  DefaultExtensionUpdate<DataFormat01>(&m_reg, target_state);
 }
 
 void Classic::Reset()
