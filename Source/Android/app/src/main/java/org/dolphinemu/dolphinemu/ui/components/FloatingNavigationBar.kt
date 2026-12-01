@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+package org.dolphinemu.dolphinemu.ui.components
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Ease
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.collectLatest
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+private const val HIGHLIGHT_DURATION_MS = 200
+
+@Immutable
+data class FloatingNavigationBarDimensions(
+    val barSize: Dp,
+    val buttonSize: Dp,
+    val tabSpacing: Dp,
+    val pillPadding: Dp,
+    val actionSpacing: Dp,
+    val bottomMargin: Dp,
+    val iconSize: Dp,
+)
+
+@Immutable
+data class FloatingNavigationBarColors(
+    val container: Color,
+    val content: Color,
+    val highlight: Color,
+    val pressed: Color,
+)
+
+object FloatingNavigationBarDefaults {
+    val ShadowElevation = 6.dp
+
+    fun dimensions() = FloatingNavigationBarDimensions(
+        barSize = 64.dp,
+        buttonSize = 52.dp,
+        tabSpacing = 12.dp,
+        pillPadding = 8.dp,
+        actionSpacing = 10.dp,
+        bottomMargin = 16.dp,
+        iconSize = 24.dp,
+    )
+
+    @Composable
+    fun colors(): FloatingNavigationBarColors {
+        val isDark = isSystemInDarkTheme()
+        val colorScheme = MaterialTheme.colorScheme
+
+        return FloatingNavigationBarColors(
+            container = if (isDark) {
+                colorScheme.surfaceContainerHigh
+            } else {
+                colorScheme.surfaceContainerHighest
+            },
+            content = colorScheme.onSecondaryContainer,
+            highlight = if (isDark) {
+                colorScheme.secondaryContainer
+            } else {
+                colorScheme.secondaryFixedDim
+            },
+            pressed = colorScheme.onSurface.copy(alpha = if (isDark) 0.12f else 0.08f),
+        )
+    }
+}
+
+@Stable
+class FloatingNavigationBarState(initialTab: Int) {
+    internal var highlight by mutableStateOf<Highlight>(Highlight.Tab(initialTab))
+        private set
+
+    fun animateTo(index: Int) {
+        highlight = Highlight.Tab(index)
+    }
+
+    fun jumpTo(position: Float) {
+        highlight = Highlight.Position(position)
+    }
+
+    internal sealed interface Highlight {
+        fun strengthOf(index: Int): Float
+
+        fun isSelected(index: Int): Boolean
+
+        data class Tab(val index: Int) : Highlight {
+            override fun strengthOf(index: Int) = if (index == this.index) 1f else 0f
+
+            override fun isSelected(index: Int) = index == this.index
+        }
+
+        data class Position(val position: Float) : Highlight {
+            override fun strengthOf(index: Int) = (1f - abs(position - index)).coerceAtLeast(0f)
+
+            override fun isSelected(index: Int) = index == position.roundToInt()
+        }
+    }
+}
+
+@Composable
+fun rememberFloatingNavigationBarState(initialTab: Int = 0): FloatingNavigationBarState =
+    remember { FloatingNavigationBarState(initialTab) }
+
+@Stable
+class FloatingNavigationBarTabScope internal constructor(
+    private val state: FloatingNavigationBarState,
+    private val colors: FloatingNavigationBarColors,
+    private val dimensions: FloatingNavigationBarDimensions,
+) {
+    @Composable
+    fun Tab(
+        index: Int,
+        onClick: () -> Unit,
+        painter: Painter,
+        contentDescription: String,
+        modifier: Modifier = Modifier,
+    ) {
+        val highlightAlpha = remember(state, index) {
+            Animatable(state.highlight.strengthOf(index))
+        }
+        LaunchedEffect(state, index) {
+            snapshotFlow { state.highlight }.collectLatest { highlight ->
+                val strength = highlight.strengthOf(index)
+                when (highlight) {
+                    is FloatingNavigationBarState.Highlight.Position ->
+                        highlightAlpha.snapTo(strength)
+
+                    is FloatingNavigationBarState.Highlight.Tab -> highlightAlpha.animateTo(
+                        strength,
+                        tween(HIGHLIGHT_DURATION_MS, easing = Ease),
+                    )
+                }
+            }
+        }
+
+        val selected by remember(state, index) {
+            derivedStateOf { state.highlight.isSelected(index) }
+        }
+
+        val interactionSource = remember { MutableInteractionSource() }
+
+        BarButton(
+            colors = colors,
+            size = dimensions.buttonSize,
+            highlightAlpha = { highlightAlpha.value },
+            interactionSource = interactionSource,
+            modifier = modifier.selectable(
+                selected = selected,
+                interactionSource = interactionSource,
+                indication = null,
+                role = Role.Tab,
+                onClick = onClick,
+            ),
+        ) {
+            Icon(painter, contentDescription, Modifier.size(dimensions.iconSize))
+        }
+    }
+}
+
+@Stable
+class FloatingNavigationBarActionScope internal constructor(
+    private val colors: FloatingNavigationBarColors,
+    private val dimensions: FloatingNavigationBarDimensions,
+) {
+    @Composable
+    fun Action(
+        onClick: () -> Unit,
+        painter: Painter,
+        contentDescription: String,
+        modifier: Modifier = Modifier,
+        highlighted: Boolean = false,
+    ) {
+        val highlightAlpha = animateFloatAsState(
+            targetValue = if (highlighted) 1f else 0f,
+            animationSpec = tween(HIGHLIGHT_DURATION_MS, easing = Ease),
+            label = "highlightAlpha",
+        )
+        val interactionSource = remember { MutableInteractionSource() }
+
+        Surface(
+            modifier = modifier,
+            shape = CircleShape,
+            color = colors.container,
+            contentColor = colors.content,
+            shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
+        ) {
+            Box(
+                modifier = Modifier.size(dimensions.barSize),
+                contentAlignment = Alignment.Center,
+            ) {
+                BarButton(
+                    colors = colors,
+                    size = dimensions.buttonSize,
+                    highlightAlpha = { highlightAlpha.value },
+                    interactionSource = interactionSource,
+                    modifier = Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        role = Role.Button,
+                        onClick = onClick,
+                    ),
+                ) {
+                    Icon(painter, contentDescription, Modifier.size(dimensions.iconSize))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun FloatingNavigationBar(
+    state: FloatingNavigationBarState,
+    modifier: Modifier = Modifier,
+    colors: FloatingNavigationBarColors = FloatingNavigationBarDefaults.colors(),
+    dimensions: FloatingNavigationBarDimensions = FloatingNavigationBarDefaults.dimensions(),
+    actions: (@Composable FloatingNavigationBarActionScope.() -> Unit)? = null,
+    tabs: (@Composable FloatingNavigationBarTabScope.() -> Unit)? = null,
+) {
+    val scope = remember(state, colors, dimensions) {
+        FloatingNavigationBarTabScope(state, colors, dimensions)
+    }
+    val actionScope = remember(colors, dimensions) {
+        FloatingNavigationBarActionScope(colors, dimensions)
+    }
+
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(dimensions.actionSpacing),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        tabs?.let { tabContent ->
+            Surface(
+                shape = CircleShape,
+                color = colors.container,
+                contentColor = colors.content,
+                shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .height(dimensions.barSize)
+                        .padding(horizontal = dimensions.pillPadding)
+                        .selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(dimensions.tabSpacing),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    scope.tabContent()
+                }
+            }
+        }
+
+        actions?.let { actionScope.it() }
+    }
+}
+
+@Composable
+private fun BarButton(
+    colors: FloatingNavigationBarColors,
+    size: Dp,
+    highlightAlpha: () -> Float,
+    interactionSource: MutableInteractionSource,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressedAlpha = animateFloatAsState(
+        targetValue = if (pressed) 1f else 0f,
+        animationSpec = tween(HIGHLIGHT_DURATION_MS, easing = Ease),
+        label = "pressedAlpha",
+    )
+
+    Box(
+        modifier = modifier
+            .size(size)
+            .drawBehind {
+                drawCircle(colors.pressed, alpha = pressedAlpha.value)
+                drawCircle(colors.highlight, alpha = highlightAlpha())
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
+}
