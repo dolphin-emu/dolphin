@@ -2,6 +2,8 @@
 
 package org.dolphinemu.dolphinemu.ui.home
 
+import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.Easing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -22,6 +24,12 @@ data class HomeScreenStyle(
         fontWeight = FontWeight.SemiBold,
         letterSpacing = 0.06.em,
     ),
+    val minCoverWidth: Dp = 105.dp,
+    val coverAspectRatio: Float = 0.7f,
+    val coverSpacing: Dp = 12.dp,
+    val pageSlideDurationMs: Int = 280,
+    val pageSlideEasing: Easing = EaseOutCubic,
+    val pageSwipeThreshold: Float = 0.3f,
 ) {
     companion object {
         val local = staticCompositionLocalOf { HomeScreenStyle() }
