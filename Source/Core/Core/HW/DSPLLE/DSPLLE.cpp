@@ -45,8 +45,9 @@ void DSPLLE::DoState(PointerWrap& p)
     p.SetVerifyMode();
     return;
   }
+
+  WaitForThread();
   m_dsp_core.DoState(p);
-  p.Do(m_cycle_count);
 }
 
 // Regular thread
