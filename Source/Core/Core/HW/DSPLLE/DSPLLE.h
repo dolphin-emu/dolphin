@@ -4,7 +4,6 @@
 #pragma once
 
 #include <atomic>
-#include <mutex>
 #include <stop_token>
 #include <thread>
 
@@ -16,7 +15,7 @@ class PointerWrap;
 
 namespace DSP::LLE
 {
-class DSPLLE : public DSPEmulator
+class DSPLLE final : public DSPEmulator
 {
 public:
   DSPLLE();
@@ -26,8 +25,7 @@ public:
   void Shutdown() override;
   bool IsLLE() const override { return true; }
   void DoState(PointerWrap& p) override;
-  void PauseAndLock() override;
-  void UnpauseAndUnlock() override;
+  void WaitForIdle() override;
 
   void DSP_WriteMailBoxHigh(bool cpu_mailbox, u16 value) override;
   void DSP_WriteMailBoxLow(bool cpu_mailbox, u16 value) override;
@@ -47,9 +45,6 @@ private:
   void WaitForThreadAndScheduleCycles(int cycles);
 
   DSPCore m_dsp_core;
-
-  // Used by PauseAndLock.
-  std::mutex m_dsp_thread_mutex;
 
   std::atomic<u32> m_cycle_count{};
 
