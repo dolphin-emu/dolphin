@@ -4,7 +4,6 @@
 #include "Core/HW/DSPLLE/DSPLLE.h"
 
 #include <functional>
-#include <mutex>
 #include <string>
 #include <thread>
 
@@ -73,8 +72,6 @@ void DSPLLE::DSPThread(std::stop_token stoken)
       m_cycle_count.notify_all();
       break;
     }
-
-    std::lock_guard l{m_dsp_thread_mutex};
 
     if (m_dsp_core.IsJITCreated())
     {
@@ -301,13 +298,8 @@ u32 DSPLLE::DSP_UpdateRate()
   return 12600;  // TO BE TWEAKED
 }
 
-void DSPLLE::PauseAndLock()
+void DSPLLE::WaitForIdle()
 {
-  m_dsp_thread_mutex.lock();
-}
-
-void DSPLLE::UnpauseAndUnlock()
-{
-  m_dsp_thread_mutex.unlock();
+  WaitForThread();
 }
 }  // namespace DSP::LLE
