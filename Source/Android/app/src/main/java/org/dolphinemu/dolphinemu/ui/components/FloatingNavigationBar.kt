@@ -12,10 +12,12 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -45,6 +47,12 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private const val HIGHLIGHT_DURATION_MS = 200
+
+enum class FloatingNavigationBarOrientation {
+    Horizontal,
+
+    Vertical,
+}
 
 @Immutable
 data class FloatingNavigationBarDimensions(
@@ -248,6 +256,7 @@ fun FloatingNavigationBar(
     modifier: Modifier = Modifier,
     colors: FloatingNavigationBarColors = FloatingNavigationBarDefaults.colors(),
     dimensions: FloatingNavigationBarDimensions = FloatingNavigationBarDefaults.dimensions(),
+    orientation: FloatingNavigationBarOrientation = FloatingNavigationBarOrientation.Horizontal,
     actions: (@Composable FloatingNavigationBarActionScope.() -> Unit)? = null,
     tabs: (@Composable FloatingNavigationBarTabScope.() -> Unit)? = null,
 ) {
@@ -258,10 +267,10 @@ fun FloatingNavigationBar(
         FloatingNavigationBarActionScope(colors, dimensions)
     }
 
-    Row(
+    OrientedLayout(
+        orientation = orientation,
+        spacing = dimensions.actionSpacing,
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(dimensions.actionSpacing),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         tabs?.let { tabContent ->
             Surface(
@@ -270,13 +279,12 @@ fun FloatingNavigationBar(
                 contentColor = colors.content,
                 shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
             ) {
-                Row(
-                    modifier = Modifier
-                        .height(dimensions.barSize)
-                        .padding(horizontal = dimensions.pillPadding)
-                        .selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(dimensions.tabSpacing),
-                    verticalAlignment = Alignment.CenterVertically,
+                OrientedLayout(
+                    orientation = orientation,
+                    spacing = dimensions.tabSpacing,
+                    thickness = dimensions.barSize,
+                    endPadding = dimensions.pillPadding,
+                    modifier = Modifier.selectableGroup(),
                 ) {
                     scope.tabContent()
                 }
@@ -313,5 +321,37 @@ private fun BarButton(
         contentAlignment = Alignment.Center,
     ) {
         content()
+    }
+}
+
+@Composable
+private fun OrientedLayout(
+    orientation: FloatingNavigationBarOrientation,
+    spacing: Dp,
+    modifier: Modifier = Modifier,
+    thickness: Dp = Dp.Unspecified,
+    endPadding: Dp = 0.dp,
+    content: @Composable () -> Unit,
+) {
+    when (orientation) {
+        FloatingNavigationBarOrientation.Horizontal -> Row(
+            modifier = modifier
+                .height(thickness)
+                .padding(horizontal = endPadding),
+            horizontalArrangement = Arrangement.spacedBy(spacing),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            content()
+        }
+
+        FloatingNavigationBarOrientation.Vertical -> Column(
+            modifier = modifier
+                .width(thickness)
+                .padding(vertical = endPadding),
+            verticalArrangement = Arrangement.spacedBy(spacing),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            content()
+        }
     }
 }
