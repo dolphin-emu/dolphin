@@ -19,11 +19,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,6 +55,12 @@ enum class FloatingNavigationBarOrientation {
     Vertical,
 }
 
+enum class FloatingNavigationBarStyle {
+    Separated,
+
+    Combined,
+}
+
 @Immutable
 data class FloatingNavigationBarDimensions(
     val barSize: Dp,
@@ -63,6 +70,7 @@ data class FloatingNavigationBarDimensions(
     val actionSpacing: Dp,
     val bottomMargin: Dp,
     val iconSize: Dp,
+    val dividerPadding: Dp,
 )
 
 @Immutable
@@ -71,6 +79,7 @@ data class FloatingNavigationBarColors(
     val content: Color,
     val highlight: Color,
     val pressed: Color,
+    val divider: Color,
 )
 
 object FloatingNavigationBarDefaults {
@@ -84,6 +93,7 @@ object FloatingNavigationBarDefaults {
         actionSpacing = 10.dp,
         bottomMargin = 16.dp,
         iconSize = 24.dp,
+        dividerPadding = 16.dp,
     )
 
     @Composable
@@ -104,6 +114,7 @@ object FloatingNavigationBarDefaults {
                 colorScheme.secondaryFixedDim
             },
             pressed = colorScheme.onSurface.copy(alpha = if (isDark) 0.12f else 0.08f),
+            divider = colorScheme.outlineVariant,
         )
     }
 }
@@ -204,6 +215,7 @@ class FloatingNavigationBarTabScope internal constructor(
 class FloatingNavigationBarActionScope internal constructor(
     private val colors: FloatingNavigationBarColors,
     private val dimensions: FloatingNavigationBarDimensions,
+    private val style: FloatingNavigationBarStyle,
 ) {
     @Composable
     fun Action(
@@ -218,34 +230,33 @@ class FloatingNavigationBarActionScope internal constructor(
             animationSpec = tween(HIGHLIGHT_DURATION_MS, easing = Ease),
             label = "highlightAlpha",
         )
-        val interactionSource = remember { MutableInteractionSource() }
 
-        Surface(
-            modifier = modifier,
-            shape = CircleShape,
-            color = colors.container,
-            contentColor = colors.content,
-            shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
-        ) {
-            Box(
-                modifier = Modifier.size(dimensions.barSize),
-                contentAlignment = Alignment.Center,
-            ) {
-                BarButton(
-                    colors = colors,
-                    size = dimensions.buttonSize,
-                    highlightAlpha = { highlightAlpha.value },
-                    interactionSource = interactionSource,
-                    modifier = Modifier.clickable(
-                        interactionSource = interactionSource,
-                        indication = null,
-                        role = Role.Button,
-                        onClick = onClick,
-                    ),
+        when (style) {
+            FloatingNavigationBarStyle.Separated -> BarSurface(colors, modifier) {
+                Box(
+                    modifier = Modifier.size(dimensions.barSize),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painter, contentDescription, Modifier.size(dimensions.iconSize))
+                    ActionButton(
+                        colors = colors,
+                        dimensions = dimensions,
+                        highlightAlpha = { highlightAlpha.value },
+                        onClick = onClick,
+                        painter = painter,
+                        contentDescription = contentDescription,
+                    )
                 }
             }
+
+            FloatingNavigationBarStyle.Combined -> ActionButton(
+                colors = colors,
+                dimensions = dimensions,
+                highlightAlpha = { highlightAlpha.value },
+                onClick = onClick,
+                painter = painter,
+                contentDescription = contentDescription,
+                modifier = modifier,
+            )
         }
     }
 }
@@ -257,41 +268,83 @@ fun FloatingNavigationBar(
     colors: FloatingNavigationBarColors = FloatingNavigationBarDefaults.colors(),
     dimensions: FloatingNavigationBarDimensions = FloatingNavigationBarDefaults.dimensions(),
     orientation: FloatingNavigationBarOrientation = FloatingNavigationBarOrientation.Horizontal,
+    style: FloatingNavigationBarStyle = FloatingNavigationBarStyle.Separated,
     actions: (@Composable FloatingNavigationBarActionScope.() -> Unit)? = null,
     tabs: (@Composable FloatingNavigationBarTabScope.() -> Unit)? = null,
 ) {
     val scope = remember(state, colors, dimensions) {
         FloatingNavigationBarTabScope(state, colors, dimensions)
     }
-    val actionScope = remember(colors, dimensions) {
-        FloatingNavigationBarActionScope(colors, dimensions)
+    val actionScope = remember(colors, dimensions, style) {
+        FloatingNavigationBarActionScope(colors, dimensions, style)
     }
 
-    OrientedLayout(
-        orientation = orientation,
-        spacing = dimensions.actionSpacing,
-        modifier = modifier,
-    ) {
-        tabs?.let { tabContent ->
-            Surface(
-                shape = CircleShape,
-                color = colors.container,
-                contentColor = colors.content,
-                shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
-            ) {
-                OrientedLayout(
-                    orientation = orientation,
-                    spacing = dimensions.tabSpacing,
-                    thickness = dimensions.barSize,
-                    endPadding = dimensions.pillPadding,
-                    modifier = Modifier.selectableGroup(),
-                ) {
-                    scope.tabContent()
+    when (style) {
+        FloatingNavigationBarStyle.Separated -> OrientedLayout(
+            orientation = orientation,
+            spacing = dimensions.actionSpacing,
+            modifier = modifier,
+        ) {
+            tabs?.let { tabContent ->
+                BarSurface(colors) {
+                    OrientedLayout(
+                        orientation = orientation,
+                        spacing = dimensions.tabSpacing,
+                        thickness = dimensions.barSize,
+                        endPadding = dimensions.pillPadding,
+                    ) {
+                        scope.tabContent()
+                    }
                 }
             }
+
+            actions?.let { actionScope.it() }
         }
 
-        actions?.let { actionScope.it() }
+        FloatingNavigationBarStyle.Combined -> BarSurface(colors, modifier) {
+            OrientedLayout(
+                orientation = orientation,
+                spacing = dimensions.tabSpacing,
+                thickness = dimensions.barSize,
+                endPadding = dimensions.pillPadding,
+            ) {
+                tabs?.let { scope.it() }
+
+                if (tabs != null && actions != null) {
+                    Divider(orientation, colors, dimensions)
+                }
+
+                actions?.let { actionScope.it() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionButton(
+    colors: FloatingNavigationBarColors,
+    dimensions: FloatingNavigationBarDimensions,
+    highlightAlpha: () -> Float,
+    onClick: () -> Unit,
+    painter: Painter,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+
+    BarButton(
+        colors = colors,
+        size = dimensions.buttonSize,
+        highlightAlpha = highlightAlpha,
+        interactionSource = interactionSource,
+        modifier = modifier.clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            role = Role.Button,
+            onClick = onClick,
+        ),
+    ) {
+        Icon(painter, contentDescription, Modifier.size(dimensions.iconSize))
     }
 }
 
@@ -353,5 +406,40 @@ private fun OrientedLayout(
         ) {
             content()
         }
+    }
+}
+
+@Composable
+private fun BarSurface(
+    colors: FloatingNavigationBarColors,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = colors.container,
+        contentColor = colors.content,
+        shadowElevation = FloatingNavigationBarDefaults.ShadowElevation,
+        content = content,
+    )
+}
+
+@Composable
+private fun Divider(
+    orientation: FloatingNavigationBarOrientation,
+    colors: FloatingNavigationBarColors,
+    dimensions: FloatingNavigationBarDimensions,
+) {
+    when (orientation) {
+        FloatingNavigationBarOrientation.Horizontal -> VerticalDivider(
+            modifier = Modifier.padding(vertical = dimensions.dividerPadding),
+            color = colors.divider,
+        )
+
+        FloatingNavigationBarOrientation.Vertical -> HorizontalDivider(
+            modifier = Modifier.padding(horizontal = dimensions.dividerPadding),
+            color = colors.divider,
+        )
     }
 }
