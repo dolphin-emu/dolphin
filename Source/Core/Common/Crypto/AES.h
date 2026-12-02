@@ -17,6 +17,7 @@ enum class Mode
   Encrypt,
 };
 
+// A context must not be used by several threads at once.
 class Context
 {
 protected:
@@ -32,12 +33,12 @@ public:
 
   Context() = default;
   virtual ~Context() = default;
-  virtual bool Crypt(const u8* iv, u8* iv_out, const u8* buf_in, u8* buf_out, size_t len) const = 0;
-  bool Crypt(const u8* iv, const u8* buf_in, u8* buf_out, size_t len) const
+  virtual bool Crypt(const u8* iv, u8* iv_out, const u8* buf_in, u8* buf_out, size_t len) = 0;
+  bool Crypt(const u8* iv, const u8* buf_in, u8* buf_out, size_t len)
   {
     return Crypt(iv, nullptr, buf_in, buf_out, len);
   }
-  bool CryptIvZero(const u8* buf_in, u8* buf_out, size_t len) const
+  bool CryptIvZero(const u8* buf_in, u8* buf_out, size_t len)
   {
     return Crypt(nullptr, nullptr, buf_in, buf_out, len);
   }
