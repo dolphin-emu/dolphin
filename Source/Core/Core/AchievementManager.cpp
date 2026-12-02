@@ -1508,7 +1508,7 @@ void AchievementManager::ProcessHttpRequest(RCHttpRequest request)
         http_request.Get(request.url, USER_AGENT_HEADER, HttpRequest::AllowedReturnCodes::All);
   }
 
-  if (http_response.has_value() && http_response->size() > 0)
+  if (http_response.has_value())
   {
     server_response.body = reinterpret_cast<const char*>(http_response->data());
     server_response.body_length = http_response->size();
