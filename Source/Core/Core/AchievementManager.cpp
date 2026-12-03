@@ -483,10 +483,14 @@ void AchievementManager::DoFrame()
     rc_client_do_frame(m_client);
   }
   auto current_time = std::chrono::steady_clock::now();
-  if (current_time - m_last_rp_time > std::chrono::seconds{10})
+  const int rp_interval = std::max(1, Config::Get(Config::RA_RICH_PRESENCE_INTERVAL));
+  if (current_time - m_last_rp_time > std::chrono::seconds{rp_interval})
   {
     m_last_rp_time = current_time;
+    const RichPresence previous_rp = m_rich_presence;
     rc_client_get_rich_presence_message(m_client, m_rich_presence.data(), RP_SIZE);
+    if (m_rich_presence[0] != '\0' && m_rich_presence != previous_rp)
+      INFO_LOG_FMT(ACHIEVEMENTS, "Rich presence updated: {}", m_rich_presence.data());
     update_event.Trigger(UpdatedItems{.rich_presence = true});
     if (Config::Get(Config::RA_DISCORD_PRESENCE_ENABLED))
       Discord::UpdateDiscordPresence();
