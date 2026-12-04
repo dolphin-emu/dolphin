@@ -316,7 +316,7 @@ void NetPlayServer::ThreadFunc()
         if (!netEvent.peer->data)
         {
           // uninitialized client, we'll assume this is their initialization packet
-          ConnectionError error;
+          ConnectionError error{};
           {
             INFO_LOG_FMT(NETPLAY, "Initializing peer {:x}:{}", netEvent.peer->address.host,
                          netEvent.peer->address.port);
@@ -434,7 +434,7 @@ static void SendSyncIdentifier(sf::Packet& spac, const SyncIdentifier& sync_iden
 // called from ---NETPLAY--- thread
 ConnectionError NetPlayServer::OnConnect(ENetPeer* incoming_connection, sf::Packet& received_packet)
 {
-  std::string netplay_version;
+  std::string netplay_version{};
   received_packet >> netplay_version;
   if (netplay_version != Common::GetScmRevGitStr())
     return ConnectionError::VersionMismatch;
@@ -762,7 +762,7 @@ void NetPlayServer::SendChunkedToClients(sf::Packet&& packet, const PlayerId ski
 // called from ---NETPLAY--- thread
 unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 {
-  MessageID mid;
+  MessageID mid{};
   packet >> mid;
 
   INFO_LOG_FMT(NETPLAY, "Got client message: {:x} from client {}", static_cast<u8>(mid),
@@ -775,7 +775,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
   {
   case MessageID::ChatMessage:
   {
-    std::string msg;
+    std::string msg{};
     packet >> msg;
 
     // send msg to other clients
@@ -790,7 +790,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::ChunkedDataProgress:
   {
-    u32 cid;
+    u32 cid{};
     packet >> cid;
     u64 progress = Common::PacketReadU64(packet);
 
@@ -800,7 +800,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::ChunkedDataComplete:
   {
-    u32 cid;
+    u32 cid{};
     packet >> cid;
 
     if (const auto it = m_chunked_data_complete_count.find(cid);
@@ -823,7 +823,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
     while (!packet.endOfPacket())
     {
-      PadIndex map;
+      PadIndex map{};
       packet >> map;
 
       // If the data is not from the correct player,
@@ -833,7 +833,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
         return 1;
       }
 
-      GCPadStatus pad;
+      GCPadStatus pad{};
       packet >> pad.button;
       spac << map << pad.button;
       if (!m_gba_config.at(map).enabled)
@@ -873,13 +873,13 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
     while (!packet.endOfPacket())
     {
-      PadIndex map;
+      PadIndex map{};
       packet >> map;
 
       if (!IsValidPadIndex(m_pad_map, map))
         return 1;
 
-      GCPadStatus pad;
+      GCPadStatus pad{};
       packet >> pad.button;
       spac << map << pad.button;
       if (!m_gba_config.at(map).enabled)
@@ -907,7 +907,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
     while (!packet.endOfPacket())
     {
-      PadIndex map;
+      PadIndex map{};
       packet >> map;
 
       // If the data is not from the correct player,
@@ -917,7 +917,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
         return 1;
       }
 
-      WiimoteEmu::SerializedWiimoteState pad;
+      WiimoteEmu::SerializedWiimoteState pad{};
       packet >> pad.length;
       if (pad.length > pad.data.size())
         return 1;
@@ -936,7 +936,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::GolfRequest:
   {
-    PlayerId pid;
+    PlayerId pid{};
     packet >> pid;
 
     // Check if player ID is valid and sender isn't a spectator
@@ -1036,7 +1036,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::GameStatus:
   {
-    SyncIdentifierComparison status;
+    SyncIdentifierComparison status{};
     packet >> status;
 
     m_players[player.pid].game_status = status;
@@ -1069,7 +1069,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
   case MessageID::TimeBase:
   {
     u64 timebase = Common::PacketReadU64(packet);
-    u32 frame;
+    u32 frame{};
     packet >> frame;
 
     if (m_desync_detected)
@@ -1113,7 +1113,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::GameDigestProgress:
   {
-    int progress;
+    int progress{};
     packet >> progress;
 
     sf::Packet spac;
@@ -1127,7 +1127,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::GameDigestResult:
   {
-    std::string result;
+    std::string result{};
     packet >> result;
 
     sf::Packet spac;
@@ -1141,7 +1141,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::GameDigestError:
   {
-    std::string error;
+    std::string error{};
     packet >> error;
 
     sf::Packet spac;
@@ -1155,7 +1155,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
 
   case MessageID::SyncSaveData:
   {
-    SyncSaveDataID sub_id;
+    SyncSaveDataID sub_id{};
     packet >> sub_id;
 
     INFO_LOG_FMT(NETPLAY, "Got client SyncSaveData message: {:x} from client {}",
@@ -1212,7 +1212,7 @@ unsigned int NetPlayServer::OnData(sf::Packet& packet, Client& player)
   case MessageID::SyncCodes:
   {
     // Receive Status of Code Sync
-    SyncCodeID sub_id;
+    SyncCodeID sub_id{};
     packet >> sub_id;
 
     INFO_LOG_FMT(NETPLAY, "Got client SyncCodes message: {:x} from client {}",

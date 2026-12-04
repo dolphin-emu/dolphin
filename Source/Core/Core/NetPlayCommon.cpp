@@ -240,11 +240,11 @@ static bool DecompressPacketIntoFolderInternal(sf::Packet& packet, const std::st
   if (!File::CreateFullPath(folder_path + "/"))
     return false;
 
-  u64 size;
+  u64 size{};
   packet >> size;
   for (size_t i = 0; i < size; ++i)
   {
-    std::string name;
+    std::string name{};
     packet >> name;
 
     if (name.contains('/'))
@@ -256,7 +256,7 @@ static bool DecompressPacketIntoFolderInternal(sf::Packet& packet, const std::st
     if (std::ranges::all_of(name, [](char c) { return c == '.'; }))
       return false;
 
-    bool is_folder;
+    bool is_folder{};
     packet >> is_folder;
     std::string path = fmt::format("{}/{}", folder_path, name);
     const bool success = is_folder ? DecompressPacketIntoFolderInternal(packet, path) :
@@ -269,7 +269,7 @@ static bool DecompressPacketIntoFolderInternal(sf::Packet& packet, const std::st
 
 bool DecompressPacketIntoFolder(sf::Packet& packet, const std::string& folder_path)
 {
-  bool folder_existed;
+  bool folder_existed{};
   packet >> folder_existed;
   if (!folder_existed)
     return true;
