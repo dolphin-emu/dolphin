@@ -14,9 +14,12 @@
 #include "Common/HttpRequest.h"
 #include "Common/MsgHandler.h"
 #include "Common/ScopeGuard.h"
+#include "UICommon/UICommon.h"
 
 namespace NetPlay
 {
+static constexpr u64 MAX_FILE_RECEIVE_SIZE = 1u << 30;  // 1 GiB
+
 bool CompressFileIntoPacket(const std::string& file_path, NetPacket& packet)
 {
   File::DirectIOFile file(file_path, File::AccessMode::Read);
@@ -166,6 +169,13 @@ bool DecompressPacketIntoFile(NetPacket& packet, const std::string& file_path)
   if (file_size == 0)
     return true;
 
+  if (file_size > MAX_FILE_RECEIVE_SIZE)
+  {
+    PanicAlertFmtT("File is too large to receive.\n{0} is larger than maximum: {1}",
+                   UICommon::FormatSize(file_size), UICommon::FormatSize(MAX_FILE_RECEIVE_SIZE));
+    return false;
+  }
+
   auto* const zds = ZSTD_createDStream();
   if (zds == nullptr)
   {
@@ -274,6 +284,13 @@ std::optional<std::vector<u8>> DecompressPacketIntoBuffer(NetPacket& packet)
 
   if (size == 0)
     return out_buffer;
+
+  if (size > MAX_FILE_RECEIVE_SIZE)
+  {
+    PanicAlertFmtT("File is too large to receive.\n{0} is larger than maximum: {1}",
+                   UICommon::FormatSize(size), UICommon::FormatSize(MAX_FILE_RECEIVE_SIZE));
+    return std::nullopt;
+  }
 
   out_buffer.resize(size);
 
