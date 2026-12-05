@@ -38,10 +38,6 @@ bool DSPHLE::Initialize(bool wii, bool dsp_thread)
   return true;
 }
 
-void DSPHLE::DSP_StopSoundStream()
-{
-}
-
 void DSPHLE::Shutdown()
 {
   m_ucode = nullptr;
@@ -242,11 +238,7 @@ u16 DSPHLE::DSP_ReadControlRegister()
   return m_dsp_control.Hex;
 }
 
-void DSPHLE::PauseAndLock()
-{
-}
-
-void DSPHLE::UnpauseAndUnlock()
+void DSPHLE::WaitForIdle()
 {
 }
 }  // namespace DSP::HLE
