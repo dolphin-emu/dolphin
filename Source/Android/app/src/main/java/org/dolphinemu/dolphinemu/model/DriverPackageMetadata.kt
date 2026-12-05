@@ -51,11 +51,11 @@ data class GpuDriverMetadata(
 private data class GpuDriverMetadataV1(
     val schemaVersion : Int,
     val name : String,
-    val author : String,
-    val packageVersion : String,
-    val vendor : String,
-    val driverVersion : String,
-    val minApi : Int,
-    val description : String,
-    val libraryName : String,
+    val author : String = "",
+    val packageVersion : String = "",
+    val vendor : String = "",
+    val driverVersion : String = "",
+    val minApi : Int = 0,
+    val description : String = "",
+    val libraryName : String = "",
 )
