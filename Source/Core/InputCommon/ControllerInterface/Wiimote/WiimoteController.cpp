@@ -732,6 +732,8 @@ void Device::ProcessExtensionID(u8 id_0, u8 id_4, u8 id_5)
   }
   else if (id_4 == 0x01 && id_5 == 0x01)
   {
+    // Note that `id_4` is the value at addr:0xfe which is the "data format".
+    // We only support the 6-byte 0x01 format here.
     INFO_LOG_FMT(WIIMOTE, "WiiRemote: Classic Controller is attached.");
     m_extension_id = ExtensionID::Classic;
 
@@ -1410,11 +1412,11 @@ void Device::ProcessNormalExtensionData(const u8* ext_data, u32 ext_size)
   }
   else if (m_extension_id == ExtensionID::Classic)
   {
-    if (ext_size < sizeof(WiimoteEmu::Classic::DataFormat))
+    if (ext_size < sizeof(WiimoteEmu::Classic::DataFormat01))
       return;
 
-    const WiimoteEmu::Classic::DataFormat cc_data =
-        Common::BitCastPtr<WiimoteEmu::Classic::DataFormat>(ext_data);
+    const WiimoteEmu::Classic::DataFormat01 cc_data =
+        Common::BitCastPtr<WiimoteEmu::Classic::DataFormat01>(ext_data);
 
     m_classic_state.ProcessData(cc_data);
   }
@@ -1494,7 +1496,7 @@ void Device::NunchukState::ProcessData(const WiimoteEmu::Nunchuk::DataFormat& da
           float(MathUtil::GRAVITY_ACCELERATION);
 }
 
-void Device::ClassicState::ProcessData(const WiimoteEmu::Classic::DataFormat& data)
+void Device::ClassicState::ProcessData(const WiimoteEmu::Classic::DataFormat01& data)
 {
   buttons = data.GetButtons();
 
