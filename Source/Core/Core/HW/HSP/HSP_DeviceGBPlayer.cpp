@@ -3,6 +3,7 @@
 
 #include "Core/HW/HSP/HSP_DeviceGBPlayer.h"
 
+#include <algorithm>
 #include <cstring>
 
 #if defined(HAS_LIBMGBA)
@@ -555,6 +556,7 @@ void CHSPDevice_GBPlayer::Read(u32 address, std::span<u8, TRANSFER_SIZE> data)
   default:
   {
     WARN_LOG_FMT(HSP, "GBPlayer: Unknown read from 0x{:08x}", address);
+    std::ranges::fill(data, 0);
     break;
   }
   }
