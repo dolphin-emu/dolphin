@@ -1359,7 +1359,6 @@ void DSPEmitter::lsrn(const UDSPInstruction opc)
   //		acc <<= -shift;
   //	}
 
-  TEST(64, R(RDX), R(RDX));  // is this actually worth the branch cost?
   FixupBranch zero = J_CC(CC_E);
   TEST(16, R(RAX), Imm16(0x3f));  // is this actually worth the branch cost?
   FixupBranch noShift = J_CC(CC_Z);
@@ -1481,7 +1480,6 @@ void DSPEmitter::lsrnrx(const UDSPInstruction opc)
   //		acc >>= -shift;
   //	}
 
-  TEST(64, R(RDX), R(RDX));
   FixupBranch zero = J_CC(CC_E);
   TEST(16, R(RAX), Imm16(0x3f));
   FixupBranch noShift = J_CC(CC_Z);
@@ -1596,7 +1594,6 @@ void DSPEmitter::lsrnr(const UDSPInstruction opc)
   //	else if (shift < 0)
   //		acc >>= -shift;
 
-  TEST(64, R(RDX), R(RDX));
   FixupBranch zero = J_CC(CC_E);
   TEST(16, R(RAX), Imm16(0x3f));
   FixupBranch noShift = J_CC(CC_Z);
