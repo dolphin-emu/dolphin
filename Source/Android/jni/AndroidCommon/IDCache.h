@@ -158,4 +158,13 @@ jmethodID GetTitleDatabaseConstructor();
 jclass GetEmulationActivityClass();
 jmethodID GetEmulationActivityOpenMenu();
 
+jclass GetObserverClass();
+jmethodID GetObserverOnChanged();
+
+jclass GetEventHookLifecycleObserverClass();
+jmethodID GetEventHookLifecycleObserverConstructor();
+
+jclass GetDoubleClass();
+jmethodID GetDoubleConstructor();
+
 }  // namespace IDCache
