@@ -179,8 +179,9 @@ bool Jit64::BackPatch(SContext* ctx)
     return false;
   }
   // Then find the entry
-  auto entry_it = std::ranges::find_if(block_it->second, [codePtr](auto& entry) {
-    return codePtr < entry.start + entry.len && codePtr >= entry.start;
+  const ptrdiff_t offset = codePtr - region;
+  auto entry_it = std::ranges::find_if(block_it->second, [offset](auto& entry) {
+    return offset < entry.start_offset + entry.length && offset >= entry.start_offset;
   });
   if (entry_it == block_it->second.end())
   {
@@ -201,16 +202,18 @@ bool Jit64::BackPatch(SContext* ctx)
   js.trampolineExceptionHandler = entry.exception_handler_at_loc;
   js.compilerPC = entry.pc;
 
+  u8* start = region + entry.start_offset;
+  u8* end = start + entry.length;
+
   // Generate the trampoline.
-  const u8* trampoline = trampolines.GenerateTrampoline(entry);
+  const u8* trampoline = trampolines.GenerateTrampoline(entry, end);
   js.generatingTrampoline = false;
   js.trampolineExceptionHandler = nullptr;
 
   // Patch the original memory operation.
-  XEmitter emitter(entry.start, entry.start + entry.len);
+  XEmitter emitter(start, end);
   emitter.JMP(trampoline);
   // NOPs become dead code
-  const u8* end = entry.start + entry.len;
   for (const u8* i = emitter.GetCodePtr(); i < end; ++i)
     emitter.INT3();
 
@@ -1220,7 +1223,7 @@ bool Jit64::DoJit(u32 em_address, JitBlock* b, u32 nextPC)
                    op.address);
         if (!js.fastmemLoadStore && !js.fixupExceptionHandler)
         {
-          TEST(32, PPCSTATE(Exceptions), Imm32(EXCEPTION_DSI));
+          TEST(32, PPCSTATE(Exceptions), Imm32(ANY_LOADSTORE_EXCEPTION));
           memException = J_CC(CC_NZ, Jump::Near);
         }
 
