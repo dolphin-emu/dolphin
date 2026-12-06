@@ -189,8 +189,7 @@ void DSPEmitter::jmprcc(const UDSPInstruction opc)
 
 void DSPEmitter::r_call(const UDSPInstruction opc)
 {
-  MOV(16, R(DX), Imm16(m_compile_pc + 2));
-  dsp_reg_store_stack(StackRegister::Call);
+  dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 2);
   const u16 dest = m_dsp_core.DSPState().ReadIMEM(m_compile_pc + 1);
   const DSPOPCTemplate* opcode = GetOpTemplate(opc);
 
@@ -217,8 +216,7 @@ void DSPEmitter::call(const UDSPInstruction opc)
 void DSPEmitter::r_callr(const UDSPInstruction opc)
 {
   u8 reg = (opc >> 5) & 0x7;
-  MOV(16, R(DX), Imm16(m_compile_pc + 1));
-  dsp_reg_store_stack(StackRegister::Call);
+  dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 1);
   dsp_op_read_reg(reg, RAX);
   MOV(16, M_SDSP_pc(), R(EAX));
   WriteBranchExit();
@@ -365,10 +363,8 @@ void DSPEmitter::loop(const UDSPInstruction opc)
   DSPJitRegCache c(m_gpr);
   FixupBranch cnt = J_CC(CC_Z, Jump::Near);
   dsp_reg_store_stack(StackRegister::LoopCounter);
-  MOV(16, R(RDX), Imm16(m_compile_pc + 1));
-  dsp_reg_store_stack(StackRegister::Call);
-  MOV(16, R(RDX), Imm16(loop_pc));
-  dsp_reg_store_stack(StackRegister::LoopAddress);
+  dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 1);
+  dsp_reg_store_stack_imm(StackRegister::LoopAddress, loop_pc);
   m_gpr.FlushRegs(c);
   MOV(16, M_SDSP_pc(), Imm16(m_compile_pc + 1));
   FixupBranch exit = J(Jump::Near);
@@ -397,12 +393,9 @@ void DSPEmitter::loopi(const UDSPInstruction opc)
 
   if (cnt)
   {
-    MOV(16, R(RDX), Imm16(m_compile_pc + 1));
-    dsp_reg_store_stack(StackRegister::Call);
-    MOV(16, R(RDX), Imm16(loop_pc));
-    dsp_reg_store_stack(StackRegister::LoopAddress);
-    MOV(16, R(RDX), Imm16(cnt));
-    dsp_reg_store_stack(StackRegister::LoopCounter);
+    dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 1);
+    dsp_reg_store_stack_imm(StackRegister::LoopAddress, loop_pc);
+    dsp_reg_store_stack_imm(StackRegister::LoopCounter, cnt);
 
     MOV(16, M_SDSP_pc(), Imm16(m_compile_pc + 1));
   }
@@ -435,10 +428,8 @@ void DSPEmitter::bloop(const UDSPInstruction opc)
   DSPJitRegCache c(m_gpr);
   FixupBranch cnt = J_CC(CC_Z, Jump::Near);
   dsp_reg_store_stack(StackRegister::LoopCounter);
-  MOV(16, R(RDX), Imm16(m_compile_pc + 2));
-  dsp_reg_store_stack(StackRegister::Call);
-  MOV(16, R(RDX), Imm16(loop_pc));
-  dsp_reg_store_stack(StackRegister::LoopAddress);
+  dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 2);
+  dsp_reg_store_stack_imm(StackRegister::LoopAddress, loop_pc);
   MOV(16, M_SDSP_pc(), Imm16(m_compile_pc + 2));
   m_gpr.FlushRegs(c, true);
   FixupBranch exit = J(Jump::Near);
@@ -471,12 +462,9 @@ void DSPEmitter::bloopi(const UDSPInstruction opc)
 
   if (cnt != 0)
   {
-    MOV(16, R(RDX), Imm16(m_compile_pc + 2));
-    dsp_reg_store_stack(StackRegister::Call);
-    MOV(16, R(RDX), Imm16(loop_pc));
-    dsp_reg_store_stack(StackRegister::LoopAddress);
-    MOV(16, R(RDX), Imm16(cnt));
-    dsp_reg_store_stack(StackRegister::LoopCounter);
+    dsp_reg_store_stack_imm(StackRegister::Call, m_compile_pc + 2);
+    dsp_reg_store_stack_imm(StackRegister::LoopAddress, loop_pc);
+    dsp_reg_store_stack_imm(StackRegister::LoopCounter, cnt);
 
     MOV(16, M_SDSP_pc(), Imm16(m_compile_pc + 2));
   }
