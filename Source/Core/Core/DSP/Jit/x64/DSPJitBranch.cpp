@@ -324,8 +324,8 @@ void DSPEmitter::HandleLoop()
   CMP(16, R(RAX), Imm16(m_compile_pc - 1));
   FixupBranch rLoopAddrG = J_CC(CC_NE, Jump::Near);
 
-  SUB(16, M_SDSP_r_st(3), Imm16(1));
-  CMP(16, M_SDSP_r_st(3), Imm16(0));
+  SUB(16, R(CX), Imm16(1));
+  MOV(16, M_SDSP_r_st(3), R(CX));
 
   FixupBranch loadStack = J_CC(CC_E, Jump::Near);
   MOVZX(32, 16, ECX, M_SDSP_r_st(0));
@@ -334,9 +334,9 @@ void DSPEmitter::HandleLoop()
 
   SetJumpTarget(loadStack);
   DSPJitRegCache c(m_gpr);
-  dsp_reg_load_stack(StackRegister::Call);
-  dsp_reg_load_stack(StackRegister::LoopAddress);
-  dsp_reg_load_stack(StackRegister::LoopCounter);
+  dsp_reg_stack_pop(StackRegister::Call);
+  dsp_reg_stack_pop(StackRegister::LoopAddress);
+  dsp_reg_stack_pop(StackRegister::LoopCounter);
   m_gpr.FlushRegs(c);
 
   SetJumpTarget(loopUpdated);
