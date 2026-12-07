@@ -6,6 +6,7 @@ on:
       - "nextgen/**"
     paths:
       - "Source/Android/**"
+      - "Source/Android/settings.gradle.kts"
       - "Source/Core/**"
       - "Source/Common/**"
       - "Source/VideoCommon/**"
