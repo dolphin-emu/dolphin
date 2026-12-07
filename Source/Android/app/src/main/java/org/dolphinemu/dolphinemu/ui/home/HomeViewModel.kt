@@ -10,23 +10,33 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.dolphinemu.dolphinemu.model.GameFile
 import org.dolphinemu.dolphinemu.services.GameFileCacheManager
-import org.dolphinemu.dolphinemu.ui.platform.Platform
+import org.dolphinemu.dolphinemu.ui.platform.Platform as GamePlatform
 import org.dolphinemu.dolphinemu.ui.platform.PlatformTab
+
+data class Platform(
+    val platform: PlatformTab,
+    val games: List<GameFile>,
+    val showInNavigation: Boolean,
+)
 
 class HomeViewModel : ViewModel() {
 
-    val gamesByPlatform = GameFileCacheManager.getGameFiles().asFlow()
-        .map { groupByPlatform(it) }
+    val platforms = GameFileCacheManager.getGameFiles().asFlow()
+        .map { toPlatforms(it) }
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(),
-            groupByPlatform(GameFileCacheManager.getGameFiles().value ?: emptyArray())
+            toPlatforms(GameFileCacheManager.getGameFiles().value ?: emptyArray())
         )
 
     init {
         GameFileCacheManager.startLoad()
     }
 
-    private fun groupByPlatform(games: Array<GameFile>): Map<PlatformTab, List<GameFile>> =
-        games.groupBy { Platform.fromInt(it.getPlatform()).toPlatformTab() }
+    private fun toPlatforms(games: Array<GameFile>): List<Platform> {
+        val groupedGames = games.groupBy { GamePlatform.fromInt(it.getPlatform()).toPlatformTab() }
+        return PlatformTab.entries.map {
+            Platform(platform = it, games = groupedGames[it].orEmpty(), showInNavigation = true)
+        }
+    }
 }

@@ -14,9 +14,50 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarDimensions
 
 @Immutable
 data class HomeScreenStyle(
+    val smallNavigation: FloatingNavigationBarDimensions = FloatingNavigationBarDimensions(
+        barSize = 64.dp,
+        buttonSize = 52.dp,
+        tabSpacing = 12.dp,
+        pillPadding = 8.dp,
+        actionSpacing = 10.dp,
+        bottomMargin = 16.dp,
+        iconSize = 24.dp,
+        dividerPadding = 16.dp,
+    ),
+    val smallCompactNavigation: FloatingNavigationBarDimensions = FloatingNavigationBarDimensions(
+        barSize = 52.dp,
+        buttonSize = 40.dp,
+        tabSpacing = 8.dp,
+        pillPadding = 6.dp,
+        actionSpacing = 10.dp,
+        bottomMargin = 16.dp,
+        iconSize = 22.dp,
+        dividerPadding = 12.dp,
+    ),
+    val largeNavigation: FloatingNavigationBarDimensions = FloatingNavigationBarDimensions(
+        barSize = 72.dp,
+        buttonSize = 60.dp,
+        tabSpacing = 16.dp,
+        pillPadding = 10.dp,
+        actionSpacing = 12.dp,
+        bottomMargin = 24.dp,
+        iconSize = 26.dp,
+        dividerPadding = 18.dp,
+    ),
+    val largeCompactNavigation: FloatingNavigationBarDimensions = FloatingNavigationBarDimensions(
+        barSize = 60.dp,
+        buttonSize = 48.dp,
+        tabSpacing = 12.dp,
+        pillPadding = 8.dp,
+        actionSpacing = 12.dp,
+        bottomMargin = 24.dp,
+        iconSize = 22.dp,
+        dividerPadding = 14.dp,
+    ),
     val logoHeight: Dp = 30.dp,
     val logoSpacing: Dp = 12.dp,
     val titleStyle: TextStyle = TextStyle(
@@ -24,9 +65,12 @@ data class HomeScreenStyle(
         fontWeight = FontWeight.SemiBold,
         letterSpacing = 0.06.em,
     ),
+    val sideNavigationPadding: Dp = 16.dp,
+    val floatingBarClearance: Dp = 22.dp,
     val minCoverWidth: Dp = 105.dp,
     val coverAspectRatio: Float = 0.7f,
-    val coverSpacing: Dp = 12.dp,
+    val coverSpacing: Dp = 2.dp,
+    val coverPadding: Dp = 6.dp,
     val pageSlideDurationMs: Int = 280,
     val pageSlideEasing: Easing = EaseOutCubic,
     val pageSwipeThreshold: Float = 0.3f,
