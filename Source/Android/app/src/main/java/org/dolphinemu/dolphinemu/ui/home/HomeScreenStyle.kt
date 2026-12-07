@@ -78,6 +78,13 @@ data class HomeScreenStyle(
     val coverAspectRatio: Float = 0.7f,
     val coverSpacing: Dp = 2.dp,
     val coverPadding: Dp = 6.dp,
+    val gameTitleStyle: TextStyle = TextStyle(
+        fontSize = 13.sp,
+        lineHeight = 17.sp,
+        fontWeight = FontWeight.SemiBold,
+    ),
+    val gameTitleSpacing: Dp = 8.dp,
+    val coverTitlePadding: Dp = 8.dp,
     val pageSlideDurationMs: Int = 280,
     val pageSlideEasing: Easing = EaseOutCubic,
     val pageSwipeThreshold: Float = 0.3f,

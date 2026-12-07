@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -65,6 +66,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
@@ -178,7 +181,10 @@ private fun HomeScreen(
             ) {
                 val gameFiles = platforms[page].games
                 items(gameFiles, key = { it.getPath() }) { gameFile ->
-                    GameItem(gameFile = gameFile)
+                    GameItem(
+                        gameFile = gameFile,
+                        showTitle = viewOptions.showTitles,
+                    )
                 }
             }
         }
@@ -265,7 +271,7 @@ private fun MainLayout(
                     DolphinTheme.scaffoldPadding
                 } else {
                     navigationDimensions.bottomMargin + navigationDimensions.barSize +
-                            HomeScreenStyle.current.floatingBarClearance
+                        HomeScreenStyle.current.floatingBarClearance
                 },
             )
 
@@ -494,20 +500,53 @@ private fun MoreMenu(
 @Composable
 private fun GameItem(
     gameFile: GameFile,
+    showTitle: Boolean,
 ) {
-    AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(gameFile)
-            .error(R.drawable.no_banner)
-            .build(),
-        contentDescription = gameFile.getTitle(GameFileCacheManager.getTitleDatabase()),
-        contentScale = ContentScale.Crop,
-        imageLoader = CoilUtils.imageLoader,
-        modifier = Modifier
-            .padding(HomeScreenStyle.current.coverPadding)
-            .fillMaxWidth()
-            .aspectRatio(HomeScreenStyle.current.coverAspectRatio)
-    )
+    val title = gameFile.getTitle(GameFileCacheManager.getTitleDatabase())
+    var coverMissing by remember { mutableStateOf(false) }
+    val showTitleOnCover = !showTitle && coverMissing
+
+    Column(modifier = Modifier.padding(HomeScreenStyle.current.coverPadding)) {
+        Box(contentAlignment = Alignment.Center) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(gameFile)
+                    .error(R.drawable.no_banner)
+                    .build(),
+                contentDescription = title.takeUnless { showTitle || showTitleOnCover },
+                contentScale = ContentScale.Crop,
+                imageLoader = CoilUtils.imageLoader,
+                onSuccess = { coverMissing = false },
+                onError = { coverMissing = true },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(HomeScreenStyle.current.coverAspectRatio)
+            )
+            if (showTitleOnCover) {
+                Text(
+                    text = title,
+                    color = Color.White,
+                    style = HomeScreenStyle.current.gameTitleStyle,
+                    textAlign = TextAlign.Center,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(HomeScreenStyle.current.coverTitlePadding),
+                )
+            }
+        }
+        if (showTitle) {
+            Text(
+                text = title,
+                style = HomeScreenStyle.current.gameTitleStyle,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = HomeScreenStyle.current.gameTitleSpacing),
+            )
+        }
+    }
 }
 
 private sealed class NavigationPosition {

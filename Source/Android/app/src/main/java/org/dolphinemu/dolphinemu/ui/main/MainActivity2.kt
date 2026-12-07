@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
 import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
@@ -47,6 +48,13 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
     override fun onResume() {
         ThemeHelper.setCorrectTheme(this)
         super.onResume()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations && DirectoryInitialization.areDolphinDirectoriesReady()) {
+            NativeConfig.save(NativeConfig.LAYER_BASE)
+        }
     }
 
     companion object {
