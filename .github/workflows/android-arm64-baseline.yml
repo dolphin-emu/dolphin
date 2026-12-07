@@ -72,7 +72,7 @@ jobs:
           sdkmanager --install \
             "platforms;android-37.0" \
             "ndk;30.0.15729638" \
-            "cmake;3.25.0"
+            "cmake;3.31.6"
           sdkmanager --licenses
 
       - name: Verify toolchain
