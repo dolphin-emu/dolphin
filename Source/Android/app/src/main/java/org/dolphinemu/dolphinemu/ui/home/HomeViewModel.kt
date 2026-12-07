@@ -19,7 +19,9 @@ data class Platform(
     val showInNavigation: Boolean,
 )
 
-class HomeViewModel : ViewModel() {
+class HomeViewModel(
+    viewOptionsStore: ViewOptionsStore = ViewOptionsStore,
+) : ViewModel() {
 
     val platforms = GameFileCacheManager.getGameFiles().asFlow()
         .map { toPlatforms(it) }
@@ -28,6 +30,8 @@ class HomeViewModel : ViewModel() {
             SharingStarted.WhileSubscribed(),
             toPlatforms(GameFileCacheManager.getGameFiles().value ?: emptyArray())
         )
+
+    val viewOptions = viewOptionsStore.options
 
     init {
         GameFileCacheManager.startLoad()
