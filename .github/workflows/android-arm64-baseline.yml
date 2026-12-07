@@ -89,11 +89,20 @@ jobs:
             :app:assembleDebug \
             -Pandroid.injected.build.abi=arm64-v8a
 
+      - name: Locate generated APK
+        if: always()
+        working-directory: .
+        run: |
+          echo "Searching for generated APK files:"
+          find Source/Android -type f -name "*.apk" -print
+          echo "APK output directory listing:"
+          find Source/Android/app/build/outputs -maxdepth 6 -type f -print 2>/dev/null || true
+
       - name: Upload generated APK
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nextgen-dolphin-arm64-debug-apk
-          path: Source/Android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: warn
+          path: "**/build/outputs/apk/**/*.apk"
+          if-no-files-found: error
           retention-days: 7
