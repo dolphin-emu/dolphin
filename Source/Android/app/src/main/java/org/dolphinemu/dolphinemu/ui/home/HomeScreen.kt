@@ -138,6 +138,11 @@ private fun HomeScreen(
 
     SyncNavigationBarWithPager(navigationBarState, pagerState)
 
+    var showAbout by rememberSaveable { mutableStateOf(false) }
+    if (showAbout) {
+        AboutSheet(onDismissRequest = { showAbout = false })
+    }
+
     MainLayout(
         platforms = platforms,
         navigationBarState = navigationBarState,
@@ -164,7 +169,7 @@ private fun HomeScreen(
                 MoreAction.ViewOptions -> onViewOptionsClick()
                 MoreAction.Settings -> onSettingsClick()
                 MoreAction.Netplay -> onNetplayClick()
-                MoreAction.About,
+                MoreAction.About -> showAbout = true
                 MoreAction.AddGames,
                 MoreAction.WiiSystem -> Unit
             }
