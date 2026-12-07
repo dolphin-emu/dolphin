@@ -70,7 +70,7 @@ jobs:
       - name: Install project Android SDK, NDK and CMake versions
         run: |
           sdkmanager --install \
-            "platforms;android-37" \
+            "platforms;android-37.0" \
             "ndk;30.0.15729638" \
             "cmake;3.25.0"
           sdkmanager --licenses
