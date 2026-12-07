@@ -103,6 +103,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nextgen-dolphin-arm64-debug-apk
-          path: "**/build/outputs/apk/**/*.apk"
+          path: "Source/Android/app/build/intermediates/apk/debug/app-debug.apk"
           if-no-files-found: error
           retention-days: 7
