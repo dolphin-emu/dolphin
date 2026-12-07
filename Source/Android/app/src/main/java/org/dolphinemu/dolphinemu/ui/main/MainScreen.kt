@@ -32,6 +32,7 @@ fun MainScreen(
     onStartMainActivityClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
+    onAddGamesClick: () -> Unit,
 ) {
     val backStack = rememberNavBackStack(Home)
     val slideDistance = with(LocalDensity.current) { 96.dp.roundToPx() }
@@ -53,6 +54,7 @@ fun MainScreen(
                     onViewOptionsClick = { backStack.add(ViewOptions) },
                     onSettingsClick = onSettingsClick,
                     onNetplayClick = onNetplayClick,
+                    onAddGamesClick = onAddGamesClick,
                 )
             }
             entry<ViewOptions> {

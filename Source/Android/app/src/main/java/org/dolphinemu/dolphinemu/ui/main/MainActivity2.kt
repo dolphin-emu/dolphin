@@ -9,38 +9,65 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.asFlow
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.dolphinemu.dolphinemu.features.netplay.ui.NetplaySetupActivity
 import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
 import org.dolphinemu.dolphinemu.features.settings.ui.SettingsActivity
+import org.dolphinemu.dolphinemu.services.GameFileCacheManager
+import org.dolphinemu.dolphinemu.ui.home.GameFolderPicker
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
-import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
+import org.dolphinemu.dolphinemu.utils.DirectoryInitialization.DirectoryInitializationState
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 
 class MainActivity2 : AppCompatActivity(), ThemeProvider {
     override var themeId: Int = 0
 
+    private val gameFolderPicker = GameFolderPicker(this)
+
+    private var loaded = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setKeepOnScreenCondition {
-            !DirectoryInitialization.areDolphinDirectoriesReady()
-        }
+        installSplashScreen().setKeepOnScreenCondition { !loaded }
 
         ThemeHelper.setTheme(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        AfterDirectoryInitializationRunner().runWithLifecycle(this) {
-            setContent {
-                DolphinTheme {
-                    MainScreen(
-                        onStartMainActivityClick = {
-                            startActivity(Intent(this, MainActivity::class.java))
-                        },
-                        onSettingsClick = { SettingsActivity.launch(this, MenuTag.SETTINGS) },
-                        onNetplayClick = { NetplaySetupActivity.launch(this) },
-                    )
-                }
+        lifecycleScope.launch {
+            awaitGamesLoaded()
+            loaded = true
+            showContent()
+        }
+    }
+
+    private suspend fun awaitGamesLoaded() {
+        if (!DirectoryInitialization.areDolphinDirectoriesReady()) {
+            DirectoryInitialization.getDolphinDirectoriesState().asFlow()
+                .first { it == DirectoryInitializationState.DOLPHIN_DIRECTORIES_INITIALIZED }
+        }
+
+        if (!GameFileCacheManager.isFirstLoadDone()) {
+            GameFileCacheManager.startLoad()
+            GameFileCacheManager.isLoading().asFlow().first { !it }
+        }
+    }
+
+    private fun showContent() {
+        setContent {
+            DolphinTheme {
+                MainScreen(
+                    onStartMainActivityClick = {
+                        startActivity(Intent(this, MainActivity::class.java))
+                    },
+                    onSettingsClick = { SettingsActivity.launch(this, MenuTag.SETTINGS) },
+                    onNetplayClick = { NetplaySetupActivity.launch(this) },
+                    onAddGamesClick = gameFolderPicker::launch,
+                )
             }
         }
     }

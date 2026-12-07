@@ -33,10 +33,6 @@ class HomeViewModel(
 
     val viewOptions = viewOptionsStore.options
 
-    init {
-        GameFileCacheManager.startLoad()
-    }
-
     private fun toPlatforms(games: Array<GameFile>): List<Platform> {
         val groupedGames = games.groupBy { GamePlatform.fromInt(it.getPlatform()).toPlatformTab() }
         return PlatformTab.entries.map {

@@ -2,12 +2,9 @@
 
 package org.dolphinemu.dolphinemu.ui.main
 
-import android.app.Activity
 import android.content.DialogInterface
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
-import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Observer
@@ -18,44 +15,26 @@ import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.activities.EmulationActivity
 import org.dolphinemu.dolphinemu.features.nandimport.ui.NandImportProgressBarDialogFragment
 import org.dolphinemu.dolphinemu.features.nandimport.ui.NandImportViewModel
-import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
 import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
 import org.dolphinemu.dolphinemu.features.sysupdate.ui.SystemMenuNotInstalledDialogFragment
 import org.dolphinemu.dolphinemu.features.sysupdate.ui.SystemUpdateProgressBarDialogFragment
 import org.dolphinemu.dolphinemu.features.sysupdate.ui.SystemUpdateViewModel
 import org.dolphinemu.dolphinemu.features.netplay.ui.NetplaySetupActivity
 import org.dolphinemu.dolphinemu.fragments.AboutDialogFragment
-import org.dolphinemu.dolphinemu.model.GameFileCache
 import org.dolphinemu.dolphinemu.services.GameFileCacheManager
+import org.dolphinemu.dolphinemu.ui.home.GameFolderPicker
 import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
 import org.dolphinemu.dolphinemu.utils.BooleanSupplier
-import org.dolphinemu.dolphinemu.utils.ContentHandler
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.FileBrowserHelper
 import org.dolphinemu.dolphinemu.utils.PermissionsHandler
 import org.dolphinemu.dolphinemu.utils.ThreadUtil
 import org.dolphinemu.dolphinemu.utils.WiiUtils
-import java.util.Arrays
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicReference
 
 class MainPresenter(private val mainView: MainView, private val activity: FragmentActivity) {
-    private var dirToAdd: String? = null
-
-    private val requestDirectory = activity.registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result: ActivityResult ->
-        val intent = result.data
-        if (result.resultCode == Activity.RESULT_OK && intent != null) {
-            if (DirectoryInitialization.preferOldFolderPicker(activity)) {
-                onDirectorySelected(FileBrowserHelper.getSelectedPath(intent))
-            } else {
-                onDirectorySelected(intent)
-            }
-        } else {
-            skipRescanningLibrary()
-        }
-    }
+    private val gameFolderPicker = GameFolderPicker(activity, ::skipRescanningLibrary)
 
     private val requestGameFile = activity.registerForActivityResult(
         ActivityResultContracts.GetContent()
@@ -122,15 +101,7 @@ class MainPresenter(private val mainView: MainView, private val activity: Fragme
     }
 
     fun launchFileListActivity() {
-        val intent = if (DirectoryInitialization.preferOldFolderPicker(activity)) {
-            FileBrowserHelper.createDirectoryPickerIntent(
-                activity,
-                FileBrowserHelper.GAME_EXTENSIONS,
-            )
-        } else {
-            Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-        }
-        requestDirectory.launch(intent)
+        gameFolderPicker.launch()
     }
 
     fun handleOptionSelection(itemId: Int, activity: ComponentActivity): Boolean = when (itemId) {
@@ -151,7 +122,7 @@ class MainPresenter(private val mainView: MainView, private val activity: Fragme
         }
 
         R.id.button_add_directory -> {
-            AfterDirectoryInitializationRunner().runWithLifecycle(activity) { launchFileListActivity() }
+            AfterDirectoryInitializationRunner().runWithLifecycle(activity) { gameFolderPicker.launch() }
             true
         }
 
@@ -205,58 +176,11 @@ class MainPresenter(private val mainView: MainView, private val activity: Fragme
     }
 
     fun onResume() {
-        if (dirToAdd != null) {
-            GameFileCache.addGameFolder(dirToAdd!!)
-            dirToAdd = null
-        }
-
         if (shouldRescanLibrary) {
             GameFileCacheManager.startRescan()
         }
 
         shouldRescanLibrary = true
-    }
-
-    /**
-     * Called when a selection is made using the legacy folder picker.
-     */
-    fun onDirectorySelected(dir: String?) {
-        dirToAdd = dir
-    }
-
-    /**
-     * Called when a selection is made using the Storage Access Framework folder picker.
-     */
-    fun onDirectorySelected(result: Intent) {
-        var uri = result.data!!
-
-        val recursive = BooleanSetting.MAIN_RECURSIVE_ISO_PATHS.boolean
-        val childNames = ContentHandler.getChildNames(uri, recursive)
-        if (Arrays.stream(childNames).noneMatch {
-                FileBrowserHelper.GAME_EXTENSIONS.contains(
-                    FileBrowserHelper.getExtension(
-                        it, false
-                    )
-                )
-            }) {
-            MaterialAlertDialogBuilder(activity).setMessage(
-                activity.getString(
-                    R.string.wrong_file_extension_in_directory,
-                    FileBrowserHelper.setToSortedDelimitedString(FileBrowserHelper.GAME_EXTENSIONS)
-                )
-            ).setPositiveButton(android.R.string.ok, null).show()
-        }
-
-        val contentResolver = activity.contentResolver
-        val canonicalizedUri = contentResolver.canonicalize(uri)
-        if (canonicalizedUri != null) {
-            uri = canonicalizedUri
-        }
-
-        val takeFlags = result.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
-        activity.contentResolver.takePersistableUriPermission(uri, takeFlags)
-
-        dirToAdd = uri.toString()
     }
 
     fun installWAD(path: String?) {
