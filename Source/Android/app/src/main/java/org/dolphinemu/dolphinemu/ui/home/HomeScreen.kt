@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -33,7 +35,13 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
@@ -46,14 +54,18 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -89,9 +101,12 @@ private val NAVIGATION_SIZE = NavigationSize.Small
 
 private val NAVIGATION_STYLE = FloatingNavigationBarStyle.Separated
 
+private const val SHOW_TOP_BAR_MORE_ACTION = false
+
 @Composable
 fun HomeScreen(
     onTitleClick: () -> Unit,
+    onViewOptionsClick: () -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val platforms by viewModel.platforms.collectAsStateWithLifecycle()
@@ -102,6 +117,7 @@ fun HomeScreen(
         navigationSize = NAVIGATION_SIZE,
         navigationStyle = NAVIGATION_STYLE,
         onTitleClick = onTitleClick,
+        onViewOptionsClick = onViewOptionsClick,
     )
 }
 
@@ -112,6 +128,7 @@ private fun HomeScreen(
     navigationSize: NavigationSize,
     navigationStyle: FloatingNavigationBarStyle,
     onTitleClick: () -> Unit,
+    onViewOptionsClick: () -> Unit,
 ) {
     val navigationDimensions = when (navigationSize) {
         NavigationSize.Small -> HomeScreenStyle.current.smallNavigation
@@ -150,6 +167,7 @@ private fun HomeScreen(
         navigationDimensions = navigationDimensions,
         navigationStyle = navigationStyle,
         onTitleClick = onTitleClick,
+        onViewOptionsClick = onViewOptionsClick,
     ) { contentPadding ->
         HorizontalPager(
             state = pagerState,
@@ -195,6 +213,7 @@ private fun MainLayout(
     navigationDimensions: FloatingNavigationBarDimensions,
     navigationStyle: FloatingNavigationBarStyle,
     onTitleClick: () -> Unit,
+    onViewOptionsClick: () -> Unit,
     games: @Composable (contentPadding: PaddingValues) -> Unit,
 ) {
     val navigationEdge = (navigationPosition as? NavigationPosition.Side)?.edge
@@ -210,6 +229,7 @@ private fun MainLayout(
                 navigationEdge,
                 navigationDimensions,
                 navigationStyle,
+                onViewOptionsClick,
             )
         }
 
@@ -234,6 +254,11 @@ private fun MainLayout(
                                 text = stringResource(R.string.about_dolphin),
                                 style = HomeScreenStyle.current.titleStyle,
                             )
+                        }
+                    },
+                    actions = {
+                        if (SHOW_TOP_BAR_MORE_ACTION) {
+                            TopBarMoreButton(onViewOptionsClick)
                         }
                     },
                     windowInsets = TopAppBarDefaults.windowInsets.exclude(navigationEdgeInsets),
@@ -280,6 +305,8 @@ private fun MainLayout(
                         orientation = FloatingNavigationBarOrientation.Horizontal,
                         dimensions = navigationDimensions,
                         style = navigationStyle,
+                        onViewOptionsClick = onViewOptionsClick,
+                        menuOffset = DpOffset(0.dp, -HomeScreenStyle.current.menuAnchorSpacing),
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .padding(bottom = bottomInset + navigationDimensions.bottomMargin),
@@ -296,6 +323,7 @@ private fun MainLayout(
                 navigationEdge,
                 navigationDimensions,
                 navigationStyle,
+                onViewOptionsClick,
             )
         }
     }
@@ -309,7 +337,15 @@ private fun SideNavigation(
     edge: NavigationPosition.Edge,
     navigationDimensions: FloatingNavigationBarDimensions,
     navigationStyle: FloatingNavigationBarStyle,
+    onViewOptionsClick: () -> Unit,
 ) {
+    // Shift the menu sideways so it doesn't cover the nav bar
+    val menuClearance = navigationDimensions.barSize + HomeScreenStyle.current.menuAnchorSpacing
+    val menuOffsetX = when (edge) {
+        NavigationPosition.Edge.Start -> menuClearance
+        NavigationPosition.Edge.End -> -menuClearance
+    }
+
     val outerPadding = HomeScreenStyle.current.sideNavigationPadding
     val innerPadding = (outerPadding - HomeScreenStyle.current.coverPadding).coerceAtLeast(0.dp)
 
@@ -333,6 +369,8 @@ private fun SideNavigation(
             orientation = FloatingNavigationBarOrientation.Vertical,
             dimensions = navigationDimensions,
             style = navigationStyle,
+            onViewOptionsClick = onViewOptionsClick,
+            menuOffset = DpOffset(menuOffsetX, 0.dp),
         )
     }
 }
@@ -345,9 +383,11 @@ private fun NavigationBar(
     orientation: FloatingNavigationBarOrientation,
     dimensions: FloatingNavigationBarDimensions,
     style: FloatingNavigationBarStyle,
+    onViewOptionsClick: () -> Unit,
+    menuOffset: DpOffset,
     modifier: Modifier = Modifier,
 ) {
-    var moreOpen by remember { mutableStateOf(false) }
+    var moreOpen by rememberSaveable { mutableStateOf(false) }
     var settingsOpen by remember { mutableStateOf(false) }
 
     FloatingNavigationBar(
@@ -357,12 +397,22 @@ private fun NavigationBar(
         orientation = orientation,
         style = style,
         actions = {
-            Action(
-                onClick = { moreOpen = !moreOpen },
-                painter = painterResource(R.drawable.ic_more),
-                contentDescription = stringResource(R.string.more_settings),
-                highlighted = moreOpen,
-            )
+            if (!SHOW_TOP_BAR_MORE_ACTION) {
+                Box {
+                    Action(
+                        onClick = { moreOpen = true },
+                        painter = painterResource(R.drawable.ic_more),
+                        contentDescription = stringResource(R.string.more_settings),
+                        highlighted = moreOpen,
+                    )
+                    MoreMenu(
+                        expanded = moreOpen,
+                        onDismissRequest = { moreOpen = false },
+                        onViewOptionsClick = onViewOptionsClick,
+                        offset = menuOffset,
+                    )
+                }
+            }
             Action(
                 onClick = { settingsOpen = !settingsOpen },
                 painter = painterResource(R.drawable.ic_settings),
@@ -381,6 +431,75 @@ private fun NavigationBar(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun TopBarMoreButton(
+    onViewOptionsClick: () -> Unit,
+) {
+    var moreOpen by rememberSaveable { mutableStateOf(false) }
+
+    Box {
+        IconButton(
+            onClick = { moreOpen = true },
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = if (moreOpen) {
+                    MaterialTheme.colorScheme.surfaceContainerHighest
+                } else {
+                    Color.Transparent
+                },
+            ),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_more),
+                contentDescription = stringResource(R.string.more_settings),
+            )
+        }
+        MoreMenu(
+            expanded = moreOpen,
+            onDismissRequest = { moreOpen = false },
+            onViewOptionsClick = onViewOptionsClick,
+        )
+    }
+}
+
+@Composable
+private fun MoreMenu(
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    onViewOptionsClick: () -> Unit,
+    offset: DpOffset = DpOffset.Zero,
+) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        offset = offset,
+        modifier = Modifier.widthIn(min = HomeScreenStyle.current.menuMinWidth),
+        shape = RoundedCornerShape(HomeScreenStyle.current.menuCornerRadius),
+    ) {
+        DropdownMenuItem(
+            text = {
+                Text(
+                    text = stringResource(R.string.view_options),
+                    style = HomeScreenStyle.current.menuItemTextStyle,
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_view_options),
+                    contentDescription = null,
+                    modifier = Modifier.size(HomeScreenStyle.current.menuIconSize),
+                )
+            },
+            onClick = {
+                onDismissRequest()
+                onViewOptionsClick()
+            },
+            modifier = Modifier
+                .padding(horizontal = HomeScreenStyle.current.menuItemInset)
+                .clip(RoundedCornerShape(HomeScreenStyle.current.menuItemCornerRadius)),
+        )
     }
 }
 

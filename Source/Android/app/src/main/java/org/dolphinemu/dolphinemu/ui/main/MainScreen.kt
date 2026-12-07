@@ -48,6 +48,7 @@ fun MainScreen(
             entry<Home> {
                 HomeScreen(
                     onTitleClick = onStartMainActivityClick,
+                    onViewOptionsClick = { backStack.add(ViewOptions) },
                 )
             }
             entry<ViewOptions> {
