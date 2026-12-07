@@ -1,0 +1,98 @@
+name: Android ARM64 baseline build
+
+on:
+  push:
+    branches:
+      - "nextgen/**"
+    paths:
+      - "Source/Android/**"
+      - "Source/Core/**"
+      - "Source/Common/**"
+      - "Source/VideoCommon/**"
+      - "Source/InputCommon/**"
+      - "Source/UICommon/**"
+      - "Externals/**"
+      - "CMake/**"
+      - "CMakeLists.txt"
+      - ".gitmodules"
+      - ".github/workflows/android-arm64-baseline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-arm64-baseline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android-arm64:
+    name: Build Android ARM64 debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    defaults:
+      run:
+        working-directory: Source/Android
+
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g\ -XX:MaxMetaspaceSize=1g -Dorg.gradle.workers.max=2"
+
+    steps:
+      - name: Check out source and required submodules
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Show runner capacity
+        working-directory: .
+        run: |
+          echo "Disk before Android SDK installation:"
+          df -h
+          echo "Memory:"
+          free -h
+          echo "Submodule status:"
+          git submodule status
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+          cache-dependency-path: Source/Android/**/*.gradle*
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v4
+
+      - name: Install project Android SDK, NDK and CMake versions
+        run: |
+          sdkmanager --install \
+            "platforms;android-37" \
+            "ndk;30.0.15729638" \
+            "cmake;3.25.0"
+          sdkmanager --licenses
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          ./gradlew --version
+          sdkmanager --list_installed
+          df -h
+
+      - name: Build debug APK for ARM64
+        run: |
+          ./gradlew --no-daemon --stacktrace --max-workers=2 \
+            :app:assembleDebug \
+            -Pandroid.injected.build.abi=arm64-v8a
+
+      - name: Upload generated APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextgen-dolphin-arm64-debug-apk
+          path: Source/Android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 7
