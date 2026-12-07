@@ -9,7 +9,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import org.dolphinemu.dolphinemu.features.netplay.ui.NetplaySetupActivity
 import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
+import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
+import org.dolphinemu.dolphinemu.features.settings.ui.SettingsActivity
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
 import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
@@ -34,6 +37,8 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
                         onStartMainActivityClick = {
                             startActivity(Intent(this, MainActivity::class.java))
                         },
+                        onSettingsClick = { SettingsActivity.launch(this, MenuTag.SETTINGS) },
+                        onNetplayClick = { NetplaySetupActivity.launch(this) },
                     )
                 }
             }

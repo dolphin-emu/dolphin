@@ -80,6 +80,7 @@ import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.model.GameFile
 import org.dolphinemu.dolphinemu.services.GameFileCacheManager
 import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBar
+import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarActionScope
 import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarDimensions
 import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarOrientation
 import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarState
@@ -93,6 +94,8 @@ import org.dolphinemu.dolphinemu.utils.CoilUtils
 fun HomeScreen(
     onTitleClick: () -> Unit,
     onViewOptionsClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    onNetplayClick: () -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val platforms by viewModel.platforms.collectAsStateWithLifecycle()
@@ -103,6 +106,8 @@ fun HomeScreen(
         viewOptions = viewOptions,
         onTitleClick = onTitleClick,
         onViewOptionsClick = onViewOptionsClick,
+        onSettingsClick = onSettingsClick,
+        onNetplayClick = onNetplayClick,
     )
 }
 
@@ -112,6 +117,8 @@ private fun HomeScreen(
     viewOptions: ViewOptions,
     onTitleClick: () -> Unit,
     onViewOptionsClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    onNetplayClick: () -> Unit,
 ) {
     val navigationDimensions = when (viewOptions.navigationSize) {
         NavigationSize.Small -> HomeScreenStyle.current.smallNavigation
@@ -149,9 +156,19 @@ private fun HomeScreen(
         navigationPosition = NavigationPosition.Bottom,
         navigationDimensions = navigationDimensions,
         navigationStyle = viewOptions.navigationStyle,
-        showTopBarMoreAction = viewOptions.showTopBarMoreAction,
+        moreButtonPlacement = viewOptions.moreButtonPlacement,
+        moreActionPlacements = viewOptions.moreActionPlacements,
         onTitleClick = onTitleClick,
-        onViewOptionsClick = onViewOptionsClick,
+        onMoreActionClick = { action ->
+            when (action) {
+                MoreAction.ViewOptions -> onViewOptionsClick()
+                MoreAction.Settings -> onSettingsClick()
+                MoreAction.Netplay -> onNetplayClick()
+                MoreAction.About,
+                MoreAction.AddGames,
+                MoreAction.WiiSystem -> Unit
+            }
+        },
     ) { contentPadding ->
         HorizontalPager(
             state = pagerState,
@@ -199,9 +216,10 @@ private fun MainLayout(
     navigationPosition: NavigationPosition,
     navigationDimensions: FloatingNavigationBarDimensions,
     navigationStyle: FloatingNavigationBarStyle,
-    showTopBarMoreAction: Boolean,
+    moreButtonPlacement: MoreButtonPlacement,
+    moreActionPlacements: Map<MoreAction, MoreActionPlacement>,
     onTitleClick: () -> Unit,
-    onViewOptionsClick: () -> Unit,
+    onMoreActionClick: (MoreAction) -> Unit,
     games: @Composable (contentPadding: PaddingValues) -> Unit,
 ) {
     val navigationEdge = (navigationPosition as? NavigationPosition.Side)?.edge
@@ -217,8 +235,9 @@ private fun MainLayout(
                 navigationEdge,
                 navigationDimensions,
                 navigationStyle,
-                showTopBarMoreAction,
-                onViewOptionsClick,
+                moreButtonPlacement,
+                moreActionPlacements,
+                onMoreActionClick,
             )
         }
 
@@ -246,8 +265,21 @@ private fun MainLayout(
                         }
                     },
                     actions = {
-                        if (showTopBarMoreAction) {
-                            TopBarMoreButton(onViewOptionsClick)
+                        val topBarActions = moreActionPlacements.actionsIn(MoreActionPlacement.TopBar)
+                        val menuActions = moreActionPlacements.actionsIn(MoreActionPlacement.MoreMenu)
+                        val showMoreButton = moreButtonPlacement == MoreButtonPlacement.TopBar
+
+                        topBarActions.forEach { action ->
+                            TopBarAction(
+                                action = action,
+                                onClick = { onMoreActionClick(action) },
+                            )
+                        }
+                        if (showMoreButton) {
+                            TopBarMoreButton(
+                                menuActions = menuActions,
+                                onMoreActionClick = onMoreActionClick,
+                            )
                         }
                     },
                     windowInsets = TopAppBarDefaults.windowInsets.exclude(navigationEdgeInsets),
@@ -294,8 +326,9 @@ private fun MainLayout(
                         orientation = FloatingNavigationBarOrientation.Horizontal,
                         dimensions = navigationDimensions,
                         style = navigationStyle,
-                        showTopBarMoreAction = showTopBarMoreAction,
-                        onViewOptionsClick = onViewOptionsClick,
+                        moreButtonPlacement = moreButtonPlacement,
+                        moreActionPlacements = moreActionPlacements,
+                        onMoreActionClick = onMoreActionClick,
                         menuOffset = DpOffset(0.dp, -HomeScreenStyle.current.menuAnchorSpacing),
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
@@ -313,8 +346,9 @@ private fun MainLayout(
                 navigationEdge,
                 navigationDimensions,
                 navigationStyle,
-                showTopBarMoreAction,
-                onViewOptionsClick,
+                moreButtonPlacement,
+                moreActionPlacements,
+                onMoreActionClick,
             )
         }
     }
@@ -328,8 +362,9 @@ private fun SideNavigation(
     edge: NavigationPosition.Edge,
     navigationDimensions: FloatingNavigationBarDimensions,
     navigationStyle: FloatingNavigationBarStyle,
-    showTopBarMoreAction: Boolean,
-    onViewOptionsClick: () -> Unit,
+    moreButtonPlacement: MoreButtonPlacement,
+    moreActionPlacements: Map<MoreAction, MoreActionPlacement>,
+    onMoreActionClick: (MoreAction) -> Unit,
 ) {
     // Shift the menu sideways so it doesn't cover the nav bar
     val menuClearance = navigationDimensions.barSize + HomeScreenStyle.current.menuAnchorSpacing
@@ -361,8 +396,9 @@ private fun SideNavigation(
             orientation = FloatingNavigationBarOrientation.Vertical,
             dimensions = navigationDimensions,
             style = navigationStyle,
-            showTopBarMoreAction = showTopBarMoreAction,
-            onViewOptionsClick = onViewOptionsClick,
+            moreButtonPlacement = moreButtonPlacement,
+            moreActionPlacements = moreActionPlacements,
+            onMoreActionClick = onMoreActionClick,
             menuOffset = DpOffset(menuOffsetX, 0.dp),
         )
     }
@@ -376,13 +412,44 @@ private fun NavigationBar(
     orientation: FloatingNavigationBarOrientation,
     dimensions: FloatingNavigationBarDimensions,
     style: FloatingNavigationBarStyle,
-    showTopBarMoreAction: Boolean,
-    onViewOptionsClick: () -> Unit,
+    moreButtonPlacement: MoreButtonPlacement,
+    moreActionPlacements: Map<MoreAction, MoreActionPlacement>,
+    onMoreActionClick: (MoreAction) -> Unit,
     menuOffset: DpOffset,
     modifier: Modifier = Modifier,
 ) {
     var moreOpen by rememberSaveable { mutableStateOf(false) }
-    var settingsOpen by remember { mutableStateOf(false) }
+
+    val navigationBarActions = moreActionPlacements.actionsIn(MoreActionPlacement.NavigationBar)
+    val menuActions = moreActionPlacements.actionsIn(MoreActionPlacement.MoreMenu)
+    val showMoreButton = moreButtonPlacement == MoreButtonPlacement.NavigationBar
+
+    val actions: @Composable FloatingNavigationBarActionScope.() -> Unit = {
+        navigationBarActions.forEach { action ->
+            Action(
+                onClick = { onMoreActionClick(action) },
+                painter = painterResource(action.icon),
+                contentDescription = stringResource(action.label),
+            )
+        }
+        if (showMoreButton) {
+            Box {
+                Action(
+                    onClick = { moreOpen = true },
+                    painter = painterResource(R.drawable.ic_more),
+                    contentDescription = stringResource(R.string.more_settings),
+                    highlighted = moreOpen,
+                )
+                MoreMenu(
+                    expanded = moreOpen,
+                    onDismissRequest = { moreOpen = false },
+                    actions = menuActions,
+                    onMoreActionClick = onMoreActionClick,
+                    offset = menuOffset,
+                )
+            }
+        }
+    }
 
     FloatingNavigationBar(
         state = state,
@@ -390,30 +457,7 @@ private fun NavigationBar(
         dimensions = dimensions,
         orientation = orientation,
         style = style,
-        actions = {
-            if (!showTopBarMoreAction) {
-                Box {
-                    Action(
-                        onClick = { moreOpen = true },
-                        painter = painterResource(R.drawable.ic_more),
-                        contentDescription = stringResource(R.string.more_settings),
-                        highlighted = moreOpen,
-                    )
-                    MoreMenu(
-                        expanded = moreOpen,
-                        onDismissRequest = { moreOpen = false },
-                        onViewOptionsClick = onViewOptionsClick,
-                        offset = menuOffset,
-                    )
-                }
-            }
-            Action(
-                onClick = { settingsOpen = !settingsOpen },
-                painter = painterResource(R.drawable.ic_settings),
-                contentDescription = stringResource(R.string.settings),
-                highlighted = settingsOpen,
-            )
-        },
+        actions = actions.takeIf { navigationBarActions.isNotEmpty() || showMoreButton },
     ) {
         platforms.forEachIndexed { index, (platformTab, _, showInNavigation) ->
             if (showInNavigation) {
@@ -429,8 +473,19 @@ private fun NavigationBar(
 }
 
 @Composable
+private fun TopBarAction(action: MoreAction, onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(
+            painter = painterResource(action.icon),
+            contentDescription = stringResource(action.label),
+        )
+    }
+}
+
+@Composable
 private fun TopBarMoreButton(
-    onViewOptionsClick: () -> Unit,
+    menuActions: List<MoreAction>,
+    onMoreActionClick: (MoreAction) -> Unit,
 ) {
     var moreOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -453,7 +508,8 @@ private fun TopBarMoreButton(
         MoreMenu(
             expanded = moreOpen,
             onDismissRequest = { moreOpen = false },
-            onViewOptionsClick = onViewOptionsClick,
+            actions = menuActions,
+            onMoreActionClick = onMoreActionClick,
         )
     }
 }
@@ -462,7 +518,8 @@ private fun TopBarMoreButton(
 private fun MoreMenu(
     expanded: Boolean,
     onDismissRequest: () -> Unit,
-    onViewOptionsClick: () -> Unit,
+    actions: List<MoreAction>,
+    onMoreActionClick: (MoreAction) -> Unit,
     offset: DpOffset = DpOffset.Zero,
 ) {
     DropdownMenu(
@@ -472,28 +529,30 @@ private fun MoreMenu(
         modifier = Modifier.widthIn(min = HomeScreenStyle.current.menuMinWidth),
         shape = RoundedCornerShape(HomeScreenStyle.current.menuCornerRadius),
     ) {
-        DropdownMenuItem(
-            text = {
-                Text(
-                    text = stringResource(R.string.view_options),
-                    style = HomeScreenStyle.current.menuItemTextStyle,
-                )
-            },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(R.drawable.ic_view_options),
-                    contentDescription = null,
-                    modifier = Modifier.size(HomeScreenStyle.current.menuIconSize),
-                )
-            },
-            onClick = {
-                onDismissRequest()
-                onViewOptionsClick()
-            },
-            modifier = Modifier
-                .padding(horizontal = HomeScreenStyle.current.menuItemInset)
-                .clip(RoundedCornerShape(HomeScreenStyle.current.menuItemCornerRadius)),
-        )
+        actions.forEach { action ->
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(action.label),
+                        style = HomeScreenStyle.current.menuItemTextStyle,
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(action.icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(HomeScreenStyle.current.menuIconSize),
+                    )
+                },
+                onClick = {
+                    onDismissRequest()
+                    onMoreActionClick(action)
+                },
+                modifier = Modifier
+                    .padding(horizontal = HomeScreenStyle.current.menuItemInset)
+                    .clip(RoundedCornerShape(HomeScreenStyle.current.menuItemCornerRadius)),
+            )
+        }
     }
 }
 
@@ -559,3 +618,6 @@ private sealed class NavigationPosition {
         End(WindowInsetsSides.End),
     }
 }
+
+private fun Map<MoreAction, MoreActionPlacement>.actionsIn(placement: MoreActionPlacement) =
+    MoreAction.entries.filter { getValue(it) == placement }

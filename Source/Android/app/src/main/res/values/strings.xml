@@ -1071,6 +1071,8 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="netplay_transfer_progress">%1$s/%2$s MiB</string>
     <string name="netplay_local_network_permission_info">Dolphin needs permission to connect to devices on a local network. If you only want to use netplay over the internet, the permission is not required.</string>
     <string name="netplay_give_permission">Give permission</string>
+    <string name="more_action_add_games">Add games</string>
+    <string name="more_action_wii_system">Wii system</string>
     <string name="view_options">View options</string>
     <string name="view_options_games">Games</string>
     <string name="view_options_titles">Titles</string>

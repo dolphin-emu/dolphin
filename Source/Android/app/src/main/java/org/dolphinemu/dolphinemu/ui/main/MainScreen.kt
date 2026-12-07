@@ -30,6 +30,8 @@ private data object ViewOptions : NavKey
 @Composable
 fun MainScreen(
     onStartMainActivityClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    onNetplayClick: () -> Unit,
 ) {
     val backStack = rememberNavBackStack(Home)
     val slideDistance = with(LocalDensity.current) { 96.dp.roundToPx() }
@@ -49,6 +51,8 @@ fun MainScreen(
                 HomeScreen(
                     onTitleClick = onStartMainActivityClick,
                     onViewOptionsClick = { backStack.add(ViewOptions) },
+                    onSettingsClick = onSettingsClick,
+                    onNetplayClick = onNetplayClick,
                 )
             }
             entry<ViewOptions> {

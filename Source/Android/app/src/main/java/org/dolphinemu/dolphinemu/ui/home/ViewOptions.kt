@@ -2,9 +2,12 @@
 
 package org.dolphinemu.dolphinemu.ui.home
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
 import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import org.dolphinemu.dolphinemu.ui.components.FloatingNavigationBarStyle
@@ -16,10 +19,24 @@ enum class NavigationSize {
     LargeCompact,
 }
 
+enum class MoreAction(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    About(R.string.grid_menu_about, R.drawable.ic_about),
+    AddGames(R.string.more_action_add_games, R.drawable.ic_add),
+    ViewOptions(R.string.view_options, R.drawable.ic_view_options),
+    WiiSystem(R.string.more_action_wii_system, R.drawable.ic_wii_system),
+    Netplay(R.string.grid_menu_netplay, R.drawable.ic_netplay),
+    Settings(R.string.grid_menu_settings, R.drawable.ic_settings),
+}
+
+enum class MoreActionPlacement { MoreMenu, TopBar, NavigationBar }
+
+enum class MoreButtonPlacement { TopBar, NavigationBar }
+
 data class ViewOptions(
     val navigationSize: NavigationSize,
     val navigationStyle: FloatingNavigationBarStyle,
-    val showTopBarMoreAction: Boolean,
+    val moreButtonPlacement: MoreButtonPlacement,
+    val moreActionPlacements: Map<MoreAction, MoreActionPlacement>,
     val showTitles: Boolean,
 )
 
@@ -28,7 +45,15 @@ object ViewOptionsStore {
         ViewOptions(
             navigationSize = NavigationSize.Small,
             navigationStyle = FloatingNavigationBarStyle.Separated,
-            showTopBarMoreAction = false,
+            moreButtonPlacement = MoreButtonPlacement.NavigationBar,
+            moreActionPlacements = mapOf(
+                MoreAction.About to MoreActionPlacement.MoreMenu,
+                MoreAction.AddGames to MoreActionPlacement.MoreMenu,
+                MoreAction.ViewOptions to MoreActionPlacement.MoreMenu,
+                MoreAction.WiiSystem to MoreActionPlacement.MoreMenu,
+                MoreAction.Netplay to MoreActionPlacement.MoreMenu,
+                MoreAction.Settings to MoreActionPlacement.MoreMenu,
+            ),
             showTitles = BooleanSetting.MAIN_SHOW_GAME_TITLES.boolean,
         )
     )
