@@ -9,6 +9,7 @@
     <color name="pink_onSecondary">#FFFFFF</color>
     <color name="pink_secondaryContainer">#FFD9E1</color>
     <color name="pink_onSecondaryContainer">#2B151B</color>
+    <color name="pink_secondaryFixedDim">#E3BDC5</color>
     <color name="pink_tertiary">#7B5733</color>
     <color name="pink_onTertiary">#FFFFFF</color>
     <color name="pink_tertiaryContainer">#FFDCBF</color>
@@ -22,6 +23,14 @@
     <color name="pink_onSurface">#201A1B</color>
     <color name="pink_surfaceVariant">#F3DDE1</color>
     <color name="pink_onSurfaceVariant">#514346</color>
+    <color name="pink_surfaceContainer">#F8EBEC</color>
+    <color name="pink_surfaceContainerHigh">#F2E5E6</color>
+    <color name="pink_surfaceContainerLowest">#FFFFFF</color>
+    <color name="pink_surfaceContainerLow">#FEF1F2</color>
+    <color name="pink_surfaceContainerHighest">#ECE0E1</color>
+    <color name="pink_surfaceBright">#FFFBFF</color>
+    <color name="pink_surfaceDim">#E4D7D8</color>
+    <color name="pink_outlineVariant">#D6C2C5</color>
     <color name="pink_outline">#847376</color>
     <color name="pink_inverseOnSurface">#FAEEEF</color>
     <color name="pink_inverseSurface">#352F30</color>
