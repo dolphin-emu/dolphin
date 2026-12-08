@@ -14,9 +14,10 @@
 #include <ws2tcpip.h>
 typedef SSIZE_T ssize_t;
 #define SHUT_RDWR SD_BOTH
+#define poll WSAPoll
 #else
 #include <netinet/in.h>
-#include <sys/select.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
@@ -254,26 +255,23 @@ static void ReadCommand()
   Ack();
 }
 
-static bool IsDataAvailable()
+static bool IsDataAvailable(bool wait)
 {
-  timeval t;
-  fd_set _fds, *fds = &_fds;
+  pollfd pfd{};
+  pfd.fd = s_sock;
+  pfd.events = POLLIN;
 
-  FD_ZERO(fds);
-  FD_SET(s_sock, fds);
-
-  t.tv_sec = 0;
-  t.tv_usec = 20;
-
-  if (select(s_sock + 1, fds, nullptr, nullptr, &t) < 0)
+  // While the game runs, this is called on the CPU thread every GDB_UPDATE_CYCLES, so it must not
+  // wait. While the CPU is held for the debugger, a short wait keeps the loop from using a full
+  // core.
+  if (poll(&pfd, 1, wait ? 1 : 0) < 0)
   {
-    ERROR_LOG_FMT(GDB_STUB, "select failed");
+    ERROR_LOG_FMT(GDB_STUB, "poll failed");
     return false;
   }
 
-  if (FD_ISSET(s_sock, fds))
-    return true;
-  return false;
+  // Includes errors and hang-ups, so that the following recv() notices them.
+  return pfd.revents != 0;
 }
 
 static void SendReply(const char* reply)
@@ -959,7 +957,7 @@ void ProcessCommands(bool loop_until_continue)
       return;
     }
 
-    if (!IsDataAvailable())
+    if (!IsDataAvailable(loop_until_continue))
     {
       if (loop_until_continue)
         continue;
