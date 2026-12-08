@@ -18,7 +18,7 @@ import org.dolphinemu.dolphinemu.features.settings.model.StringSetting
 import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
 import org.dolphinemu.dolphinemu.features.settings.ui.SettingsActivity
 import org.dolphinemu.dolphinemu.model.GameFile
-import org.dolphinemu.dolphinemu.ui.main.MainPresenter
+import org.dolphinemu.dolphinemu.ui.home.WiiSystemActions
 import org.dolphinemu.dolphinemu.ui.platform.Platform
 import org.dolphinemu.dolphinemu.utils.AlertDialogItemsBuilder
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
@@ -68,7 +68,7 @@ class GamePropertiesDialog : DialogFragment() {
 
         if (isDisc && isWii) {
             itemsBuilder.add(R.string.properties_system_update) { _, _ ->
-                MainPresenter.launchDiscUpdate(path, requireActivity())
+                WiiSystemActions.launchDiscUpdate(path, requireActivity())
             }
         }
 

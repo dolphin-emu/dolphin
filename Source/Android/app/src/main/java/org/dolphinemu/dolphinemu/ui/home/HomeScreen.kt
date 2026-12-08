@@ -102,6 +102,7 @@ fun HomeScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onWiiSystemActionClick: (WiiSystemAction) -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val platforms by viewModel.platforms.collectAsStateWithLifecycle()
@@ -116,6 +117,7 @@ fun HomeScreen(
         onNetplayClick = onNetplayClick,
         onAddGamesClick = onAddGamesClick,
         onGameClick = onGameClick,
+        onWiiSystemActionClick = onWiiSystemActionClick,
     )
 }
 
@@ -129,6 +131,7 @@ private fun HomeScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onWiiSystemActionClick: (WiiSystemAction) -> Unit,
 ) {
     val navigationDimensions = when (viewOptions.navigationSize) {
         NavigationSize.Small -> HomeScreenStyle.current.smallNavigation
@@ -151,6 +154,17 @@ private fun HomeScreen(
     var showAbout by rememberSaveable { mutableStateOf(false) }
     if (showAbout) {
         AboutSheet(onDismissRequest = { showAbout = false })
+    }
+
+    var showWiiSystem by rememberSaveable { mutableStateOf(false) }
+    if (showWiiSystem) {
+        WiiSystemSheet(
+            onDismissRequest = { showWiiSystem = false },
+            onActionClick = { action ->
+                showWiiSystem = false
+                onWiiSystemActionClick(action)
+            },
+        )
     }
 
     MainLayout(
@@ -181,7 +195,7 @@ private fun HomeScreen(
                 MoreAction.Netplay -> onNetplayClick()
                 MoreAction.About -> showAbout = true
                 MoreAction.AddGames -> onAddGamesClick()
-                MoreAction.WiiSystem -> Unit
+                MoreAction.WiiSystem -> showWiiSystem = true
             }
         },
     ) { contentPadding ->

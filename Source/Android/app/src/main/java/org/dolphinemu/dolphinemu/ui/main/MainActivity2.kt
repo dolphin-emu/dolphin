@@ -20,6 +20,7 @@ import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
 import org.dolphinemu.dolphinemu.features.settings.ui.SettingsActivity
 import org.dolphinemu.dolphinemu.services.GameFileCacheManager
 import org.dolphinemu.dolphinemu.ui.home.GameFolderPicker
+import org.dolphinemu.dolphinemu.ui.home.WiiSystemActions
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization.DirectoryInitializationState
@@ -29,6 +30,7 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
     override var themeId: Int = 0
 
     private val gameFolderPicker = GameFolderPicker(this)
+    private val wiiSystemActions = WiiSystemActions(this)
 
     private var loaded = false
 
@@ -71,6 +73,7 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
                     onGameClick = { game ->
                         EmulationActivity.launch(this, GameFileCacheManager.findSecondDiscAndGetPaths(game), false)
                     },
+                    onWiiSystemActionClick = wiiSystemActions::launch,
                 )
             }
         }

@@ -21,6 +21,7 @@ import kotlinx.serialization.Serializable
 import org.dolphinemu.dolphinemu.model.GameFile
 import org.dolphinemu.dolphinemu.ui.home.HomeScreen
 import org.dolphinemu.dolphinemu.ui.home.ViewOptionsScreen
+import org.dolphinemu.dolphinemu.ui.home.WiiSystemAction
 
 @Serializable
 private data object Home : NavKey
@@ -35,6 +36,7 @@ fun MainScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onWiiSystemActionClick: (WiiSystemAction) -> Unit,
 ) {
     val backStack = rememberNavBackStack(Home)
     val slideDistance = with(LocalDensity.current) { 96.dp.roundToPx() }
@@ -58,6 +60,7 @@ fun MainScreen(
                     onNetplayClick = onNetplayClick,
                     onAddGamesClick = onAddGamesClick,
                     onGameClick = onGameClick,
+                    onWiiSystemActionClick = onWiiSystemActionClick,
                 )
             }
             entry<ViewOptions> {
