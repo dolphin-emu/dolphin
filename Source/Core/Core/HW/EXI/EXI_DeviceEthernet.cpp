@@ -12,6 +12,7 @@
 #include "Common/CommonTypes.h"
 #include "Common/Logging/Log.h"
 #include "Common/Network.h"
+#include "Common/ScopeGuard.h"
 #include "Common/StringUtil.h"
 #include "Core/Config/MainSettings.h"
 #include "Core/CoreTiming.h"
@@ -25,13 +26,26 @@ namespace ExpansionInterface
 // XXX: The BBA stores multi-byte elements as little endian.
 // Multiple parts of this implementation depend on Dolphin
 // being compiled for a little endian host.
-
 namespace
 {
-bool IsValidMemoryRange(u32 address, u32 size)
+// Addressing wraps around back to the registers here.
+constexpr u32 BBA_REGISTERS_WRAP_AROUND = 8192;
+
+constexpr u32 TranslateAddress(u32 address)
 {
-  return address <= BBA_MEM_SIZE && size <= BBA_MEM_SIZE - address;
+  return (s32(address % BBA_REGISTERS_WRAP_AROUND) - 256) % 4096 + 256;
 }
+
+// The first four bytes written in the buffer for each received packet.
+struct Descriptor
+{
+  u32 word;
+
+  constexpr Descriptor(u32 next_page, u32 packet_length, u32 status)
+      : word{(next_page & 0xfff) | (packet_length & 0xfff) << 12 | (status & 0xff) << 24}
+  {
+  }
+};
 }  // namespace
 
 CEXIETHERNET::CEXIETHERNET(Core::System& system, BBADeviceType type) : IEXIDevice(system)
@@ -218,22 +232,16 @@ u32 CEXIETHERNET::ImmRead(u32 size)
     case INTERRUPT:
       ret = exi_status.interrupt;
       break;
+    default:
+      break;
     }
 
     transfer.address += size;
   }
   else
   {
-    if (!IsValidMemoryRange(transfer.address, size))
-    {
-      ERROR_LOG_FMT(SP1, "Invalid BBA memory read at {:04x} with size {}", transfer.address, size);
-      transfer.address += size;
-    }
-    else
-    {
-      for (int i = size - 1; i >= 0; i--)
-        ret |= mBbaMem[transfer.address++] << (i * 8);
-    }
+    for (int i = size - 1; i >= 0; i--)
+      ret |= mBbaMem[TranslateAddress(transfer.address++)] << (i * 8);
   }
 
   DEBUG_LOG_FMT(SP1, "imm r{}: {:x}", size, ret);
@@ -248,7 +256,7 @@ void CEXIETHERNET::DMAWrite(u32 addr, u32 size)
   DEBUG_LOG_FMT(SP1, "DMA write: {:08x} {:x}", addr, size);
 
   if (transfer.region == transfer.MX && transfer.direction == transfer.WRITE &&
-      transfer.address == BBA_WRTXFIFOD)
+      (transfer.address % BBA_REGISTERS_WRAP_AROUND) == BBA_WRTXFIFOD)
   {
     auto& memory = m_system.GetMemory();
     DirectFIFOWrite(memory.GetPointerForRange(addr, size), size);
@@ -264,16 +272,13 @@ void CEXIETHERNET::DMAWrite(u32 addr, u32 size)
 void CEXIETHERNET::DMARead(u32 addr, u32 size)
 {
   DEBUG_LOG_FMT(SP1, "DMA read: {:08x} {:x}", addr, size);
-  if (!IsValidMemoryRange(transfer.address, size))
-  {
-    ERROR_LOG_FMT(SP1, "Invalid BBA memory DMA read at {:04x} with size {}", transfer.address,
-                  size);
-    transfer.address += size;
-    return;
-  }
 
   auto& memory = m_system.GetMemory();
-  memory.CopyToEmu(addr, &mBbaMem[transfer.address], size);
+  if (u8* const ptr = memory.GetPointerForRange(addr, size))
+  {
+    for (u32 i = 0; i != size; ++i)
+      ptr[i] = mBbaMem[TranslateAddress(transfer.address + i)];
+  }
   transfer.address += size;
 }
 
@@ -281,6 +286,9 @@ void CEXIETHERNET::DoState(PointerWrap& p)
 {
   p.DoArray(tx_fifo.get(), BBA_TXFIFO_SIZE);
   p.DoArray(mBbaMem.get(), BBA_MEM_SIZE);
+
+  p.Do(exi_status.interrupt_mask);
+  p.Do(exi_status.interrupt);
 }
 
 bool CEXIETHERNET::IsMXCommand(u32 const data)
@@ -319,7 +327,7 @@ const char* CEXIETHERNET::GetRegisterName() const
   }
   else
   {
-    switch (transfer.address)
+    switch (transfer.address % BBA_REGISTERS_WRAP_AROUND)
     {
       STR_RETURN(BBA_NCRA)
       STR_RETURN(BBA_NCRB)
@@ -361,10 +369,9 @@ const char* CEXIETHERNET::GetRegisterName() const
       STR_RETURN(BBA_SI_STATUS)
       STR_RETURN(BBA_SI_ACTRL2)
     default:
-      if (transfer.address >= 0x100 && transfer.address <= 0xfff)
+      if (transfer.address >= 0x100)
         return "packet buffer";
-      else
-        return "unknown";
+      return "unknown";
     }
   }
 
@@ -382,14 +389,7 @@ void CEXIETHERNET::MXHardReset()
 
 void CEXIETHERNET::MXCommandHandler(u32 data, u32 size)
 {
-  if (!IsValidMemoryRange(transfer.address, size))
-  {
-    ERROR_LOG_FMT(SP1, "Invalid BBA memory write at {:04x} with size {}", transfer.address, size);
-    transfer.address += size;
-    return;
-  }
-
-  switch (transfer.address)
+  switch (transfer.address % BBA_REGISTERS_WRAP_AROUND)
   {
   case BBA_NCRA:
     if ((data & NCRA_RESET) != 0)
@@ -427,7 +427,7 @@ void CEXIETHERNET::MXCommandHandler(u32 data, u32 size)
         data &= ~NCRA_ST1;
       }
     }
-    goto write_to_register;
+    break;
 
   case BBA_WRTXFIFOD:
     if (size == 2)
@@ -436,13 +436,16 @@ void CEXIETHERNET::MXCommandHandler(u32 data, u32 size)
       data = Common::swap32(data & 0xffffff) >> 8;
     else if (size == 4)
       data = Common::swap32(data);
-    DirectFIFOWrite((u8*)&data, size);
+
+    DirectFIFOWrite(reinterpret_cast<const u8*>(&data), size);
     // Do not increment address
+    // TODO: Extrems says writing to (WRTXFIFOD + 8192) would increment the address.
+    // Only one byte would be written to FIFO in that case.
     return;
 
   case BBA_IR:
     data &= (data & 0xff) ^ 0xff;
-    goto write_to_register;
+    break;
 
   case BBA_TXFIFOCNT:
   case BBA_TXFIFOCNT + 1:
@@ -450,13 +453,13 @@ void CEXIETHERNET::MXCommandHandler(u32 data, u32 size)
     transfer.address += size;
     return;
 
-  write_to_register:
   default:
-    for (int i = size - 1; i >= 0; i--)
-    {
-      mBbaMem[transfer.address++] = (data >> (i * 8)) & 0xff;
-    }
-    return;
+    break;
+  }
+
+  for (int i = size - 1; i >= 0; i--)
+  {
+    mBbaMem[TranslateAddress(transfer.address++)] = (data >> (i * 8)) & 0xff;
   }
 }
 
@@ -561,114 +564,108 @@ inline bool CEXIETHERNET::RecvMACFilter()
   }
 }
 
-inline void CEXIETHERNET::inc_rwp()
-{
-  u16* rwp = (u16*)&mBbaMem[BBA_RWP];
-
-  if (*rwp == page_ptr(BBA_RHBP))
-    *rwp = page_ptr(BBA_BP);
-  else
-    (*rwp)++;
-}
-
-inline void CEXIETHERNET::set_rwp(u16 value)
-{
-  u16* rwp = (u16*)&mBbaMem[BBA_RWP];
-  *rwp = value;
-}
-
 // This function is on the critical path for receiving data.
 // Be very careful about calling into the logger and other slow things
 bool CEXIETHERNET::RecvHandlePacket()
 {
-  u8* write_ptr;
-  Descriptor* descriptor;
-  u32 status = 0;
-  u16 rwp_initial = page_ptr(BBA_RWP);
-  u16 current_rwp = 0;
-  u32 off = 4;
+  Common::ScopeGuard wait_for_next{[this] {
+    if ((mBbaMem[BBA_NCRA] & NCRA_SR) != 0)
+      m_network_interface->RecvStart();
+  }};
+
   if (!RecvMACFilter())
-    goto wait_for_next;
+    return true;
 
-#ifdef BBA_TRACK_PAGE_PTRS
-  INFO_LOG_FMT(SP1, "RecvHandlePacket {:x}\n{}", mRecvBufferLength,
-               ArrayToString(mRecvBuffer.get(), mRecvBufferLength, 16));
+  const std::span<const u8> recv_buffer{mRecvBuffer.get(), mRecvBufferLength};
 
-  INFO_LOG_FMT(SP1, "{:x} {:x} {:x} {:x}", page_ptr(BBA_BP), page_ptr(BBA_RRP), page_ptr(BBA_RWP),
-               page_ptr(BBA_RHBP));
-#endif
-  m_system.GetPowerPC().GetDebugInterface().NetworkLogger()->LogBBA(mRecvBuffer.get(),
-                                                                    mRecvBufferLength);
-  write_ptr = &mBbaMem[page_ptr(BBA_RWP) << 8];
+  m_system.GetPowerPC().GetDebugInterface().NetworkLogger()->LogBBA(recv_buffer.data(),
+                                                                    recv_buffer.size());
 
-  descriptor = (Descriptor*)write_ptr;
-  current_rwp = page_ptr(BBA_RWP);
-  DEBUG_LOG_FMT(SP1, "Frame recv: {:x}", mRecvBufferLength);
-  for (u32 i = 0; i < mRecvBufferLength; i++)
-  {
-    write_ptr[off] = mRecvBuffer[i];
-    off++;
-    if (off == 0x100)
+  const u16 bp = Common::BitCastPtr<u16>(&mBbaMem[BBA_BP]);
+  u16 rwp = Common::BitCastPtr<u16>(&mBbaMem[BBA_RWP]);
+  const u16 rrp = Common::BitCastPtr<u16>(&mBbaMem[BBA_RRP]);
+  const u16 rhbp = Common::BitCastPtr<u16>(&mBbaMem[BBA_RHBP]);
+
+  const auto get_write_page_span = [&] -> std::span<u8> {
+    const u32 address = TranslateAddress(rwp * BBA_PAGE_SIZE);
+    if (address == 0)
     {
-      off = 0;
-      // avoid increasing the BBA register while copying
-      // sometime the OS can try to process when it's not completed
-      current_rwp = current_rwp == page_ptr(BBA_RHBP) ? page_ptr(BBA_BP) : current_rwp + 1;
-
-      write_ptr = &mBbaMem[current_rwp << 8];
-
-      if (page_ptr(BBA_RRP) == current_rwp)
-      {
-        /*
-        halt copy
-        if (cur_packet_size >= PAGE_SIZE)
-          desc.status |= FO | BF
-        if (RBFIM)
-          raise RBFI
-        if (AUTORCVR)
-          discard bad packet
-        else
-          inc MPC instead of receiving packets
-        */
-        status |= DESC_FO | DESC_BF;
-        mBbaMem[BBA_IR] |= mBbaMem[BBA_IMR] & INT_RBF;
-        break;
-      }
+      // "writes to the register page are dropped"
+      ERROR_LOG_FMT(SP1, "RecvHandlePacket: Bad Write Page Pointer: {}", rwp);
+      static std::array<u8, BBA_PAGE_SIZE> dummy{};
+      return {dummy};
     }
+
+    return {mBbaMem.get() + address, BBA_PAGE_SIZE};
+  };
+
+  std::span dst = get_write_page_span();
+
+  // Leave room for a four-byte header.
+  u8* const descriptor_ptr = dst.data();
+  dst = dst.subspan(sizeof(Descriptor));
+
+  auto remaining = recv_buffer;
+  while (true)
+  {
+    const u16 next_page = (rwp == rhbp) ? bp : rwp + 1;
+    if (next_page == rrp)
+    {
+      // We have reached the last available page.
+      // Writing here and advancing RWP would incorrectly make the ring empty.
+      break;
+    }
+
+    const std::size_t page_size = std::min(dst.size(), remaining.size());
+    std::ranges::copy(remaining.first(page_size), dst.begin());
+    remaining = remaining.subspan(page_size);
+
+    rwp = next_page;
+
+    if (remaining.empty())
+      break;
+
+    dst = get_write_page_span();
   }
 
-  // Align up to next page
-  if ((mRecvBufferLength + 4) % 256)
-    current_rwp = current_rwp == page_ptr(BBA_RHBP) ? page_ptr(BBA_BP) : current_rwp + 1;
+  u8 status = 0;
 
-#ifdef BBA_TRACK_PAGE_PTRS
-  INFO_LOG_FMT(SP1, "{:x} {:x} {:x} {:x}", page_ptr(BBA_BP), page_ptr(BBA_RRP), page_ptr(BBA_RWP),
-               page_ptr(BBA_RHBP));
-#endif
-
-  // Is the current frame multicast?
-  if ((mRecvBuffer[0] & 1) != 0)
+  const bool is_multicast = (recv_buffer[0] & 1) != 0;
+  if (is_multicast)
     status |= DESC_MF;
 
-  if ((status & DESC_BF) != 0)
+  if (!remaining.empty())  // We were unable to write the entire buffer.
   {
-    if ((mBbaMem[BBA_MISC2] & MISC2_AUTORCVR) != 0)
+    // TODO: This should set `INT_R_ERR` instead of `INT_R`.
+
+    // Should this also set DESC_RERR ?
+    status |= DESC_FO | DESC_BF;
+
+    mBbaMem[BBA_IR] |= mBbaMem[BBA_IMR] & INT_RBF;
+
+    if ((mBbaMem[BBA_MISC2] & MISC2_AUTORCVR) == 0)
     {
-      *(u16*)&mBbaMem[BBA_RWP] = rwp_initial;
-    }
-    else
-    {
+      // Device should "stop receiving until host clear up RX FIFO and RX full condition".
+      // Also, a MPC (Missed Packet Counter) is incremented for dropped packets.
       ERROR_LOG_FMT(SP1, "RBF while AUTORCVR == 0!");
     }
   }
 
-  descriptor->set(current_rwp, 4 + mRecvBufferLength, status);
+  const std::size_t written_size = recv_buffer.size() - remaining.size();
+  if (written_size != 0)
+  {
+    // Should this be `written_size` rather than `recv_buffer` size ?
+    Descriptor descriptor{rwp, u32(sizeof(descriptor) + recv_buffer.size()), status};
+    std::memcpy(descriptor_ptr, &descriptor, sizeof(descriptor));
 
-  set_rwp(current_rwp);
+    // Store the new "write page pointer".
+    Common::BitCastPtr<u16>(&mBbaMem[BBA_RWP]) = rwp;
+  }
 
   mBbaMem[BBA_LRPS] = status;
 
-  // Raise interrupt
+  // Note: RXINTT (timer) and RXINTC (counter) are not implemented.
+  // We set the interrupt immediately for each packet.
   if ((mBbaMem[BBA_IMR] & INT_R) != 0)
   {
     mBbaMem[BBA_IR] |= INT_R;
@@ -681,10 +678,6 @@ bool CEXIETHERNET::RecvHandlePacket()
     // This occurs if software is still processing the last raised recv interrupt
     WARN_LOG_FMT(SP1, "NOT raising recv interrupt");
   }
-
-wait_for_next:
-  if ((mBbaMem[BBA_NCRA] & NCRA_SR) != 0)
-    m_network_interface->RecvStart();
 
   return true;
 }
