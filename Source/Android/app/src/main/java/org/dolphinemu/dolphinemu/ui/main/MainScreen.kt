@@ -18,6 +18,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
+import org.dolphinemu.dolphinemu.model.GameFile
 import org.dolphinemu.dolphinemu.ui.home.HomeScreen
 import org.dolphinemu.dolphinemu.ui.home.ViewOptionsScreen
 
@@ -33,6 +34,7 @@ fun MainScreen(
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
+    onGameClick: (GameFile) -> Unit,
 ) {
     val backStack = rememberNavBackStack(Home)
     val slideDistance = with(LocalDensity.current) { 96.dp.roundToPx() }
@@ -55,6 +57,7 @@ fun MainScreen(
                     onSettingsClick = onSettingsClick,
                     onNetplayClick = onNetplayClick,
                     onAddGamesClick = onAddGamesClick,
+                    onGameClick = onGameClick,
                 )
             }
             entry<ViewOptions> {

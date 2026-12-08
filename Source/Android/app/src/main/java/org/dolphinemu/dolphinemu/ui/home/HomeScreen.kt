@@ -101,6 +101,7 @@ fun HomeScreen(
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
+    onGameClick: (GameFile) -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val platforms by viewModel.platforms.collectAsStateWithLifecycle()
@@ -114,6 +115,7 @@ fun HomeScreen(
         onSettingsClick = onSettingsClick,
         onNetplayClick = onNetplayClick,
         onAddGamesClick = onAddGamesClick,
+        onGameClick = onGameClick,
     )
 }
 
@@ -126,6 +128,7 @@ private fun HomeScreen(
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
+    onGameClick: (GameFile) -> Unit,
 ) {
     val navigationDimensions = when (viewOptions.navigationSize) {
         NavigationSize.Small -> HomeScreenStyle.current.smallNavigation
@@ -223,6 +226,7 @@ private fun HomeScreen(
                         GameItem(
                             gameFile = gameFile,
                             showTitle = viewOptions.showTitles,
+                            onClick = { onGameClick(gameFile) },
                         )
                     }
                 }
@@ -602,12 +606,17 @@ private fun AddGamesButton(onClick: () -> Unit) {
 private fun GameItem(
     gameFile: GameFile,
     showTitle: Boolean,
+    onClick: () -> Unit,
 ) {
     val title = gameFile.getTitle(GameFileCacheManager.getTitleDatabase())
     var coverMissing by remember { mutableStateOf(false) }
     val showTitleOnCover = !showTitle && coverMissing
 
-    Column(modifier = Modifier.padding(HomeScreenStyle.current.coverPadding)) {
+    Column(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .padding(HomeScreenStyle.current.coverPadding)
+    ) {
         Box(contentAlignment = Alignment.Center) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -640,6 +649,7 @@ private fun GameItem(
                 text = title,
                 style = HomeScreenStyle.current.gameTitleStyle,
                 textAlign = TextAlign.Center,
+                minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier

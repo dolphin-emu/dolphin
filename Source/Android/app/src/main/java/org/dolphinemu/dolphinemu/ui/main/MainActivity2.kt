@@ -13,6 +13,7 @@ import androidx.lifecycle.asFlow
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.dolphinemu.dolphinemu.activities.EmulationActivity
 import org.dolphinemu.dolphinemu.features.netplay.ui.NetplaySetupActivity
 import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
@@ -67,6 +68,9 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
                     onSettingsClick = { SettingsActivity.launch(this, MenuTag.SETTINGS) },
                     onNetplayClick = { NetplaySetupActivity.launch(this) },
                     onAddGamesClick = gameFolderPicker::launch,
+                    onGameClick = { game ->
+                        EmulationActivity.launch(this, GameFileCacheManager.findSecondDiscAndGetPaths(game), false)
+                    },
                 )
             }
         }
