@@ -9,6 +9,7 @@
         <item name="colorOnSecondary">@color/m3_sys_color_dynamic_dark_on_secondary</item>
         <item name="colorSecondaryContainer">@color/m3_sys_color_dynamic_dark_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/m3_sys_color_dynamic_dark_on_secondary_container</item>
+        <item name="colorSecondaryFixedDim">@color/m3_sys_color_dynamic_secondary_fixed_dim</item>
         <item name="colorTertiary">@color/m3_sys_color_dynamic_dark_tertiary</item>
         <item name="colorOnTertiary">@color/m3_sys_color_dynamic_dark_on_tertiary</item>
         <item name="colorTertiaryContainer">@color/m3_sys_color_dynamic_dark_tertiary_container</item>
@@ -19,6 +20,14 @@
         <item name="colorOnSurface">@color/m3_sys_color_dynamic_dark_on_surface</item>
         <item name="colorSurfaceVariant">@color/m3_sys_color_dynamic_dark_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/m3_sys_color_dynamic_dark_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/m3_sys_color_dynamic_dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_sys_color_dynamic_dark_surface_container_high</item>
+        <item name="colorSurfaceContainerLowest">@color/m3_sys_color_dynamic_dark_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/m3_sys_color_dynamic_dark_surface_container_low</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_sys_color_dynamic_dark_surface_container_highest</item>
+        <item name="colorSurfaceBright">@color/m3_sys_color_dynamic_dark_surface_bright</item>
+        <item name="colorSurfaceDim">@color/m3_sys_color_dynamic_dark_surface_dim</item>
+        <item name="colorOutlineVariant">@color/m3_sys_color_dynamic_dark_outline_variant</item>
         <item name="colorOutline">@color/m3_sys_color_dynamic_dark_outline</item>
         <item name="colorOnSurfaceInverse">@color/m3_sys_color_dynamic_dark_on_surface_variant</item>
         <item name="colorSurfaceInverse">@color/m3_sys_color_dynamic_dark_surface_variant</item>
