@@ -230,7 +230,7 @@ void HotkeyScheduler::CheckGameListController()
 
   if (!connected)
   {
-    // Ignore what is held on the next poll, so a button held as a game exits does nothing.
+    // Suppress inputs held when polling resumes until they change.
     m_game_list_synced = false;
     return;
   }
