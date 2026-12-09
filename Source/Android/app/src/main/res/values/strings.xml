@@ -1080,4 +1080,6 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="view_options_games">Games</string>
     <string name="view_options_titles">Titles</string>
     <string name="view_options_titles_description">Display the title under each game</string>
+    <string name="view_options_download_covers">Download game covers</string>
+    <string name="view_options_download_covers_description">Game covers are downloaded from GameTDB.com</string>
 </resources>

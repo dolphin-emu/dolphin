@@ -37,6 +37,7 @@ fun ViewOptionsScreen(
     ViewOptionsScreen(
         options = options,
         onShowTitlesChange = viewOptionsStore::setShowTitles,
+        onDownloadCoversChange = viewOptionsStore::setDownloadCovers,
         onBack = onBack,
     )
 }
@@ -45,6 +46,7 @@ fun ViewOptionsScreen(
 private fun ViewOptionsScreen(
     options: ViewOptions,
     onShowTitlesChange: (Boolean) -> Unit,
+    onDownloadCoversChange: (Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
     DolphinScaffold(
@@ -70,6 +72,12 @@ private fun ViewOptionsScreen(
                 description = stringResource(R.string.view_options_titles_description),
                 checked = options.showTitles,
                 onCheckedChange = onShowTitlesChange,
+            )
+            SwitchRow(
+                title = stringResource(R.string.view_options_download_covers),
+                description = stringResource(R.string.view_options_download_covers_description),
+                checked = options.downloadCovers,
+                onCheckedChange = onDownloadCoversChange,
             )
         }
     }
