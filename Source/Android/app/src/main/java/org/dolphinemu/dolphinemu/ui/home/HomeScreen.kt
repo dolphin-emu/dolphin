@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -102,6 +103,7 @@ fun HomeScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onGamePropertyClick: (GameFile, GameProperty) -> Unit,
     onWiiSystemActionClick: (WiiSystemAction) -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
@@ -117,6 +119,7 @@ fun HomeScreen(
         onNetplayClick = onNetplayClick,
         onAddGamesClick = onAddGamesClick,
         onGameClick = onGameClick,
+        onGamePropertyClick = onGamePropertyClick,
         onWiiSystemActionClick = onWiiSystemActionClick,
     )
 }
@@ -131,6 +134,7 @@ private fun HomeScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onGamePropertyClick: (GameFile, GameProperty) -> Unit,
     onWiiSystemActionClick: (WiiSystemAction) -> Unit,
 ) {
     val navigationDimensions = when (viewOptions.navigationSize) {
@@ -163,6 +167,34 @@ private fun HomeScreen(
             onActionClick = { action ->
                 showWiiSystem = false
                 onWiiSystemActionClick(action)
+            },
+        )
+    }
+
+    var clearGameSettingsDialogGamePath by rememberSaveable { mutableStateOf<String?>(null) }
+    clearGameSettingsDialogGamePath?.let { path ->
+        ClearGameSettingsDialog(
+            onDismissRequest = { clearGameSettingsDialogGamePath = null },
+            onConfirm = {
+                clearGameSettingsDialogGamePath = null
+                onGamePropertyClick(GameFileCacheManager.addOrGet(path), GameProperty.ClearGameSettings)
+            },
+        )
+    }
+
+    var gamePropertiesSheetGamePath by rememberSaveable { mutableStateOf<String?>(null) }
+    gamePropertiesSheetGamePath?.let { path ->
+        val gameFile = GameFileCacheManager.addOrGet(path)
+        GamePropertiesSheet(
+            gameFile = gameFile,
+            onDismissRequest = { gamePropertiesSheetGamePath = null },
+            onPropertyClick = { property ->
+                gamePropertiesSheetGamePath = null
+                if (property == GameProperty.ClearGameSettings) {
+                    clearGameSettingsDialogGamePath = path
+                } else {
+                    onGamePropertyClick(gameFile, property)
+                }
             },
         )
     }
@@ -241,6 +273,7 @@ private fun HomeScreen(
                             gameFile = gameFile,
                             showTitle = viewOptions.showTitles,
                             onClick = { onGameClick(gameFile) },
+                            onLongClick = { gamePropertiesSheetGamePath = gameFile.getPath() },
                         )
                     }
                 }
@@ -621,6 +654,7 @@ private fun GameItem(
     gameFile: GameFile,
     showTitle: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
     val title = gameFile.getTitle(GameFileCacheManager.getTitleDatabase())
     var coverMissing by remember { mutableStateOf(false) }
@@ -628,7 +662,10 @@ private fun GameItem(
 
     Column(
         modifier = Modifier
-            .clickable(onClick = onClick)
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
             .padding(HomeScreenStyle.current.coverPadding)
     ) {
         Box(contentAlignment = Alignment.Center) {

@@ -19,6 +19,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
 import org.dolphinemu.dolphinemu.model.GameFile
+import org.dolphinemu.dolphinemu.ui.home.GameProperty
 import org.dolphinemu.dolphinemu.ui.home.HomeScreen
 import org.dolphinemu.dolphinemu.ui.home.ViewOptionsScreen
 import org.dolphinemu.dolphinemu.ui.home.WiiSystemAction
@@ -36,6 +37,7 @@ fun MainScreen(
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
     onGameClick: (GameFile) -> Unit,
+    onGamePropertyClick: (GameFile, GameProperty) -> Unit,
     onWiiSystemActionClick: (WiiSystemAction) -> Unit,
 ) {
     val backStack = rememberNavBackStack(Home)
@@ -60,6 +62,7 @@ fun MainScreen(
                     onNetplayClick = onNetplayClick,
                     onAddGamesClick = onAddGamesClick,
                     onGameClick = onGameClick,
+                    onGamePropertyClick = onGamePropertyClick,
                     onWiiSystemActionClick = onWiiSystemActionClick,
                 )
             }
