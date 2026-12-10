@@ -5,6 +5,7 @@
 
 #include <chrono>
 #include <cstddef>
+#include <filesystem>
 #include <mutex>
 
 #include <curl/curl.h>
@@ -15,6 +16,57 @@
 
 namespace Common
 {
+namespace
+{
+void ConfigureCAPath(CURL* curl)
+{
+  // Windows and macOS have a built-in CA.
+  // BSDs should be properly determined at build time.
+#if defined(__linux__)
+  static const char* const ca_bundle = [&] -> const char* {
+    std::error_code ec;
+
+    char* ca_info{};
+    curl_easy_getinfo(curl, CURLINFO_CAINFO, &ca_info);
+    if (ca_info && std::filesystem::is_regular_file(ca_info, ec))
+      return nullptr;  // Build time determined bundle appears valid.
+
+    char* ca_path{};
+    curl_easy_getinfo(curl, CURLINFO_CAPATH, &ca_path);
+    if (ca_path && std::filesystem::is_directory(ca_path, ec))
+      return nullptr;  // Build time determined path appears valid.
+
+    // This list comes from Curl's CMakeLists.txt
+    // Curl searches it at build time.
+    // We search it at run time to handle AppImage builds running on different distros.
+    static constexpr std::array ca_bundle_paths{
+        "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem",
+        "/etc/ssl/certs/ca-certificates.crt",
+        "/etc/pki/tls/certs/ca-bundle.crt",
+        "/usr/share/ssl/certs/ca-bundle.crt",
+        "/usr/local/share/certs/ca-root-nss.crt",
+        "/etc/ssl/cert.pem",
+    };
+
+    for (const char* const path : ca_bundle_paths)
+    {
+      if (std::filesystem::is_regular_file(path, ec))
+      {
+        NOTICE_LOG_FMT(COMMON, "Found CA bundle: {}", path);
+        return path;
+      }
+    }
+
+    ERROR_LOG_FMT(COMMON, "Could not find CA bundle.");
+    return nullptr;
+  }();
+
+  if (ca_bundle != nullptr)
+    curl_easy_setopt(curl, CURLOPT_CAINFO, ca_bundle);
+#endif
+}
+}  // namespace
+
 class HttpRequest::Impl final
 {
 public:
@@ -125,6 +177,8 @@ HttpRequest::Impl::Impl(std::chrono::milliseconds timeout_ms, ProgressCallback c
   m_curl.reset(curl_easy_init());
   if (!m_curl)
     return;
+
+  ConfigureCAPath(m_curl.get());
 
   curl_easy_setopt(m_curl.get(), CURLOPT_NOPROGRESS, m_callback == nullptr);
 
