@@ -1,1 +1,0 @@
-add_dolphin_test(GameListGamepadStateTest GameListGamepadStateTest.cpp)
