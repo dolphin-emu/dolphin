@@ -462,8 +462,8 @@ void MMU::WriteToHardware(u32 em_address, const u32 data, const u32 size)
     const u32 end_addr = Common::AlignUp(effective_address + size, 8);
     for (u32 addr = start_addr; addr != end_addr; addr += 8)
     {
-      WriteToHardware<flag>(addr, rotated_data, 4);
-      WriteToHardware<flag>(addr + 4, rotated_data, 4);
+      WriteToHardware<flag, never_translate>(addr, rotated_data, 4);
+      WriteToHardware<flag, never_translate>(addr + 4, rotated_data, 4);
     }
 
     return;
