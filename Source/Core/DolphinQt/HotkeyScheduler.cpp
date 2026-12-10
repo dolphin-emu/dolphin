@@ -228,39 +228,13 @@ void HotkeyScheduler::CheckGameListController()
     }
   }
 
-  if (!connected)
-  {
-    // Suppress inputs held when polling resumes until they change.
-    m_game_list_synced = false;
-    return;
-  }
-
-  // Not a tick count: SleepCurrentThread(5) can take ~16 ms on Windows.
-  constexpr auto REPEAT_DELAY = std::chrono::milliseconds(300);
-  constexpr auto REPEAT_INTERVAL = std::chrono::milliseconds(150);
   const auto now = std::chrono::steady_clock::now();
-  if (!m_game_list_synced)
-  {
-    m_game_list_repeat_time = std::chrono::steady_clock::time_point::max();
-  }
-  else
-  {
-    if (a && !m_game_list_a)
-      emit GameListKey(Qt::Key_Return);
-    if (direction != 0 && direction != m_game_list_direction)
-    {
-      emit GameListKey(direction);
-      m_game_list_repeat_time = now + REPEAT_DELAY;
-    }
-    else if (direction != 0 && now >= m_game_list_repeat_time)
-    {
-      emit GameListKey(direction);
-      m_game_list_repeat_time = now + REPEAT_INTERVAL;
-    }
-  }
-  m_game_list_synced = true;
-  m_game_list_direction = direction;
-  m_game_list_a = a;
+  const auto actions = m_gamepad_state.Update(
+      connected ? std::optional(GameListGamepadState::Input{direction, a}) : std::nullopt, now);
+  if (actions.activate)
+    emit GameListGamepadKey(Qt::Key_Return);
+  if (actions.direction)
+    emit GameListGamepadKey(*actions.direction);
 }
 
 void HotkeyScheduler::Run()

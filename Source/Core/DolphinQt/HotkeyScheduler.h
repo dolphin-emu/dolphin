@@ -10,6 +10,7 @@
 
 #include "Common/CommonTypes.h"
 #include "Common/Flag.h"
+#include "DolphinQt/GameListGamepadState.h"
 #include "InputCommon/InputProfile.h"
 
 class HotkeyScheduler : public QObject
@@ -72,8 +73,7 @@ signals:
   void SkylandersPortalHotkey();
   void InfinityBaseHotkey();
 
-  // An arrow key or Qt::Key_Return from a controller while no game is running.
-  void GameListKey(int key);
+  void GameListGamepadKey(int key);
 
 private:
   void Run();
@@ -84,11 +84,7 @@ private:
   Common::Flag m_stop_requested;
   std::thread m_thread;
 
-  // The last game list poll. Only the hotkey thread uses these.
-  bool m_game_list_synced = false;
-  int m_game_list_direction = 0;
-  bool m_game_list_a = false;
-  std::chrono::steady_clock::time_point m_game_list_repeat_time;
+  GameListGamepadState m_gamepad_state;
 
   InputProfile::ProfileCycler m_profile_cycler;
 };
