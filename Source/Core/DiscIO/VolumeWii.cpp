@@ -614,13 +614,13 @@ bool VolumeWii::EncryptGroup(
 
   std::vector<std::future<void>> encryption_futures(threads);
 
-  auto aes_context = Common::AES::CreateContextEncrypt(key.data());
-
   for (size_t i = 0; i < threads; ++i)
   {
     encryption_futures[i] = std::async(
         std::launch::async,
-        [&unencrypted_data, &unencrypted_hashes, &aes_context, &out](size_t start, size_t end) {
+        [&unencrypted_data, &unencrypted_hashes, &key, &out](size_t start, size_t end) {
+          // AES contexts must not be shared between threads.
+          const auto aes_context = Common::AES::CreateContextEncrypt(key.data());
           for (size_t j = start; j < end; ++j)
           {
             u8* out_ptr = out->data() + j * BLOCK_TOTAL_SIZE;
