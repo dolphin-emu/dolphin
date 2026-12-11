@@ -29,6 +29,7 @@ Cursor::Cursor(std::string name_, std::string ui_name_)
   AddInput(Translatability::Translate, _trans("Hide"));
   AddInput(Translatability::Translate, _trans("Recenter"));
 
+  // i18n: A button that's mapped to this will enable Relative Input while held.
   AddInput(Translatability::Translate, _trans("Relative Input Hold"));
 
   // Default values chosen to reach screen edges in most games including the Wii Menu.
@@ -58,6 +59,11 @@ Cursor::Cursor(std::string name_, std::string ui_name_)
               _trans("Total rotation about the pitch axis.")},
              20, 0, 360);
 
+  // i18n: This is a setting for the Wii Remote's Point action. If relative input is off, the input
+  // is directly mapped to the pointer's position. For example, if the input is a stick, holding the
+  // pointer still in the top-right of the screen requires holding the stick in its top-right
+  // position. If relative input is instead on, having the stick centered holds the pointer still,
+  // and pushing the stick in a direction makes the cursor gradually move in that direction.
   AddSetting(&m_relative_setting, {_trans("Relative Input")}, false);
   AddSetting(&m_autohide_setting, {_trans("Auto-Hide")}, false);
 }
