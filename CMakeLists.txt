@@ -728,7 +728,8 @@ if(USE_DISCORD_PRESENCE)
 endif()
 
 if(USE_MGBA)
-  dolphin_find_optional_system_library(LIBMGBA Externals/mGBA 0.11)
+  # mGBA releases are outdated and API incompatible. We require a recent HEAD version.
+  dolphin_add_bundled_library(LIBMGBA Externals/mGBA)
 endif()
 
 find_package(SYSTEMD)
