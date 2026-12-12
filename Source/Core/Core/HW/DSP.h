@@ -105,8 +105,7 @@ public:
 private:
   void GenerateDSPInterrupt(u64 DSPIntType, s64 cyclesLate);
   static void GlobalGenerateDSPInterrupt(Core::System& system, u64 DSPIntType, s64 cyclesLate);
-  void CompleteARAM(u64 userdata, s64 cyclesLate);
-  static void GlobalCompleteARAM(Core::System& system, u64 userdata, s64 cyclesLate);
+  void ContinueARAM(Core::System& system, u64 userdata, s64 cyclesLate);
   void UpdateInterrupts();
   void Do_ARAM_DMA();
 
@@ -163,7 +162,8 @@ private:
     u16 Hex = 0;
     struct
     {
-      u16 size : 6;
+      u16 base_size : 3;
+      u16 expansion_size : 3;
       u16 unk : 1;
       u16 : 9;
     };
@@ -186,7 +186,7 @@ private:
   bool m_is_lle = false;
 
   CoreTiming::EventType* m_event_type_generate_dsp_interrupt = nullptr;
-  CoreTiming::EventType* m_event_type_complete_aram = nullptr;
+  CoreTiming::EventType* m_event_type_continue_aram = nullptr;
 
   Core::System& m_system;
 };
