@@ -490,7 +490,12 @@ bool MovieManager::BeginRecordingInput(const ControllerTypeArray& controllers,
     if (File::Exists(save_path))
       File::Delete(save_path);
 
-    State::SaveAs(m_system, save_path);
+    {
+      Core::CPUThreadGuard state_save{m_system};
+      State::SaveAs(m_system, save_path);
+    }
+
+    // State saving tests this value which is why the above State::SaveAs needs to be blocking.
     m_recording_from_save_state = true;
 
     std::thread md5thread(&MovieManager::GetMD5, this);
