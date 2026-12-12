@@ -964,14 +964,14 @@ void LoadLastSaved(Core::System& system, int i)
     s_compress_and_dump_thread.WaitForCompletion();
 
     std::vector<SlotWithTimestamp> used_slots = GetUsedSlotsWithTimestamp();
-    if (static_cast<std::size_t>(i) > used_slots.size())
+    if (i < 1 || static_cast<std::size_t>(i) > used_slots.size())
     {
       Core::DisplayMessage("State doesn't exist", 2000);
       return;
     }
 
     std::ranges::stable_sort(used_slots, std::ranges::greater{}, &SlotWithTimestamp::timestamp);
-    LoadAsFromCore(system, MakeStateFilename(used_slots[i].slot));
+    LoadAsFromCore(system, MakeStateFilename(used_slots[i - 1].slot));
   });
 }
 
