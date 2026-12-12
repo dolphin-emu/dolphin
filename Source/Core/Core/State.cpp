@@ -428,7 +428,6 @@ static void CompressAndDumpState(Core::System& system, const CompressAndDumpStat
 
   const std::string last_state_filename = File::GetUserPath(D_STATESAVES_IDX) + "lastState.sav";
   const std::string last_state_dtmname = last_state_filename + ".dtm";
-  const std::string dtmname = filename + ".dtm";
 
   // Backup existing state (overwriting an existing backup, if any).
   if (File::Exists(filename))
@@ -442,18 +441,7 @@ static void CompressAndDumpState(Core::System& system, const CompressAndDumpStat
     {
       Core::DisplayMessage("Failed to move previous state to state undo backup", 1000);
     }
-    else if (File::Exists(dtmname))
-    {
-      if (!File::Rename(dtmname, last_state_dtmname))
-        Core::DisplayMessage("Failed to move previous state's dtm to state undo backup", 1000);
-    }
   }
-
-  auto& movie = system.GetMovie();
-  if ((movie.IsMovieActive()) && !movie.IsJustStartingRecordingInputFromSaveState())
-    movie.SaveRecording(dtmname);
-  else if (!movie.IsMovieActive())
-    File::Delete(dtmname);
 
   // Move written state to final location.
   // TODO: This should also be atomic. This is possible on all systems, but needs a special
@@ -482,6 +470,21 @@ static void SaveAsFromCore(Core::System& system, std::string filename)
 
   if (const auto actual_size = SaveToBuffer(system, buffer))
   {
+    const std::string dtmname = filename + ".dtm";
+    if (File::Exists(dtmname))
+    {
+      const std::string last_state_dtmname =
+          File::GetUserPath(D_STATESAVES_IDX) + "lastState.sav.dtm";
+      if (!File::Rename(dtmname, last_state_dtmname))
+        Core::DisplayMessage("Failed to move previous state's dtm to state undo backup", 1000);
+    }
+
+    auto& movie = system.GetMovie();
+    if ((movie.IsMovieActive()) && !movie.IsJustStartingRecordingInputFromSaveState())
+      movie.SaveRecording(dtmname);
+    else if (!movie.IsMovieActive())
+      File::Delete(dtmname);
+
     // Adjust the oversized buffer down to the actual size.
     buffer.assign(buffer.extract().first, actual_size);
 
