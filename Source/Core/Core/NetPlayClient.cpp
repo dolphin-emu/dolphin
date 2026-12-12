@@ -70,11 +70,14 @@
 
 #include "InputCommon/GCAdapter.h"
 #include "UICommon/GameFile.h"
+#include "UICommon/UICommon.h"
 #include "VideoCommon/OnScreenDisplay.h"
 
 namespace NetPlay
 {
 using namespace WiimoteCommon;
+
+static constexpr u64 MAX_CHUNKED_DATA_RECEIVE_SIZE = 1u << 30;  // 1 GiB
 
 static std::mutex crit_netplay_client;
 static NetPlayClient* netplay_client = nullptr;
@@ -540,6 +543,14 @@ void NetPlayClient::OnChunkedDataStart(NetPacket& packet)
   packet >> title;
   u64 data_size{};
   packet >> data_size;
+
+  if (data_size > MAX_CHUNKED_DATA_RECEIVE_SIZE)
+  {
+    PanicAlertFmtT("Chunked data is too large to receive.\n{0} is larger than maximum: {1}",
+                   UICommon::FormatSize(data_size),
+                   UICommon::FormatSize(MAX_CHUNKED_DATA_RECEIVE_SIZE));
+    return;
+  }
 
   INFO_LOG_FMT(NETPLAY, "Starting data chunk {}.", cid);
 
