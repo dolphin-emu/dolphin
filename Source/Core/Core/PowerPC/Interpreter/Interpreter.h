@@ -6,6 +6,7 @@
 #include <array>
 
 #include "Common/CommonTypes.h"
+#include "Common/TypeUtils.h"
 #include "Core/PowerPC/CPUCoreBase.h"
 #include "Core/PowerPC/Gekko.h"
 
@@ -319,6 +320,35 @@ private:
                                            double a, double b);
 
   static void Helper_StoreString(Interpreter& interpreter, const u32 EA, u32 n, u32 r);
+
+  // Addressing modes of the load and store instructions.
+  enum class AddressMode
+  {
+    D,   // rA|0 + d
+    U,   // rA + d, with update
+    X,   // rA|0 + rB
+    UX,  // rA + rB, with update
+  };
+
+  template <AddressMode mode>
+  static u32 Helper_Get_EA(const PowerPC::PowerPCState& ppc_state, UGeckoInstruction inst);
+  template <typename T, AddressMode mode, bool word_aligned, typename F>
+  static void Helper_Load(Interpreter& interpreter, UGeckoInstruction inst, F set_result);
+  template <typename T, AddressMode mode, bool word_aligned>
+  static void Helper_Store(Interpreter& interpreter, UGeckoInstruction inst,
+                           Common::MakeAtLeastU32<T> value);
+  template <typename T, AddressMode mode>
+  static void Helper_LoadGPR(Interpreter& interpreter, UGeckoInstruction inst);
+  template <typename T, AddressMode mode>
+  static void Helper_StoreGPR(Interpreter& interpreter, UGeckoInstruction inst);
+  template <AddressMode mode>
+  static void Helper_LoadSingle(Interpreter& interpreter, UGeckoInstruction inst);
+  template <AddressMode mode>
+  static void Helper_LoadDouble(Interpreter& interpreter, UGeckoInstruction inst);
+  template <AddressMode mode>
+  static void Helper_StoreSingle(Interpreter& interpreter, UGeckoInstruction inst);
+  template <AddressMode mode>
+  static void Helper_StoreDouble(Interpreter& interpreter, UGeckoInstruction inst);
 
   void UpdatePC();
   bool IsInvalidPairedSingleExecution(UGeckoInstruction inst);
