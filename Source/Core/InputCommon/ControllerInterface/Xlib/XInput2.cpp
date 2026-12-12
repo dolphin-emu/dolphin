@@ -239,6 +239,8 @@ KeyboardMouse::KeyboardMouse(Window window, int opcode, int pointer, int keyboar
   for (int i = 0; i < 32; i++)
     AddInput(new Button(i, &m_state.buttons));
 
+  AddCombinedInput("Mouse Side Button", {"Click 8", "Click 9"});
+
   // Mouse Cursor, X-/+ and Y-/+
   for (int i = 0; i != 4; ++i)
     AddInput(new Cursor(!!(i & 2), !!(i & 1), (i & 2) ? &m_state.cursor.y : &m_state.cursor.x));
