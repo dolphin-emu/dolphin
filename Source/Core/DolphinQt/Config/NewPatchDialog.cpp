@@ -130,10 +130,16 @@ QGroupBox* NewPatchDialog::CreateEntry(const PatchEngine::PatchEntry& entry)
   auto* byte = new QRadioButton(tr("8-bit"));
   auto* word = new QRadioButton(tr("16-bit"));
   auto* dword = new QRadioButton(tr("32-bit"));
+  auto* display_aspect = new QRadioButton(tr("Display Aspect Ratio"));
+  display_aspect->setToolTip(
+      tr("Writes the aspect ratio of the area the game is drawn into as a 32-bit float, so the "
+         "patch can adapt to the window shape.\n\nDuring NetPlay and input recordings, Value is "
+         "written instead."));
 
   type_layout->addWidget(byte);
   type_layout->addWidget(word);
   type_layout->addWidget(dword);
+  type_layout->addWidget(display_aspect);
   type->setLayout(type_layout);
 
   auto* address = new QLineEdit;
@@ -200,9 +206,15 @@ QGroupBox* NewPatchDialog::CreateEntry(const PatchEngine::PatchEntry& entry)
       new_entry->entry.type = PatchEngine::PatchType::Patch32Bit;
   });
 
+  connect(display_aspect, &QRadioButton::toggled, [new_entry](bool checked) {
+    if (checked)
+      new_entry->entry.type = PatchEngine::PatchType::DisplayAspectRatio;
+  });
+
   byte->setChecked(entry.type == PatchEngine::PatchType::Patch8Bit);
   word->setChecked(entry.type == PatchEngine::PatchType::Patch16Bit);
   dword->setChecked(entry.type == PatchEngine::PatchType::Patch32Bit);
+  display_aspect->setChecked(entry.type == PatchEngine::PatchType::DisplayAspectRatio);
 
   connect(conditional, &QCheckBox::toggled, [new_entry, comparand_label, comparand](bool checked) {
     new_entry->entry.conditional = checked;

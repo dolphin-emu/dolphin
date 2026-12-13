@@ -26,6 +26,9 @@ enum class PatchType
   Patch8Bit,
   Patch16Bit,
   Patch32Bit,
+  // Writes the host's draw aspect ratio (width / height) as a 32-bit float. The entry's value is
+  // written instead when the emulation must not depend on the host (NetPlay, input recordings).
+  DisplayAspectRatio,
 };
 
 struct PatchEntry
@@ -78,6 +81,7 @@ inline int GetPatchTypeCharLength(PatchType type)
     break;
 
   case PatchType::Patch32Bit:
+  case PatchType::DisplayAspectRatio:
     size = 8;
     break;
   }

@@ -9,6 +9,8 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
+#include <cmath>
 #include <iterator>
 #include <mutex>
 #include <optional>
@@ -32,17 +34,21 @@
 #include "Core/Debugger/PPCDebugInterface.h"
 #include "Core/GeckoCode.h"
 #include "Core/GeckoCodeConfig.h"
+#include "Core/Movie.h"
+#include "Core/NetPlayProto.h"
 #include "Core/PowerPC/MMU.h"
 #include "Core/PowerPC/PowerPC.h"
 #include "Core/System.h"
 #include "VideoCommon/OnScreenDisplay.h"
+#include "VideoCommon/Present.h"
 
 namespace PatchEngine
 {
-constexpr std::array<const char*, 3> s_patch_type_strings{{
+constexpr std::array<const char*, 4> s_patch_type_strings{{
     "byte",
     "word",
     "dword",
+    "display_aspect",
 }};
 
 static std::vector<Patch> s_on_frame;
@@ -215,6 +221,20 @@ void LoadPatches()
     OSD::AddMessage(fmt::format("{} cheat(s) enabled", enabled_cheat_count), OSD::Duration::NORMAL);
 }
 
+// Returns the host's draw aspect ratio as float bits, or fallback if it isn't known yet or the
+// emulation must not depend on the host (NetPlay, input recordings).
+static u32 GetDisplayAspectRatioBits(Core::System& system, u32 fallback)
+{
+  if (NetPlay::IsNetPlayRunning() || system.GetMovie().IsMovieActive() || !g_presenter)
+    return fallback;
+
+  const float aspect_ratio = g_presenter->GetDrawAspectRatio();
+  if (!std::isfinite(aspect_ratio) || aspect_ratio <= 0.0f)
+    return fallback;
+
+  return std::bit_cast<u32>(aspect_ratio);
+}
+
 static void ApplyPatches(const Core::CPUThreadGuard& guard, const std::vector<Patch>& patches)
 {
   for (const Patch& patch : patches)
@@ -245,6 +265,10 @@ static void ApplyPatches(const Core::CPUThreadGuard& guard, const std::vector<Pa
         case PatchType::Patch32Bit:
           if (!entry.conditional || PowerPC::MMU::HostRead<u32>(guard, addr) == comparand)
             ApplyMemoryPatch<u32>(guard, value, addr);
+          break;
+        case PatchType::DisplayAspectRatio:
+          if (!entry.conditional || PowerPC::MMU::HostRead<u32>(guard, addr) == comparand)
+            ApplyMemoryPatch<u32>(guard, GetDisplayAspectRatioBits(guard.GetSystem(), value), addr);
           break;
         default:
           // unknown patchtype

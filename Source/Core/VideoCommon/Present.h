@@ -12,6 +12,7 @@
 #include "VideoCommon/VideoCommon.h"
 
 #include <array>
+#include <atomic>
 #include <memory>
 #include <mutex>
 #include <tuple>
@@ -72,6 +73,10 @@ public:
 
   // Returns the target aspect ratio the XFB output should be drawn with.
   float CalculateDrawAspectRatio(bool allow_stretch = true) const;
+
+  // Returns the draw aspect ratio as of the last UpdateDrawRectangle call (0 before the first one).
+  // Safe to call from any thread.
+  float GetDrawAspectRatio() const { return m_draw_aspect_ratio.load(std::memory_order_relaxed); }
 
   // Crops the target rectangle to the framebuffer dimensions, reducing the size of the source
   // rectangle if it is greater. Works even if the source and target rectangles don't have a
@@ -148,6 +153,9 @@ private:
   // Width and height correspond to the final output resolution.
   // Offsets imply black borders (if the window aspect ratio doesn't match the game's one).
   MathUtil::Rectangle<int> m_target_rectangle = {};
+
+  // Read from the CPU thread by the patch engine.
+  std::atomic<float> m_draw_aspect_ratio = 0.0f;
 
   u32 m_auto_resolution_scale = 1;
 

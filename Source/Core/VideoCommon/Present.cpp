@@ -708,6 +708,7 @@ std::tuple<float, float> Presenter::ApplyStandardAspectCrop(float width, float h
 void Presenter::UpdateDrawRectangle()
 {
   const float draw_aspect_ratio = CalculateDrawAspectRatio();
+  m_draw_aspect_ratio.store(draw_aspect_ratio, std::memory_order_relaxed);
 
   // Update aspect ratio hack values
   // Won't take effect until next frame
