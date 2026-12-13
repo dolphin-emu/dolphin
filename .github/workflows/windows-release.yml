@@ -1,0 +1,61 @@
+name: Windows release
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - run: cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DENABLE_TESTS=OFF -DENABLE_AUTOUPDATE=OFF
+      - run: cmake --build build --config Release --target dolphin-emu --parallel 3
+      - name: Package the Windows distribution
+        working-directory: build/Binaries
+        run: |
+          7z a -tzip "$env:RUNNER_TEMP/Dolphin-Windows-x64.zip" .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          7z t "$env:RUNNER_TEMP/Dolphin-Windows-x64.zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Expand-Archive "$env:RUNNER_TEMP/Dolphin-Windows-x64.zip" "$env:RUNNER_TEMP/check"
+          foreach ($item in 'Dolphin.exe','Sys/GameSettings','Qt6Core.dll') {
+            if (!(Test-Path "$env:RUNNER_TEMP/check/$item")) { throw "Missing $item" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: ${{ runner.temp }}/Dolphin-Windows-x64.zip
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+      - name: Publish the tested archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="build-${GITHUB_SHA}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft \
+              --title "Dolphin Windows x64 · ${GITHUB_SHA:0:12}" --notes "Windows x64 Release build of $GITHUB_SHA."
+          fi
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release upload "$tag" Dolphin-Windows-x64.zip --clobber
+            gh release edit "$tag" --draft=false
+          fi
