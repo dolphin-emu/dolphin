@@ -16,6 +16,7 @@
 #include <memory>
 #include <mutex>
 #include <tuple>
+#include <utility>
 
 class AbstractTexture;
 struct SurfaceInfo;
@@ -74,10 +75,6 @@ public:
   // Returns the target aspect ratio the XFB output should be drawn with.
   float CalculateDrawAspectRatio(bool allow_stretch = true) const;
 
-  // Returns the draw aspect ratio as of the last UpdateDrawRectangle call (0 before the first one).
-  // Safe to call from any thread.
-  float GetDrawAspectRatio() const { return m_draw_aspect_ratio.load(std::memory_order_relaxed); }
-
   // Crops the target rectangle to the framebuffer dimensions, reducing the size of the source
   // rectangle if it is greater. Works even if the source and target rectangles don't have a
   // 1:1 pixel mapping, scaling as appropriate.
@@ -113,6 +110,10 @@ public:
   void DoState(PointerWrap& p);
 
   const MathUtil::Rectangle<int>& GetTargetRectangle() const { return m_target_rectangle; }
+
+  // Returns the size of the target rectangle as of the last UpdateDrawRectangle call (0x0 before
+  // the first one). Safe to call from any thread.
+  std::pair<u32, u32> GetTargetSize() const;
 
 private:
   // Fetches the XFB texture from the texture cache.
@@ -154,8 +155,8 @@ private:
   // Offsets imply black borders (if the window aspect ratio doesn't match the game's one).
   MathUtil::Rectangle<int> m_target_rectangle = {};
 
-  // Read from the CPU thread by the patch engine.
-  std::atomic<float> m_draw_aspect_ratio = 0.0f;
+  // Width in the high 32 bits, height in the low 32 bits. Read from the CPU thread.
+  std::atomic<u64> m_target_size = 0;
 
   u32 m_auto_resolution_scale = 1;
 
