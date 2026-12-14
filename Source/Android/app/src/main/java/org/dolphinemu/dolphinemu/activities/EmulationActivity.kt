@@ -45,6 +45,7 @@ import org.dolphinemu.dolphinemu.features.infinitybase.ui.FigureSlot
 import org.dolphinemu.dolphinemu.features.infinitybase.ui.FigureSlotAdapter
 import org.dolphinemu.dolphinemu.features.input.model.ControllerInterface
 import org.dolphinemu.dolphinemu.features.input.model.DolphinSensorEventListener
+import org.dolphinemu.dolphinemu.features.input.model.GccVirtualPads
 import org.dolphinemu.dolphinemu.features.input.model.Hotkeys
 import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
 import org.dolphinemu.dolphinemu.utils.ContentHandler
@@ -332,8 +333,14 @@ class EmulationActivity : AppCompatActivity(), ThemeProvider {
         super.onPause()
     }
 
+    override fun onStart() {
+        super.onStart()
+        GccVirtualPads.setEmulationVisible(true)
+    }
+
     override fun onStop() {
         super.onStop()
+        GccVirtualPads.setEmulationVisible(false)
         settings.saveSettings()
     }
 

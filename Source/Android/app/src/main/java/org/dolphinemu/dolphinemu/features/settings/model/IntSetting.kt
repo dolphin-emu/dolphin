@@ -214,6 +214,10 @@ enum class IntSetting(
         NativeConfig.setInt(layer, file, section, key, newValue)
     }
 
+    fun delete(layer: Int): Boolean {
+        return NativeConfig.deleteKey(layer, file, section, key)
+    }
+
     companion object {
         private val NOT_RUNTIME_EDITABLE_ARRAY = arrayOf(
             MAIN_CPU_CORE,

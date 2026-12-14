@@ -22,6 +22,7 @@ import org.dolphinemu.dolphinemu.NativeLibrary
 import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.activities.UserDataActivity
 import org.dolphinemu.dolphinemu.features.input.model.ControlGroupEnabledSetting
+import org.dolphinemu.dolphinemu.features.input.model.GccVirtualPads
 import org.dolphinemu.dolphinemu.features.input.model.InputMappingBooleanSetting
 import org.dolphinemu.dolphinemu.features.input.model.InputMappingDoubleSetting
 import org.dolphinemu.dolphinemu.features.input.model.InputMappingIntSetting
@@ -1515,6 +1516,26 @@ class SettingsFragmentPresenter(
                 MenuTag.getGCPadMenuTag(3)
             )
         )
+        val gccVirtualPads = BooleanSetting.MAIN_GCC_VIRTUAL_PADS
+        sl.add(
+            SwitchSetting(
+                context,
+                object : AbstractBooleanSetting by gccVirtualPads {
+                    override fun setBoolean(settings: Settings, newValue: Boolean) {
+                        gccVirtualPads.setBoolean(settings, newValue)
+                        GccVirtualPads.sync()
+                    }
+
+                    override fun delete(settings: Settings): Boolean {
+                        val result = gccVirtualPads.delete(settings)
+                        GccVirtualPads.sync()
+                        return result
+                    }
+                },
+                R.string.gcc_virtual_pads,
+                R.string.gcc_virtual_pads_description
+            )
+        )
     }
 
     private fun addWiimoteSettings(sl: ArrayList<SettingsItem>) {
@@ -2901,7 +2922,9 @@ class SettingsFragmentPresenter(
     }
 
     private fun loadDefaultControllerSettings(controller: EmulatedController) {
-        controller.loadDefaultSettings()
+        if (!GccVirtualPads.loadDefaultSettings(controller)) {
+            controller.loadDefaultSettings()
+        }
         fragmentView.onControllerSettingsChanged()
     }
 

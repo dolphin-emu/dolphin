@@ -4,7 +4,7 @@ package org.dolphinemu.dolphinemu.features.settings.model
 
 import android.text.TextUtils
 import org.dolphinemu.dolphinemu.NativeLibrary
-import org.dolphinemu.dolphinemu.features.input.model.MappingCommon
+import org.dolphinemu.dolphinemu.features.input.model.GccVirtualPads
 import java.io.Closeable
 
 /**
@@ -51,7 +51,7 @@ class Settings : Closeable {
 
     fun saveSettings() {
         if (!isGameSpecific) {
-            MappingCommon.save()
+            GccVirtualPads.save()
 
             NativeConfig.save(NativeConfig.LAYER_BASE)
 

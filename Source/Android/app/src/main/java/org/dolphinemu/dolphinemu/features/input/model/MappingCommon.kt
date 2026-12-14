@@ -9,5 +9,10 @@ object MappingCommon {
         defaultDevice: String
     ): String
 
-    external fun save()
+    /**
+     * Saves the mappings of all emulated controllers.
+     *
+     * @param skippedGcPads For each GameCube port, whether to leave its saved mapping as it is.
+     */
+    external fun save(skippedGcPads: BooleanArray)
 }

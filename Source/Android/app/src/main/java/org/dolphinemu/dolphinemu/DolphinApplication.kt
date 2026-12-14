@@ -6,6 +6,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.hardware.usb.UsbManager
+import org.dolphinemu.dolphinemu.features.input.model.GccVirtualPads
 import org.dolphinemu.dolphinemu.utils.ActivityTracker
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.GCAdapter
@@ -23,6 +24,8 @@ class DolphinApplication : Application() {
         val usbManager = getSystemService(USB_SERVICE) as UsbManager
         GCAdapter.manager = usbManager
         WiimoteAdapter.manager = usbManager
+
+        GccVirtualPads.start()
 
         if (DirectoryInitialization.shouldStart(applicationContext)) {
             DirectoryInitialization.start(applicationContext)

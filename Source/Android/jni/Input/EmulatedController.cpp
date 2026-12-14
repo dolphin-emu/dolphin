@@ -3,10 +3,15 @@
 
 #include <jni.h>
 
+#include <string>
 #include <vector>
 
+#include <fmt/format.h>
+
+#include "Common/Assert.h"
 #include "Common/FileUtil.h"
 #include "Common/IniFile.h"
+#include "Core/ConfigManager.h"
 #include "Core/HW/GCKeyboard.h"
 #include "Core/HW/GCPad.h"
 #include "Core/HW/Wiimote.h"
@@ -89,6 +94,13 @@ Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_ControlGroupCo
 }
 
 JNIEXPORT void JNICALL
+Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedController_updateReferences(
+    JNIEnv* env, jobject obj)
+{
+  EmulatedControllerFromJava(env, obj)->UpdateReferences(g_controller_interface);
+}
+
+JNIEXPORT void JNICALL
 Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedController_updateSingleControlReference(
     JNIEnv* env, jobject obj, jobject control_reference)
 {
@@ -119,6 +131,36 @@ Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedContro
   Common::IniFile::Section section;
 
   controller->LoadConfig(&section);
+  controller->UpdateReferences(g_controller_interface);
+  controller->GetConfig()->GenerateControllerTextures();
+}
+
+JNIEXPORT void JNICALL
+Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedController_loadSavedSettings(
+    JNIEnv* env, jobject obj)
+{
+  // Only GameCube controllers are supported.
+  ControllerEmu::EmulatedController* controller = EmulatedControllerFromJava(env, obj);
+  ASSERT(controller->GetConfig() == Pad::GetConfig());
+
+  Common::IniFile ini;
+  ini.Load(File::GetUserPath(D_CONFIG_IDX) + "GCPadNew.ini");
+
+  if (ini.Exists(controller->GetName()))
+  {
+    // LoadConfig keeps the current device if none was saved
+    controller->SetDefaultDevice("");
+    controller->LoadConfig(ini.GetOrCreateSection(controller->GetName()));
+  }
+  else if (controller == Pad::GetConfig()->GetController(0))
+  {
+    controller->LoadDefaults(g_controller_interface);
+  }
+  else
+  {
+    controller->EmulatedController::LoadDefaults(g_controller_interface);
+  }
+
   controller->UpdateReferences(g_controller_interface);
   controller->GetConfig()->GenerateControllerTextures();
 }
@@ -179,6 +221,30 @@ Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedContro
     JNIEnv* env, jclass, jint controller_index)
 {
   return EmulatedControllerToJava(env, Pad::GetConfig()->GetController(controller_index));
+}
+
+JNIEXPORT jint JNICALL
+Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedController_getGcPadLoadCount(
+    JNIEnv*, jclass)
+{
+  return Pad::GetConfig()->GetLoadCount();
+}
+
+JNIEXPORT jboolean JNICALL
+Java_org_dolphinemu_dolphinemu_features_input_model_controlleremu_EmulatedController_hasGameProfile(
+    JNIEnv* env, jclass, jint controller_index)
+{
+  // This has to match InputConfig::LoadConfig
+  const SConfig& config = SConfig::GetInstance();
+  if (config.GetGameID() == "00000000")
+    return JNI_FALSE;
+
+  Common::IniFile game_ini = config.LoadGameIni();
+  std::string profile;
+  return static_cast<jboolean>(game_ini.GetOrCreateSection("Controls")
+                                   ->Get(fmt::format("PadProfile{}", controller_index + 1),
+                                         &profile) &&
+                               !profile.empty());
 }
 
 JNIEXPORT jobject JNICALL

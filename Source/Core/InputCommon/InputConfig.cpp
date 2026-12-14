@@ -97,6 +97,7 @@ bool InputConfig::LoadConfig()
       // Next profile
       n++;
     }
+    ++m_load_count;
     return true;
   }
   else
@@ -114,6 +115,7 @@ bool InputConfig::LoadConfig()
       m_controllers[i]->EmulatedController::LoadDefaults(g_controller_interface);
       m_controllers[i]->UpdateReferences(g_controller_interface);
     }
+    ++m_load_count;
     return false;
   }
 }

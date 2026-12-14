@@ -44,6 +44,7 @@ jmethodID s_input_device_get_controller_number;
 jmethodID s_input_device_get_motion_ranges;
 jmethodID s_input_device_get_name;
 jmethodID s_input_device_get_sources;
+jmethodID s_input_device_get_vendor_id;
 jmethodID s_input_device_has_keys;
 
 jclass s_motion_range_class;
@@ -445,6 +446,45 @@ std::shared_ptr<ciface::Core::Device> FindDevice(jint device_id)
   return device;
 }
 
+// Gaming Control Center (GCC) merges physical controllers into virtual gamepads named "Virtual-P1",
+// "Virtual-P2" etc., where the number is the player number. Android's controller numbers and the
+// suffix of the name ("Virtual-P1 Touchpad") change when the gamepads are recreated. To let
+// mappings survive this, the virtual gamepads get a name and an ID that don't depend on either.
+constexpr std::string_view GCC_VIRTUAL_PAD_PREFIX = "Virtual-P";
+
+// The firmware of certain handhelds exposes a copy of other gamepads under the same name.
+// These IDs let us tell them apart. (InputConfig doesn't consider ID 0 to be a gamepad.)
+constexpr int GCC_ORIGINAL_ID = 1;
+constexpr int GCC_COPY_ID = 2;
+
+bool IsFirmwareVendor(int vendor_id)
+{
+  constexpr int VENDOR_AYN = 0x2020;
+  constexpr int VENDOR_RETROID = 0x2022;
+  return vendor_id == VENDOR_AYN || vendor_id == VENDOR_RETROID;
+}
+
+bool IsGamepad(int source)
+{
+  return (source & AINPUT_SOURCE_GAMEPAD) == AINPUT_SOURCE_GAMEPAD ||
+         (source & AINPUT_SOURCE_JOYSTICK) == AINPUT_SOURCE_JOYSTICK;
+}
+
+// Returns whether this is the name of a virtual gamepad. If so, removes the suffix, if any.
+bool NormalizeGCCVirtualPadName(std::string* name)
+{
+  const size_t length = GCC_VIRTUAL_PAD_PREFIX.size() + 1;
+  if (!name->starts_with(GCC_VIRTUAL_PAD_PREFIX) || name->size() < length)
+    return false;
+
+  const char player = (*name)[length - 1];
+  if (player < '1' || player > '8' || (name->size() > length && (*name)[length] != ' '))
+    return false;
+
+  name->resize(length);
+  return true;
+}
+
 void RegisterDevicesChangedCallbackIfNeeded(JNIEnv* env, jclass controller_interface_class)
 {
   static bool registered = false;
@@ -630,6 +670,12 @@ public:
     m_name = GetJString(env, j_name);
     env->DeleteLocalRef(j_name);
 
+    if (IsGamepad(m_source) && NormalizeGCCVirtualPadName(&m_name))
+    {
+      const int vendor_id = env->CallIntMethod(input_device, s_input_device_get_vendor_id);
+      m_preferred_id = IsFirmwareVendor(vendor_id) ? GCC_COPY_ID : GCC_ORIGINAL_ID;
+    }
+
     DEBUG_LOG_FMT(CONTROLLERINTERFACE, "Sources for {}: {:08x}", GetQualifiedName(), m_source);
 
     AddKeys(env, input_device);
@@ -657,6 +703,9 @@ public:
 
   std::optional<int> GetPreferredId() const override
   {
+    if (m_preferred_id)
+      return m_preferred_id;
+
     return m_controller_number != 0 ? std::make_optional(m_controller_number) : std::nullopt;
   }
 
@@ -813,6 +862,7 @@ private:
   const int m_source;
   const int m_controller_number;
   const std::optional<jint> m_device_id;
+  std::optional<int> m_preferred_id;
   std::string m_name;
 };
 
@@ -853,6 +903,7 @@ InputBackend::InputBackend(ControllerInterface* controller_interface)
   s_input_device_get_name =
       env->GetMethodID(s_input_device_class, "getName", "()Ljava/lang/String;");
   s_input_device_get_sources = env->GetMethodID(s_input_device_class, "getSources", "()I");
+  s_input_device_get_vendor_id = env->GetMethodID(s_input_device_class, "getVendorId", "()I");
   s_input_device_has_keys = env->GetMethodID(s_input_device_class, "hasKeys", "([I)[Z");
   env->DeleteLocalRef(input_device_class);
 

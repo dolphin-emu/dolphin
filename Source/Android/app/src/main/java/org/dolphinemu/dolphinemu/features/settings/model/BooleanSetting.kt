@@ -270,6 +270,18 @@ enum class BooleanSetting(
         "UseBlackBackgrounds",
         false
     ),
+    MAIN_GCC_VIRTUAL_PADS(
+        Settings.FILE_DOLPHIN,
+        Settings.SECTION_INI_ANDROID,
+        "GccVirtualPads",
+        true
+    ),
+    MAIN_GCC_FAST_FORWARD_ASSIGNED(
+        Settings.FILE_DOLPHIN,
+        Settings.SECTION_INI_ANDROID,
+        "GccFastForwardAssigned",
+        false
+    ),
     MAIN_JOYSTICK_REL_CENTER(
         Settings.FILE_DOLPHIN,
         Settings.SECTION_INI_ANDROID,

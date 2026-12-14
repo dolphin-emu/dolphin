@@ -832,6 +832,8 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="country_unknown">Unknown</string>
 
     <!-- GameCube Gamepad Types -->
+    <string name="gcc_virtual_pads">Gaming Control Center</string>
+    <string name="gcc_virtual_pads_description">Automatically assigns the Virtual-P1 to Virtual-P4 controllers of Gaming Control Center to ports 1 to 4. Your own mappings come back when they are disconnected.</string>
     <string name="gcpad_disabled">None</string>
     <string name="gcpad_emulated">Standard Controller</string>
     <string name="gcpad_keyboard">Keyboard Controller</string>

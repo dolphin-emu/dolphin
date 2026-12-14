@@ -11,6 +11,7 @@
 
 #include <fmt/format.h>
 
+#include "AndroidCommon/AndroidCommon.h"
 #include "AndroidCommon/IDCache.h"
 #include "AudioCommon/AudioCommon.h"
 #include "Common/CommonTypes.h"
@@ -27,7 +28,9 @@
 #include "InputCommon/ControlReference/ControlReference.h"
 #include "InputCommon/ControllerEmu/Control/Control.h"
 #include "InputCommon/ControllerEmu/ControlGroup/ControlGroup.h"
+#include "InputCommon/ControllerEmu/ControllerEmu.h"
 #include "InputCommon/ControllerInterface/ControllerInterface.h"
+#include "InputCommon/InputConfig.h"
 #include "VideoCommon/OnScreenDisplay.h"
 #include "VideoCommon/VideoConfig.h"
 
@@ -134,7 +137,14 @@ void HandleGeneralHotkeys()
 void HandleEmulationSpeedHotkeys()
 {
   if (IsHotkey(HK_TOGGLE_THROTTLE))
-    Core::SetIsThrottlerTempDisabled(!Core::GetIsThrottlerTempDisabled());
+  {
+    const bool unlimited = !Core::GetIsThrottlerTempDisabled();
+    Core::SetIsThrottlerTempDisabled(unlimited);
+    if (unlimited)
+      OSD::AddMessage("Speed Limit: Unlimited");
+    else
+      ShowEmulationSpeedOSD();
+  }
 
   if (IsHotkey(HK_DECREASE_EMULATION_SPEED))
   {
@@ -360,6 +370,32 @@ JNIEXPORT void JNICALL Java_org_dolphinemu_dolphinemu_features_input_model_Hotke
     JNIEnv*, jclass, jboolean enabled)
 {
   HotkeyManagerEmu::Enable(enabled == JNI_TRUE);
+  HotkeyScheduler::RefreshActiveHotkeys();
+}
+
+JNIEXPORT void JNICALL
+Java_org_dolphinemu_dolphinemu_features_input_model_Hotkeys_setDefaultFastForwardControl(
+    JNIEnv* env, jclass, jstring j_expression)
+{
+  InputConfig* const config = HotkeyManagerEmu::GetConfig();
+  auto* const hotkeys = static_cast<HotkeyManager*>(config->GetController(0));
+
+  const int group = hotkeys->FindGroupByID(HK_TOGGLE_THROTTLE);
+  const int index = hotkeys->GetIndexForGroup(group, HK_TOGGLE_THROTTLE);
+  auto& control_ref = HotkeyManagerEmu::GetHotkeyGroup(static_cast<HotkeyGroup>(group))
+                          ->controls[index]
+                          ->control_ref;
+
+  {
+    const auto lock = ControllerEmu::EmulatedController::GetStateLock();
+    if (!control_ref->GetExpression().empty())
+      return;
+
+    control_ref->SetExpression(GetJString(env, j_expression));
+  }
+
+  hotkeys->UpdateReferences(g_controller_interface);
+  config->SaveConfig();
   HotkeyScheduler::RefreshActiveHotkeys();
 }
 }

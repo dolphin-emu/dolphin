@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <memory>
 #include <string>
 #include <utility>
@@ -32,6 +33,9 @@ public:
   bool LoadConfig();
   void SaveConfig();
 
+  // Increases every time LoadConfig has replaced the settings of the controllers.
+  int GetLoadCount() const { return m_load_count.load(); }
+
   template <typename T, typename... Args>
   void CreateController(Args&&... args)
   {
@@ -59,6 +63,7 @@ public:
 
 private:
   Common::EventHook m_hotplug_event_hook;
+  std::atomic<int> m_load_count = 0;
   std::vector<std::unique_ptr<ControllerEmu::EmulatedController>> m_controllers;
   const std::string m_ini_name;
   const std::string m_gui_name;

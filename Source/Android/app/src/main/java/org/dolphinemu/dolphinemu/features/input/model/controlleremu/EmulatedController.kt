@@ -25,15 +25,22 @@ open class ControlGroupContainer constructor(private val pointer: Long) {
  */
 @Keep
 class EmulatedController private constructor(private val pointer: Long) : ControlGroupContainer(pointer) {
+    fun isSameAs(other: EmulatedController): Boolean = pointer == other.pointer
+
     external fun getDefaultDevice(): String
 
     external fun setDefaultDevice(device: String)
+
+    external fun updateReferences()
 
     external fun updateSingleControlReference(controlReference: ControlReference)
 
     external fun loadDefaultSettings()
 
     external fun clearSettings()
+
+    /** Goes back to the mapping saved on disk, or to the default one if there is none. */
+    external fun loadSavedSettings()
 
     external fun loadProfile(path: String)
 
@@ -48,6 +55,14 @@ class EmulatedController private constructor(private val pointer: Long) : Contro
     companion object {
         @JvmStatic
         external fun getGcPad(controllerIndex: Int): EmulatedController
+
+        /** Increases every time the mappings of the GameCube ports are reloaded from disk. */
+        @JvmStatic
+        external fun getGcPadLoadCount(): Int
+
+        /** Whether the current game uses an input profile of its own for this GameCube port. */
+        @JvmStatic
+        external fun hasGameProfile(controllerIndex: Int): Boolean
 
         @JvmStatic
         external fun getGcKeyboard(controllerIndex: Int): EmulatedController
