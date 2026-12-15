@@ -165,7 +165,7 @@ void GeneralPane::CreateBasic()
 
   std::vector<std::pair<QString, float>> speedlimit_choices{};
   speedlimit_choices.emplace_back(tr("Unlimited"), 0.0f);
-  for (int i = 10; i <= 200; i += 10)  // from 10% to 200%
+  for (int i = 10; i <= 400; i += 10)  // from 10% to 400%
   {
     QString str;
     if (i != 100)
