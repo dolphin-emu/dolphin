@@ -3,12 +3,17 @@
 
 #pragma once
 
+#include <type_traits>
+
 #include <QFont>
 #include <QMouseEvent>
+#include <QObject>
 
 #include "Common/Config/Enums.h"
 #include "Common/Config/Layer.h"
 #include "DolphinQt/Settings.h"
+
+class QComboBox;
 
 namespace Config
 {
@@ -53,6 +58,11 @@ protected:
       OnConfigChanged();
       m_updating = false;
     });
+
+    // A QComboBox loaded from a bad config value otherwise shows no text.
+    // This makes the problem more visible.
+    if constexpr (std::is_base_of_v<QComboBox, ConfigControl>)
+      this->setPlaceholderText(QObject::tr("Invalid Selection"));
   }
 
   template <typename T>
