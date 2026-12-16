@@ -30,6 +30,10 @@ enum
   MI_UNKNOWN1 = 0x020,
   MI_PROT_ADDR_LO = 0x022,
   MI_PROT_ADDR_HI = 0x024,
+  MI_LATENCY0 = 0x02a,
+  MI_LATENCY1 = 0x02c,
+  MI_LATENCY2 = 0x02e,
+  MI_LATENCY3 = 0x030,
   MI_TIMER0_HI = 0x032,
   MI_TIMER0_LO = 0x034,
   MI_TIMER1_HI = 0x036,
@@ -103,6 +107,15 @@ void MemoryInterfaceManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
                  MMIO::DirectWrite<u16>(&m_mi_mem.prot_addr.hi));
   mmio->Register(base | MI_PROT_ADDR_HI, MMIO::DirectRead<u16>(&m_mi_mem.prot_addr.lo),
                  MMIO::DirectWrite<u16>(&m_mi_mem.prot_addr.lo));
+
+  // Purpose unknown.
+  // Service Disc complains about "MEM latency regs" if these aren't read/writable.
+  for (u32 i = 0; i < m_mi_mem.latency.size(); ++i)
+  {
+    mmio->Register(base | MI_LATENCY0 + sizeof(u16) * i,
+                   MMIO::DirectRead<u16>(&m_mi_mem.latency[i]),
+                   MMIO::DirectWrite<u16>(&m_mi_mem.latency[i]));
+  }
 
   for (u32 i = 0; i < m_mi_mem.timers.size(); ++i)
   {
