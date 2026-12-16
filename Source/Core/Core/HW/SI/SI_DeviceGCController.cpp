@@ -82,6 +82,29 @@ int CSIDevice_GCController::RunBuffer(u8* buffer, int request_length)
     return sizeof(SOrigin);
   }
 
+  case EBufferCommands::CMD_STATUS_LONG:
+  {
+    // TODO: There's apparently a rumble command here?
+    // const u8 motor = buffer[2] & 0b11;
+
+    // This may not be implemented 100% correctly regarding button combos
+    //  or controller specific behaviors.
+    // Seemingly only the "Service Disc" "Controller Test" uses this.
+    const StatusLong status_long{
+        .button = pad_status.button,
+        .origin_stick_x = pad_status.stickX,
+        .origin_stick_y = pad_status.stickY,
+        .substick_x = pad_status.substickX,
+        .substick_y = pad_status.substickY,
+        .trigger_left = pad_status.triggerLeft,
+        .trigger_right = pad_status.triggerRight,
+        .analog_a = pad_status.analogA,
+        .analog_b = pad_status.analogB,
+    };
+    std::memcpy(buffer, &status_long, sizeof(status_long));
+    return sizeof(StatusLong);
+  }
+
   // Recalibrate (FiRES: i am not 100 percent sure about this)
   case EBufferCommands::CMD_RECALIBRATE:
   {
