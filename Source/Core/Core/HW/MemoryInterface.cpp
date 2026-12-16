@@ -95,7 +95,8 @@ void MemoryInterfaceManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
                  MMIO::DirectWrite<u16>(&m_mi_mem.irq_mask.hex));
 
   mmio->Register(base | MI_IRQFLAG, MMIO::DirectRead<u16>(&m_mi_mem.irq_flag.hex),
-                 MMIO::DirectWrite<u16>(&m_mi_mem.irq_flag.hex));
+                 MMIO::ComplexWrite<u16>(
+                     [this](Core::System&, u32, u16 value) { m_mi_mem.irq_flag.hex &= ~value; }));
 
   mmio->Register(base | MI_UNKNOWN1, MMIO::DirectRead<u16>(&m_mi_mem.unknown1),
                  MMIO::DirectWrite<u16>(&m_mi_mem.unknown1));
