@@ -56,6 +56,11 @@
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="true"
+            android:theme="@style/Theme.Dolphin.Splash.Main" />
+
+        <activity
+            android:name=".ui.main.MainActivity2"
+            android:exported="true"
             android:theme="@style/Theme.Dolphin.Splash.Main">
 
             <!-- This intentfilter marks this Activity as the one that gets launched from Home screen. -->
