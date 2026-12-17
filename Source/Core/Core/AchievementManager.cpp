@@ -1484,7 +1484,7 @@ void AchievementManager::Request(const rc_api_request_t* request,
         }
 
         rc_api_server_response_t server_response;
-        if (http_response.has_value() && http_response->size() > 0)
+        if (http_response.has_value())
         {
           server_response.body = reinterpret_cast<const char*>(http_response->data());
           server_response.body_length = http_response->size();
