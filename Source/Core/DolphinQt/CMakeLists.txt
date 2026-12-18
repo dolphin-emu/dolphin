@@ -282,6 +282,7 @@ add_executable(dolphin-emu
   FIFO/FIFOPlayerWindow.h
   GameCount.cpp
   GameCount.h
+  GameListGamepadState.h
   GameList/GameList.cpp
   GameList/GameList.h
   GameList/GameListModel.cpp
