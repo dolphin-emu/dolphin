@@ -42,6 +42,7 @@
 #include "Core/System.h"
 #include "VideoCommon/CommandProcessor.h"
 #include "VideoCommon/PixelEngine.h"
+#include "VideoCommon/Present.h"
 
 namespace Memory
 {
@@ -62,6 +63,23 @@ MemoryManager::HostPageType MemoryManager::GetHostPageTypeForPageSize(u32 page_s
   return page_size > PowerPC::HW_PAGE_SIZE ? HostPageType::LargePages : HostPageType::SmallPages;
 }
 
+// Dolphin-specific registers (no real hardware here) that let games, mods and homebrew read the
+// size of the area the game is drawn into: width at base, height at base + 4. They read 0 while
+// the size isn't known yet or the emulation must not depend on the host (NetPlay, movies).
+static void RegisterDisplaySizeMMIO(MMIO::Mapping* mmio, u32 base)
+{
+  const auto read = [](bool height) {
+    return MMIO::ComplexRead<u32>([height](Core::System&, u32) -> u32 {
+      if (Core::WantsDeterminism() || !g_presenter)
+        return 0;
+      const auto [width, h] = g_presenter->GetTargetSize();
+      return height ? h : width;
+    });
+  };
+  mmio->Register(base, read(false), MMIO::InvalidWrite<u32>());
+  mmio->Register(base + 4, read(true), MMIO::InvalidWrite<u32>());
+}
+
 void MemoryManager::InitMMIO(Core::System& system)
 {
   m_mmio_mapping = std::make_unique<MMIO::Mapping>();
@@ -76,6 +94,7 @@ void MemoryManager::InitMMIO(Core::System& system)
   system.GetSerialInterface().RegisterMMIO(m_mmio_mapping.get(), 0x0C006400);
   system.GetExpansionInterface().RegisterMMIO(m_mmio_mapping.get(), 0x0C006800);
   system.GetAudioInterface().RegisterMMIO(m_mmio_mapping.get(), 0x0C006C00);
+  RegisterDisplaySizeMMIO(m_mmio_mapping.get(), 0x0C007000);
   if (system.IsWii())
   {
     system.GetWiiIPC().RegisterMMIO(m_mmio_mapping.get(), 0x0D000000);

@@ -12,9 +12,11 @@
 #include "VideoCommon/VideoCommon.h"
 
 #include <array>
+#include <atomic>
 #include <memory>
 #include <mutex>
 #include <tuple>
+#include <utility>
 
 class AbstractTexture;
 struct SurfaceInfo;
@@ -109,6 +111,10 @@ public:
 
   const MathUtil::Rectangle<int>& GetTargetRectangle() const { return m_target_rectangle; }
 
+  // Returns the size of the target rectangle as of the last UpdateDrawRectangle call (0x0 before
+  // the first one). Safe to call from any thread.
+  std::pair<u32, u32> GetTargetSize() const;
+
 private:
   // Fetches the XFB texture from the texture cache.
   // Returns true the contents have changed since last time
@@ -148,6 +154,9 @@ private:
   // Width and height correspond to the final output resolution.
   // Offsets imply black borders (if the window aspect ratio doesn't match the game's one).
   MathUtil::Rectangle<int> m_target_rectangle = {};
+
+  // Width in the high 32 bits, height in the low 32 bits. Read from the CPU thread.
+  std::atomic<u64> m_target_size = 0;
 
   u32 m_auto_resolution_scale = 1;
 
