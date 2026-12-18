@@ -196,6 +196,15 @@ InputBackend::InputBackend(ControllerInterface* controller_interface)
     {
       Common::ScopedSetter init_setter(&init_event);
 
+      // This avoids sensors being dynamically initialized with gamepads,
+      //  potentially uninitalized from different threads, which can be problematic on Windows,
+      //  particularly with "ROG Ally" devices, causing hangs on shutdown.
+      if (!SDL_Init(SDL_INIT_SENSOR))
+      {
+        WARN_LOG_FMT(CONTROLLERINTERFACE, "SDL failed to initialize sensor subsystem: {}",
+                     SDL_GetError());
+      }
+
       if (!SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC | SDL_INIT_GAMEPAD))
       {
         ERROR_LOG_FMT(CONTROLLERINTERFACE, "SDL failed to initialize: {}", SDL_GetError());
