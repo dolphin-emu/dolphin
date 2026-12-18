@@ -481,6 +481,40 @@ void Jit64::mfmsr(UGeckoInstruction inst)
   MOV(32, Rd, PPCSTATE(msr));
 }
 
+void Jit64::mfsr(UGeckoInstruction inst)
+{
+  INSTRUCTION_START
+  JITDISABLE(bJITSystemRegistersOff);
+
+  RCX64Reg Rd = gpr.Bind(inst.RD, RCMode::Write);
+  RegCache::Realize(Rd);
+  MOV(32, Rd, PPCSTATE_SR(inst.SR));
+}
+
+void Jit64::mfsrin(UGeckoInstruction inst)
+{
+  INSTRUCTION_START
+  JITDISABLE(bJITSystemRegistersOff);
+
+  const u32 b = inst.RB;
+  const u32 d = inst.RD;
+
+  if (gpr.IsImm(b))
+  {
+    RCX64Reg Rd = gpr.Bind(d, RCMode::Write);
+    RegCache::Realize(Rd);
+    MOV(32, Rd, PPCSTATE_SR(gpr.Imm32(b) >> 28));
+    return;
+  }
+
+  RCOpArg Rb = gpr.Use(b, RCMode::Read);
+  RCX64Reg Rd = gpr.Bind(d, RCMode::Write);
+  RegCache::Realize(Rb, Rd);
+  MOV(32, R(RSCRATCH), Rb);
+  SHR(32, R(RSCRATCH), Imm8(28));
+  MOV(32, Rd, MComplex(RPPCSTATE, RSCRATCH, SCALE_4, PPCSTATE_OFF_SR(0)));
+}
+
 void Jit64::mftb(UGeckoInstruction inst)
 {
   INSTRUCTION_START

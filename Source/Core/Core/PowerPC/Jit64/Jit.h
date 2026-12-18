@@ -199,6 +199,8 @@ public:
   void mfspr(UGeckoInstruction inst);
   void mtmsr(UGeckoInstruction inst);
   void mfmsr(UGeckoInstruction inst);
+  void mfsr(UGeckoInstruction inst);
+  void mfsrin(UGeckoInstruction inst);
   void mftb(UGeckoInstruction inst);
   void mtcrf(UGeckoInstruction inst);
   void mfcr(UGeckoInstruction inst);
