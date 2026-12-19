@@ -282,6 +282,12 @@ enum class BooleanSetting(
         "ShowInputOverlay",
         true
     ),
+    MAIN_USE_EXTERNAL_DISPLAY(
+        Settings.FILE_DOLPHIN,
+        Settings.SECTION_INI_ANDROID,
+        "UseExternalDisplay",
+        false
+    ),
     MAIN_IR_ALWAYS_RECENTER(
         Settings.FILE_DOLPHIN,
         Settings.SECTION_INI_ANDROID,

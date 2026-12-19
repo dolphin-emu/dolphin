@@ -489,6 +489,15 @@ class SettingsFragmentPresenter(
         sl.add(
             SwitchSetting(
                 context,
+                BooleanSetting.MAIN_USE_EXTERNAL_DISPLAY,
+                R.string.use_external_display,
+                R.string.use_external_display_description
+            )
+        )
+
+        sl.add(
+            SwitchSetting(
+                context,
                 BooleanSetting.MAIN_USE_PANIC_HANDLERS,
                 R.string.panic_handlers,
                 R.string.panic_handlers_description
