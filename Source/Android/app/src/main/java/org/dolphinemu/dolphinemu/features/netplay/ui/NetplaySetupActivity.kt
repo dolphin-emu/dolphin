@@ -17,8 +17,10 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import org.dolphinemu.dolphinemu.features.netplay.NetplayManager
 import org.dolphinemu.dolphinemu.features.netplay.model.NetplaySetupViewModel
+import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import org.dolphinemu.dolphinemu.ui.main.ThemeProvider
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
+import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 
 class NetplaySetupActivity : AppCompatActivity(), ThemeProvider {
@@ -76,6 +78,13 @@ class NetplaySetupActivity : AppCompatActivity(), ThemeProvider {
     override fun onResume() {
         ThemeHelper.setCorrectTheme(this)
         super.onResume()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations && DirectoryInitialization.areDolphinDirectoriesReady()) {
+            NativeConfig.save(NativeConfig.LAYER_BASE)
+        }
     }
 
     companion object {
