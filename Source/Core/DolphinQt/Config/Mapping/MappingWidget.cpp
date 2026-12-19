@@ -21,6 +21,7 @@
 
 #include "InputCommon/ControllerEmu/Control/Control.h"
 #include "InputCommon/ControllerEmu/ControlGroup/ControlGroup.h"
+#include "InputCommon/ControllerEmu/ControlGroup/Force.h"
 #include "InputCommon/ControllerEmu/ControlGroup/MixedTriggers.h"
 #include "InputCommon/ControllerEmu/ControllerEmu.h"
 #include "InputCommon/ControllerEmu/Setting/NumericSetting.h"
@@ -174,6 +175,36 @@ QGroupBox* MappingWidget::CreateGroupBox(const QString& name, ControllerEmu::Con
     form_layout->addRow(advanced_button);
     connect(advanced_button, &QPushButton::clicked,
             [this, group] { ShowAdvancedControlGroupDialog(group); });
+  }
+
+  if (group->type == ControllerEmu::GroupType::Force)
+  {
+    const auto devices = g_controller_interface.GetAllDevices();
+    const auto mouse = std::ranges::find_if(devices, [](const auto& device) {
+      return device->FindInput("RelativeMouse X+") && device->FindInput("Mouse Side Button");
+    });
+    if (mouse == devices.end())
+      return group_box;
+
+    auto* mouse_button = new QPushButton(tr("Use Mouse Controlled Swing"));
+    form_layout->insertRow(2, mouse_button);
+
+    using ControllerEmu::Force;
+    connect(mouse_button, &QPushButton::clicked,
+            [this, grp = static_cast<Force*>(group), device = (*mouse)->GetQualifiedName()] {
+              const auto lock = GetController()->GetStateLock();
+              const auto prefix =
+                  device == GetController()->GetDefaultDevice().ToString() ? "" : device + ":";
+              grp->SetControlExpression(0, fmt::format("`{}RelativeMouse Y-`", prefix));
+              grp->SetControlExpression(1, fmt::format("`{}RelativeMouse Y+`", prefix));
+              grp->SetControlExpression(2, fmt::format("`{}RelativeMouse X-`", prefix));
+              grp->SetControlExpression(3, fmt::format("`{}RelativeMouse X+`", prefix));
+              grp->SetControlExpression(6, fmt::format("`{}Mouse Side Button`", prefix));
+              grp->SetRelativeInput(true);
+
+              emit ConfigChanged();
+              GetController()->UpdateReferences(g_controller_interface);
+            });
   }
 
   if (group->type == ControllerEmu::GroupType::Cursor)

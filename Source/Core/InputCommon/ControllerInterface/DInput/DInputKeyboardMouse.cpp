@@ -147,6 +147,8 @@ KeyboardMouse::KeyboardMouse(const LPDIRECTINPUTDEVICE8 kb_device,
   // We don't use caps here due to reporting inconsistencies
   for (u8 i = 0; i < std::size(m_state_in.mouse.rgbButtons); ++i)
     AddInput(new Button(i, m_state_in.mouse.rgbButtons[i]));
+  AddCombinedInput("Mouse Side Button", {"Click 3", "Click 4"});
+
   // mouse axes
   for (unsigned int i = 0; i < mouse_caps.dwAxes; ++i)
   {
@@ -246,7 +248,6 @@ Core::DeviceRemoval KeyboardMouse::UpdateInput()
   else if (SUCCEEDED(mo_hr))
   {
     m_state_in.relative_mouse.Move({tmp_mouse.lX, tmp_mouse.lY, tmp_mouse.lZ});
-    m_state_in.relative_mouse.Update();
 
     // need to smooth out the axes, otherwise it doesn't work for shit
     for (unsigned int i = 0; i < 3; ++i)
@@ -255,6 +256,8 @@ Core::DeviceRemoval KeyboardMouse::UpdateInput()
     // copy over the buttons
     std::copy_n(tmp_mouse.rgbButtons, std::size(tmp_mouse.rgbButtons), m_state_in.mouse.rgbButtons);
   }
+
+  m_state_in.relative_mouse.Update();
 
   HRESULT kb_hr = m_kb_device->GetDeviceState(sizeof(m_state_in.keyboard), &m_state_in.keyboard);
   if (kb_hr == DIERR_INPUTLOST || kb_hr == DIERR_NOTACQUIRED)

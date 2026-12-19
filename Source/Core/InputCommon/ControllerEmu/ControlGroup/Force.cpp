@@ -21,6 +21,14 @@ Force::Force(const std::string& name_) : ReshapableInput(name_, name_, GroupType
   AddInput(Translatability::Translate, _trans("Right"));
   AddInput(Translatability::Translate, _trans("Forward"));
   AddInput(Translatability::Translate, _trans("Backward"));
+  AddInput(Translatability::Translate, _trans("Motion Hold"));
+
+  AddSetting(&m_relative_setting,
+             {_trans("Relative Input"),
+              {},
+              _trans("Use direction inputs as movement. Release Motion Hold to return to center. "
+                     "Leave Motion Hold unbound for continuous movement.")},
+             false);
 
   AddSetting(&m_distance_setting,
              {_trans("Distance"),
@@ -30,11 +38,8 @@ Force::Force(const std::string& name_) : ReshapableInput(name_, name_, GroupType
               _trans("Distance of travel from neutral position.")},
              50, 1, 100);
 
-  // These speed settings are used to calculate a maximum jerk (change in acceleration).
-  // The calculation uses a travel distance of 1 meter.
   // The maximum value of 40 m/s is the approximate speed of the head of a golf club.
   // Games seem to not even properly detect motions at this speed.
-  // Values result in an exponentially increasing jerk.
 
   AddSetting(&m_speed_setting,
              {_trans("Speed"),
@@ -86,6 +91,23 @@ Force::StateData Force::GetState(bool adjusted) const
   }
 
   return {float(state.x), float(state.y), float(z)};
+}
+
+void Force::SetRelativeInput(bool relative)
+{
+  m_relative_setting.SetValue(relative);
+}
+
+bool Force::IsRelativeInput() const
+{
+  return m_relative_setting.GetValue();
+}
+
+bool Force::IsMotionHeld() const
+{
+  return controls[6]->control_ref->GetParseStatus() ==
+             ciface::ExpressionParser::ParseStatus::EmptyExpression ||
+         controls[6]->GetState<bool>();
 }
 
 ControlState Force::GetGateRadiusAtAngle(double) const

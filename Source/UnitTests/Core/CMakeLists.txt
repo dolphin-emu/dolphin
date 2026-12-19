@@ -13,6 +13,8 @@ add_dolphin_test(DSPAssemblyTest
   DSP/HermesText.cpp
 )
 
+add_dolphin_test(SwingTest HW/WiimoteEmu/SwingTest.cpp)
+
 add_dolphin_test(ESFormatsTest IOS/ES/FormatsTest.cpp)
 
 add_dolphin_test(FileSystemTest IOS/FS/FileSystemTest.cpp)
