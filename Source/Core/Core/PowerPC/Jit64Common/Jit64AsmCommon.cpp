@@ -380,7 +380,7 @@ void CommonAsmRoutines::GeneratePsMaddEft()
   }
   else
   {
-    PCMPEQW(XMM3, MConst(double_msb));
+    PCMPEQD(XMM3, MConst(double_msb));
     PSHUFD(XMM3, R(XMM3), 0xF5);
   }
 
