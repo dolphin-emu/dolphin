@@ -114,6 +114,7 @@ private:
     MIIRQFlag irq_flag;
     u16 unknown1 = 0;
     MIProtAddr prot_addr;
+    std::array<u16, 4> latency{};
     std::array<MITimer, 10> timers;
     u16 unknown2 = 0;
   };
