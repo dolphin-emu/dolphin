@@ -91,15 +91,19 @@ void DSPManager::DoState(PointerWrap& p)
   m_dsp_emulator->DoState(p);
 }
 
-void DSPManager::GlobalCompleteARAM(Core::System& system, u64 userdata, s64 cyclesLate)
+void DSPManager::ContinueARAM(Core::System&, u64 /*userdata*/, s64 cyclesLate)
 {
-  system.GetDSP().CompleteARAM(userdata, cyclesLate);
-}
-
-void DSPManager::CompleteARAM(u64 userdata, s64 cyclesLate)
-{
-  m_dsp_control.DMAState = 0;
-  GenerateDSPInterrupt(INT_ARAM, 0);
+  if (m_aram_dma.Cnt.count == 0)
+  {
+    m_dsp_control.DMAState = 0;
+    GenerateDSPInterrupt(INT_ARAM, cyclesLate);
+  }
+  else
+  {
+    // TODO: Consider what happens if MMIO parameters were to change mid-transfer.
+    // Do we need to specifically handle this situation ?
+    Do_ARAM_DMA();
+  }
 }
 
 DSPEmulator* DSPManager::GetDSPEmulator()
@@ -113,7 +117,8 @@ void DSPManager::Init(bool hle)
   auto& core_timing = m_system.GetCoreTiming();
   m_event_type_generate_dsp_interrupt =
       core_timing.RegisterEvent("DSPint", GlobalGenerateDSPInterrupt);
-  m_event_type_complete_aram = core_timing.RegisterEvent("ARAMint", GlobalCompleteARAM);
+  m_event_type_continue_aram =
+      core_timing.RegisterEvent("ARAMint", std::bind_front(&DSPManager::ContinueARAM, this));
 }
 
 void DSPManager::Reinit(bool hle)
@@ -123,11 +128,10 @@ void DSPManager::Reinit(bool hle)
 
   if (m_system.IsWii())
   {
-    auto& memory = m_system.GetMemory();
     m_aram.wii_mode = true;
-    m_aram.size = memory.GetExRamSizeReal();
-    m_aram.mask = memory.GetExRamMask();
-    m_aram.ptr = memory.GetEXRAM();
+    m_aram.size = 0;
+    m_aram.mask = 0;
+    m_aram.ptr = nullptr;
   }
   else
   {
@@ -453,164 +457,171 @@ void DSPManager::UpdateAudioDMA()
   }
 }
 
-void DSPManager::Do_ARAM_DMA()
+static constexpr u32 ARAM_MEMORY_WRAP_MASK = 0x3ffffe0;
+
+// Used when converting from a smaller memory size to 16MB
+static constexpr u32 ARAM_UPPER_MASK1 = 0xfffffe00;
+static constexpr u32 ARAM_LOWER_MASK1 = 0x000001ff;
+
+// Used when converting from a larger memory size to 16MB
+static constexpr u32 ARAM_UPPER_MASK2 = 0xff800000;
+static constexpr u32 ARAM_LOWER_MASK2 = 0x003fffff;
+
+// Depending on the size ARAM is configured as, the mapping to the underlying physical ARAM can
+// change. These mappings have been confirmed on hardware.
+template <u32 MB_SIZE>
+static constexpr std::optional<u32> ARAM_MapTo16MB(u32 address)
 {
-  auto& core_timing = m_system.GetCoreTiming();
-  auto& memory = m_system.GetMemory();
+  static_assert((MB_SIZE == 2) || (MB_SIZE == 4) || (MB_SIZE == 8) || (MB_SIZE == 16) ||
+                (MB_SIZE == 32));
 
-  m_dsp_control.DMAState = 1;
-
-  // ARAM DMA transfer rate has been measured on real hw
-  int ticksToTransfer = (m_aram_dma.Cnt.count / 32) * 246;
-  core_timing.ScheduleEvent(ticksToTransfer, m_event_type_complete_aram);
-
-  // Real hardware DMAs in 32byte chunks, but we can get by with 8byte chunks
-  if (m_aram_dma.Cnt.dir)
+  address &= ARAM_MEMORY_WRAP_MASK;
+  if (address >= MB_SIZE * 1024 * 1024)
   {
-    // ARAM -> MRAM
-    DEBUG_LOG_FMT(DSPINTERFACE, "DMA {:08x} bytes from ARAM {:08x} to MRAM {:08x} PC: {:08x}",
-                  m_aram_dma.Cnt.count, m_aram_dma.ARAddr, m_aram_dma.MMAddr,
-                  m_system.GetPPCState().pc);
-
-    // Outgoing data from ARAM is mirrored every 64MB (verified on real HW)
-    m_aram_dma.ARAddr &= 0x3ffffff;
-    m_aram_dma.MMAddr &= 0x3ffffff;
-
-    if (m_aram_dma.ARAddr < m_aram.size)
-    {
-      while (m_aram_dma.Cnt.count)
-      {
-        // These are logically separated in code to show that a memory map has been set up
-        // See below in the write section for more information
-        if ((m_aram_info.Hex & 0xf) == 3)
-        {
-          memory.Write_U64_Swap(*(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask],
-                                m_aram_dma.MMAddr);
-        }
-        else if ((m_aram_info.Hex & 0xf) == 4)
-        {
-          memory.Write_U64_Swap(*(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask],
-                                m_aram_dma.MMAddr);
-        }
-        else
-        {
-          memory.Write_U64_Swap(*(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask],
-                                m_aram_dma.MMAddr);
-        }
-
-        m_aram_dma.MMAddr += 8;
-        m_aram_dma.ARAddr += 8;
-        m_aram_dma.Cnt.count -= 8;
-      }
-    }
-    else if (!m_aram.wii_mode)
-    {
-      auto* mm_ptr = memory.GetPointerForRange(m_aram_dma.MMAddr, m_aram_dma.Cnt.count);
-      if (mm_ptr != nullptr)
-      {
-        auto& hsp = m_system.GetHSP();
-        while (m_aram_dma.Cnt.count)
-        {
-          hsp.Read(m_aram_dma.ARAddr,
-                   std::span<u8, HSP::TRANSFER_SIZE>(mm_ptr, HSP::TRANSFER_SIZE));
-
-          m_aram_dma.MMAddr += HSP::TRANSFER_SIZE;
-          m_aram_dma.ARAddr += HSP::TRANSFER_SIZE;
-          m_aram_dma.Cnt.count -= HSP::TRANSFER_SIZE;
-          mm_ptr += HSP::TRANSFER_SIZE;
-        }
-      }
-    }
+    return std::nullopt;
+  }
+  if constexpr (MB_SIZE < 16)
+  {
+    return ((address & ARAM_UPPER_MASK1) << 1) | (address & ARAM_LOWER_MASK1);
+  }
+  else if constexpr (MB_SIZE > 16)
+  {
+    return ((address & ARAM_UPPER_MASK2) >> 1) | (address & ARAM_LOWER_MASK2);
   }
   else
   {
-    // MRAM -> ARAM
-    DEBUG_LOG_FMT(DSPINTERFACE, "DMA {:08x} bytes from MRAM {:08x} to ARAM {:08x} PC: {:08x}",
-                  m_aram_dma.Cnt.count, m_aram_dma.MMAddr, m_aram_dma.ARAddr,
-                  m_system.GetPPCState().pc);
-
-    // Incoming data into ARAM is mirrored every 64MB (verified on real HW)
-    m_aram_dma.ARAddr &= 0x3ffffff;
-    m_aram_dma.MMAddr &= 0x3ffffff;
-
-    if (m_aram_dma.ARAddr < m_aram.size)
-    {
-      while (m_aram_dma.Cnt.count)
-      {
-        if ((m_aram_info.Hex & 0xf) == 3)
-        {
-          *(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask] =
-              Common::swap64(memory.Read_U64(m_aram_dma.MMAddr));
-        }
-        else if ((m_aram_info.Hex & 0xf) == 4)
-        {
-          if (m_aram_dma.ARAddr < 0x400000)
-          {
-            *(u64*)&m_aram.ptr[(m_aram_dma.ARAddr + 0x400000) & m_aram.mask] =
-                Common::swap64(memory.Read_U64(m_aram_dma.MMAddr));
-          }
-          *(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask] =
-              Common::swap64(memory.Read_U64(m_aram_dma.MMAddr));
-        }
-        else
-        {
-          *(u64*)&m_aram.ptr[m_aram_dma.ARAddr & m_aram.mask] =
-              Common::swap64(memory.Read_U64(m_aram_dma.MMAddr));
-        }
-
-        m_aram_dma.MMAddr += 8;
-        m_aram_dma.ARAddr += 8;
-        m_aram_dma.Cnt.count -= 8;
-      }
-    }
-    else if (!m_aram.wii_mode)
-    {
-      auto* mm_ptr = memory.GetPointerForRange(m_aram_dma.MMAddr, m_aram_dma.Cnt.count);
-      if (mm_ptr != nullptr)
-      {
-        auto& hsp = m_system.GetHSP();
-        while (m_aram_dma.Cnt.count)
-        {
-          hsp.Write(m_aram_dma.ARAddr,
-                    std::span<const u8, HSP::TRANSFER_SIZE>(mm_ptr, HSP::TRANSFER_SIZE));
-
-          m_aram_dma.MMAddr += HSP::TRANSFER_SIZE;
-          m_aram_dma.ARAddr += HSP::TRANSFER_SIZE;
-          m_aram_dma.Cnt.count -= HSP::TRANSFER_SIZE;
-          mm_ptr += HSP::TRANSFER_SIZE;
-        }
-      }
-    }
+    return address;
   }
 }
 
-// (shuffle2) I still don't believe that this hack is actually needed... :(
-// Maybe the Wii Sports ucode is processed incorrectly?
-// (LM) It just means that DSP reads via '0xffdd' on Wii can end up in EXRAM or main RAM
+using ARAM_AddressConversionFunction = std::optional<u32> (*)(u32 address);
+constexpr std::array<ARAM_AddressConversionFunction, 8> ARAM_CONVERSION_FUNCTIONS = {
+    &ARAM_MapTo16MB<2>,  &ARAM_MapTo16MB<4>,  &ARAM_MapTo16MB<8>,  &ARAM_MapTo16MB<16>,
+    &ARAM_MapTo16MB<32>, &ARAM_MapTo16MB<32>, &ARAM_MapTo16MB<32>, &ARAM_MapTo16MB<32>,
+};
+
+// constexpr u32 ARAM_DMA_DIR_TO_ARAM = 0;
+constexpr u32 ARAM_DMA_DIR_FROM_ARAM = 1;
+
+// Size of the smallest unit of transfer to/from ARAM via DMA.
+constexpr u32 ARAM_LINE_SIZE = 0x20;
+
+// Maximum number of lines to transfer at a time via DMA.
+// Note: Disabled at the moment. Consider enabling in the future.
+// We currently transfer all lines each `Do_ARAM_DMA` call.
+constexpr u32 ARAM_MAX_TRANSFER_CHUNKING = -1;  // 0x10;
+
+// The number of clock ticks for each line to be transferred.
+constexpr u32 TICKS_TO_TRANSFER_LINE = 246;
+
+void DSPManager::Do_ARAM_DMA()
+{
+  static constexpr std::array<const char*, 2> aram_transfer_direction = {"to", "from"};
+
+  m_dsp_control.DMAState = 1;
+
+  // ARAM is mirrored every 64MB (verified on real HW) - done in address conversion func
+  // Source/destination/count aligned to 32 bytes      - done in MMIO handler
+
+  const u32 lines_to_transfer =
+      std::min(m_aram_dma.Cnt.count / ARAM_LINE_SIZE, ARAM_MAX_TRANSFER_CHUNKING);
+  const u32 ticks_to_transfer = lines_to_transfer * TICKS_TO_TRANSFER_LINE;
+  const u32 transfer_size = ARAM_LINE_SIZE * lines_to_transfer;
+
+  m_system.GetCoreTiming().ScheduleEvent(ticks_to_transfer, m_event_type_continue_aram);
+
+  auto& memory = m_system.GetMemory();
+
+  DEBUG_LOG_FMT(DSPINTERFACE, "DMA {:08x} bytes {} ARAM {:08x} {} MRAM {:08x} PC: {:08x}",
+                m_aram_dma.Cnt.count, aram_transfer_direction[m_aram_dma.Cnt.dir],
+                m_aram_dma.ARAddr, aram_transfer_direction[1 - m_aram_dma.Cnt.dir],
+                m_aram_dma.MMAddr, m_system.GetPPCState().pc);
+
+  if (m_aram.wii_mode)
+  {
+    // Wii has no physical ARAM
+    if (m_aram_dma.Cnt.dir == ARAM_DMA_DIR_FROM_ARAM)
+    {
+      memory.Memset(m_aram_dma.MMAddr, 0, transfer_size);
+    }
+    m_aram_dma.MMAddr += transfer_size;
+    m_aram_dma.ARAddr += transfer_size;
+    m_aram_dma.Cnt.count -= transfer_size;
+    return;
+  }
+
+  const auto convert_address = ARAM_CONVERSION_FUNCTIONS[m_aram_info.base_size];
+
+  for (u32 n = 0; n < lines_to_transfer; ++n)
+  {
+    const std::optional<u32> physical_aram_addr = convert_address(m_aram_dma.ARAddr);
+    if (physical_aram_addr)
+    {
+      if (m_aram_dma.Cnt.dir == ARAM_DMA_DIR_FROM_ARAM)
+        memory.CopyToEmu(m_aram_dma.MMAddr, m_aram.ptr + *physical_aram_addr, ARAM_LINE_SIZE);
+      else
+        memory.CopyFromEmu(m_aram.ptr + *physical_aram_addr, m_aram_dma.MMAddr, ARAM_LINE_SIZE);
+    }
+    else if (u8* mm_ptr = memory.GetPointerForRange(m_aram_dma.MMAddr, ARAM_LINE_SIZE))
+    {
+      // ARAM returns zeros on out of bounds reads (verified on real HW)
+      // ARAM writes nothing on out of bounds writes (verified on real HW)
+
+      // TODO: Should this be using ARAM_CONVERSION_FUNCTIONS[m_aram_info.expansion_size] ?
+      const u32 hsp_addr = m_aram_dma.ARAddr & ARAM_MEMORY_WRAP_MASK;
+
+      auto& hsp = m_system.GetHSP();
+
+      if (m_aram_dma.Cnt.dir == ARAM_DMA_DIR_FROM_ARAM)
+      {
+        hsp.Read(hsp_addr, std::span<u8, ARAM_LINE_SIZE>(mm_ptr, ARAM_LINE_SIZE));
+      }
+      else
+      {
+        hsp.Write(hsp_addr, std::span<const u8, ARAM_LINE_SIZE>(mm_ptr, ARAM_LINE_SIZE));
+      }
+    }
+    m_aram_dma.MMAddr += ARAM_LINE_SIZE;
+    m_aram_dma.ARAddr += ARAM_LINE_SIZE;
+  }
+  m_aram_dma.Cnt.count -= transfer_size;
+}
+
 u8 DSPManager::ReadARAM(u32 address) const
 {
   if (m_aram.wii_mode)
   {
-    if (address & 0x10000000)
-    {
-      return m_aram.ptr[address & m_aram.mask];
-    }
-    else
-    {
-      auto& memory = m_system.GetMemory();
-      return memory.Read_U8(address & memory.GetRamMask());
-    }
+    return m_system.GetMemory().Read_U8(address);
   }
-  else
+
+  // TODO: Should address wrap every 64MB like it does with DMA ?
+
+  if (address >= m_aram.size)
   {
-    return m_aram.ptr[address & m_aram.mask];
+    ERROR_LOG_FMT(DSPINTERFACE, "ReadARAM: {:08x} >= ARAM size: {:08x}", address, m_aram.size);
+    return 0;
   }
+
+  return m_aram.ptr[address];
 }
 
 void DSPManager::WriteARAM(u8 value, u32 address)
 {
-  // TODO: verify this on Wii
-  m_aram.ptr[address & m_aram.mask] = value;
+  if (m_aram.wii_mode)
+  {
+    m_system.GetMemory().Write_U8(value, address);
+    return;
+  }
+
+  // TODO: Should address wrap every 64MB like it does with DMA ?
+
+  if (address >= m_aram.size)
+  {
+    ERROR_LOG_FMT(DSPINTERFACE, "WriteARAM: {:08x} >= ARAM size: {:08x}", address, m_aram.size);
+    return;
+  }
+
+  m_aram.ptr[address] = value;
 }
 
 u8* DSPManager::GetARAMPtr() const
