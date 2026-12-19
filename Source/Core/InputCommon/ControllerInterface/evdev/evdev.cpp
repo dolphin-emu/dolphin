@@ -340,10 +340,21 @@ void InputBackend::HotplugThreadFunc()
 
   // Set up monitoring
   udev_monitor* const monitor = udev_monitor_new_from_netlink(udev, "udev");
+  if (!monitor)
+  {
+    ERROR_LOG_FMT(CONTROLLERINTERFACE,
+                  "evdev: Couldn't create udev monitor. Device hotplug is unavailable.");
+    return;
+  }
   Common::ScopeGuard monitor_guard([monitor] { udev_monitor_unref(monitor); });
 
   udev_monitor_filter_add_match_subsystem_devtype(monitor, "input", nullptr);
-  udev_monitor_enable_receiving(monitor);
+  if (udev_monitor_enable_receiving(monitor) < 0)
+  {
+    ERROR_LOG_FMT(CONTROLLERINTERFACE,
+                  "evdev: Couldn't enable udev monitor. Device hotplug is unavailable.");
+    return;
+  }
   const int monitor_fd = udev_monitor_get_fd(monitor);
 
   while (m_hotplug_thread_running.IsSet())
