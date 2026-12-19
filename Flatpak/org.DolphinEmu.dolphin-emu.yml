@@ -6,7 +6,13 @@ command: dolphin-emu-wrapper
 rename-desktop-file: dolphin-emu.desktop
 rename-icon: dolphin-emu
 finish-args:
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device=usb
+  # grant --device=all if flatpak version doesn't support input
+  # or usb device permissions
+  - --device-if=all:!has-input-device
+  - --device-if=all:!has-usb-device
   - --socket=pulseaudio
   - --socket=x11
   - --share=network
