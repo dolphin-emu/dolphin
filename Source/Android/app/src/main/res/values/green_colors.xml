@@ -9,6 +9,7 @@
     <color name="green_onSecondary">#FFFFFF</color>
     <color name="green_secondaryContainer">#D0E8D8</color>
     <color name="green_onSecondaryContainer">#0A1F15</color>
+    <color name="green_secondaryFixedDim">#B4CCBC</color>
     <color name="green_tertiary">#3D6472</color>
     <color name="green_onTertiary">#FFFFFF</color>
     <color name="green_tertiaryContainer">#C0E9FA</color>
@@ -22,6 +23,14 @@
     <color name="green_onSurface">#191C1A</color>
     <color name="green_surfaceVariant">#DCE5DD</color>
     <color name="green_onSurfaceVariant">#404943</color>
+    <color name="green_surfaceContainer">#EDEFEA</color>
+    <color name="green_surfaceContainerHigh">#E7E9E5</color>
+    <color name="green_surfaceContainerLowest">#FFFFFF</color>
+    <color name="green_surfaceContainerLow">#F2F4EF</color>
+    <color name="green_surfaceContainerHighest">#E1E3DF</color>
+    <color name="green_surfaceBright">#FBFDF8</color>
+    <color name="green_surfaceDim">#D9DBD6</color>
+    <color name="green_outlineVariant">#C0C9C1</color>
     <color name="green_outline">#707973</color>
     <color name="green_inverseOnSurface">#EFF1ED</color>
     <color name="green_inverseSurface">#2E312F</color>
