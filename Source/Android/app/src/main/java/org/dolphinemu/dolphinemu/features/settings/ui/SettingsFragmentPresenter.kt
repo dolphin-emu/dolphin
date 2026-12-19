@@ -2515,6 +2515,14 @@ class SettingsFragmentPresenter(
                 R.string.stereoscopy_swap_eyes_description
             )
         )
+        sl.add(
+            SwitchSetting(
+                context,
+                BooleanSetting.GFX_STEREO_PER_EYE_RESOLUTION_FULL,
+                R.string.stereoscopy_per_eye_resolution_full,
+                R.string.stereoscopy_per_eye_resolution_full_description
+            )
+        )
     }
 
     /**

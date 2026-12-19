@@ -272,6 +272,8 @@
     <string name="stereoscopy_convergence_description">Control the distance of the convergence plane, this is the distance at which objects will appear to be in front of the screen.\nA higher value creates stronger out-of-screen effects while a lower value is more comfortable.</string>
     <string name="stereoscopy_swap_eyes">Swap Eyes</string>
     <string name="stereoscopy_swap_eyes_description">Swap the left and right eye, mostly useful if you want to view side-by-side cross-eyed.</string>
+    <string name="stereoscopy_per_eye_resolution_full">Use Full Resolution Per Eye</string>
+    <string name="stereoscopy_per_eye_resolution_full_description">Whether each eye gets full or half image resolution when using side-by-side or top-and-bottom 3D.</string>
 
     <string name="hacks_submenu">Hacks</string>
     <string name="embedded_frame_buffer">Embedded Frame Buffer</string>
