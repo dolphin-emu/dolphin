@@ -4,11 +4,10 @@
 #pragma once
 
 #include <atomic>
-#include <mutex>
+#include <stop_token>
 #include <thread>
 
 #include "Common/CommonTypes.h"
-#include "Common/Flag.h"
 #include "Core/DSP/DSPCore.h"
 #include "Core/DSPEmulator.h"
 
@@ -16,7 +15,7 @@ class PointerWrap;
 
 namespace DSP::LLE
 {
-class DSPLLE : public DSPEmulator
+class DSPLLE final : public DSPEmulator
 {
 public:
   DSPLLE();
@@ -26,8 +25,7 @@ public:
   void Shutdown() override;
   bool IsLLE() const override { return true; }
   void DoState(PointerWrap& p) override;
-  void PauseAndLock() override;
-  void UnpauseAndUnlock() override;
+  void WaitForIdle() override;
 
   void DSP_WriteMailBoxHigh(bool cpu_mailbox, u16 value) override;
   void DSP_WriteMailBoxLow(bool cpu_mailbox, u16 value) override;
@@ -36,21 +34,22 @@ public:
   u16 DSP_ReadControlRegister() override;
   u16 DSP_WriteControlRegister(u16 value) override;
   void DSP_Update(int cycles) override;
-  void DSP_StopSoundStream() override;
   u32 DSP_UpdateRate() override;
 
 private:
-  static void DSPThread(DSPLLE* dsp_lle);
+  void DSPThread(std::stop_token stoken);
+  bool IsDSPOnThread() const { return m_dsp_thread.joinable(); }
+
+  // Waits until the thread has finished previously scheduled cycles.
+  void WaitForThread();
+  void WaitForThreadAndScheduleCycles(int cycles);
 
   DSPCore m_dsp_core;
-  std::thread m_dsp_thread;
-  std::mutex m_dsp_thread_mutex;
-  bool m_is_dsp_on_thread = false;
-  Common::Flag m_is_running;
+
   std::atomic<u32> m_cycle_count{};
 
-  Common::Event m_dsp_event;
-  Common::Event m_ppc_event;
   bool m_request_disable_thread = false;
+
+  std::jthread m_dsp_thread;
 };
 }  // namespace DSP::LLE

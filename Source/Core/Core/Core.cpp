@@ -791,11 +791,10 @@ static bool PauseAndLock(Core::System& system)
   // a temporary replacement CPU Thread.
   const bool was_unpaused = system.GetCPU().PauseAndLock();
 
-  // audio has to come after CPU, because CPU thread can wait for audio thread (m_throttle).
-  system.GetDSP().GetDSPEmulator()->PauseAndLock();
+  // Now that CPU is paused, wait for any queued DSP work to complete.
+  system.GetDSP().GetDSPEmulator()->WaitForIdle();
 
-  // video has to come after CPU, because CPU thread can wait for video thread
-  // (s_efbAccessRequested).
+  // video has to come after CPU, because CPU thread can wait for video thread.
   system.GetFifo().PauseAndLock();
 
   ResetRumble();
@@ -810,7 +809,6 @@ static void RestoreStateAndUnlock(Core::System& system, const bool unpause_on_un
   if (!IsRunning(system))
     return;
 
-  system.GetDSP().GetDSPEmulator()->UnpauseAndUnlock();
   ResetRumble();
 
   // CPU is unlocked last because CPU::RestoreStateAndUnlock contains the synchronization mechanism

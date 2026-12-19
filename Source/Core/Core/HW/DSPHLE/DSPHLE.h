@@ -20,7 +20,7 @@ namespace DSP::HLE
 {
 class UCodeInterface;
 
-class DSPHLE : public DSPEmulator
+class DSPHLE final : public DSPEmulator
 {
 public:
   explicit DSPHLE(Core::System& system);
@@ -34,8 +34,7 @@ public:
   void Shutdown() override;
   bool IsLLE() const override { return false; }
   void DoState(PointerWrap& p) override;
-  void PauseAndLock() override;
-  void UnpauseAndUnlock() override;
+  void WaitForIdle() override;
 
   void DSP_WriteMailBoxHigh(bool cpu_mailbox, u16 value) override;
   void DSP_WriteMailBoxLow(bool cpu_mailbox, u16 value) override;
@@ -44,7 +43,6 @@ public:
   u16 DSP_ReadControlRegister() override;
   u16 DSP_WriteControlRegister(u16 value) override;
   void DSP_Update(int cycles) override;
-  void DSP_StopSoundStream() override;
   u32 DSP_UpdateRate() override;
 
   CMailHandler& AccessMailHandler() { return m_mail_handler; }
