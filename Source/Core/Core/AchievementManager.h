@@ -225,7 +225,7 @@ private:
                                   void* userdata);
   void DisplayWelcomeMessage();
 
-  void SetHardcoreMode();
+  void HandleConfigChange();
 
   template <typename T>
   void FilterApprovedIni(std::vector<T>& codes, std::string_view game_id, u16 revision) const;

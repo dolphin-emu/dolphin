@@ -17,7 +17,6 @@
 #include "Common/SPSCQueue.h"
 #include "Common/ScopeGuard.h"
 
-#include "Core/AchievementManager.h"
 #include "Core/CPUThreadConfigCallback.h"
 #include "Core/Config/MainSettings.h"
 #include "Core/Core.h"
@@ -26,7 +25,6 @@
 #include "Core/System.h"
 
 #include "VideoCommon/Fifo.h"
-#include "VideoCommon/OnScreenDisplay.h"
 #include "VideoCommon/PerformanceMetrics.h"
 #include "VideoCommon/VideoBackendBase.h"
 #include "VideoCommon/VideoConfig.h"
@@ -155,14 +153,6 @@ void CoreTimingManager::RefreshConfig()
   m_max_variance = std::chrono::duration_cast<DT>(DT_ms(Config::Get(Config::MAIN_TIMING_VARIANCE)));
 
   m_correct_time_drift = Config::Get(Config::MAIN_CORRECT_TIME_DRIFT);
-
-  if (AchievementManager::GetInstance().IsHardcoreModeActive() &&
-      Config::Get(Config::MAIN_EMULATION_SPEED) < 1.0f &&
-      Config::Get(Config::MAIN_EMULATION_SPEED) > 0.0f)
-  {
-    Config::SetCurrent(Config::MAIN_EMULATION_SPEED, 1.0f);
-    OSD::AddMessage("Minimum speed is 100% in Hardcore Mode");
-  }
 
   UpdateSpeedLimit(GetTicks(), Config::Get(Config::MAIN_EMULATION_SPEED));
 

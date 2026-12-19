@@ -97,8 +97,9 @@ void AchievementManager::Init(void* hwnd)
                                INFO_LOG_FMT(ACHIEVEMENTS, "{}", message);
                              });
 
-    m_config_changed_callback_id = Config::AddConfigChangedCallback([this] { SetHardcoreMode(); });
-    SetHardcoreMode();
+    m_config_changed_callback_id =
+        Config::AddConfigChangedCallback([this] { HandleConfigChange(); });
+    HandleConfigChange();
 
     // Start worker threads.
     m_http_requests.Reset("RA HTTP", &AchievementManager::ProcessHttpRequest);
@@ -565,13 +566,17 @@ std::recursive_mutex& AchievementManager::GetLock()
   return m_lock;
 }
 
-void AchievementManager::SetHardcoreMode()
+void AchievementManager::HandleConfigChange()
 {
   rc_client_set_hardcore_enabled(m_client, Config::Get(Config::RA_HARDCORE_ENABLED));
   if (Config::Get(Config::RA_HARDCORE_ENABLED))
   {
-    if (Config::Get(Config::MAIN_EMULATION_SPEED) < 1.0f)
+    if (Config::Get(Config::MAIN_EMULATION_SPEED) < 1.0f &&
+        Config::Get(Config::MAIN_EMULATION_SPEED) > 0.0f)
+    {
       Config::SetBaseOrCurrent(Config::MAIN_EMULATION_SPEED, 1.0f);
+      OSD::AddMessage("Minimum speed is 100% in Hardcore Mode");
+    }
     Config::SetBaseOrCurrent(Config::FREE_LOOK_ENABLED, false);
   }
 }
