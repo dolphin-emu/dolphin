@@ -3,12 +3,18 @@
 package org.dolphinemu.dolphinemu.fragments
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Rect
+import android.hardware.display.DisplayManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
+import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -37,6 +43,15 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
     private var launchSystemMenu = false
 
     private var emulationActivity: EmulationActivity? = null
+
+    // The game can render either to this fragment's own SurfaceView or, when enabled and an
+    // external display is connected, to a SurfaceView in a Presentation on that display.
+    private var deviceSurfaceHolder: SurfaceHolder? = null
+    private var externalSurfaceHolder: SurfaceHolder? = null
+    private var activeSurface: Surface? = null
+    private var externalDisplayPresentation: ExternalDisplayPresentation? = null
+    private var isStarted = false
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     private var _binding: FragmentEmulationBinding? = null
     private val binding get() = _binding!!
@@ -101,6 +116,12 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         _binding = null
     }
 
+    override fun onStart() {
+        super.onStart()
+        isStarted = true
+        displayManager.registerDisplayListener(displayListener, mainHandler)
+    }
+
     override fun onResume() {
         super.onResume()
         if (NativeLibrary.IsGameMetadataValid()) {
@@ -108,8 +129,16 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         }
 
         AfterDirectoryInitializationRunner().runWithLifecycle(this) {
+            updateExternalDisplay()
             run(emulationActivity!!.isActivityRecreated)
         }
+    }
+
+    override fun onStop() {
+        isStarted = false
+        displayManager.unregisterDisplayListener(displayListener)
+        dismissExternalDisplay()
+        super.onStop()
     }
 
     override fun onPause() {
@@ -153,16 +182,132 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
         Log.debug("[EmulationFragment] Surface changed. Resolution: $width x $height")
-        NativeLibrary.SurfaceChanged(holder.surface)
-        if (runWhenSurfaceIsValid) {
-            runWithValidSurface()
+        deviceSurfaceHolder = holder
+        // While the game is on an external display, this screen's surface is left unused.
+        if (externalSurfaceHolder == null) {
+            useSurface(holder.surface)
         }
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
         Log.debug("[EmulationFragment] Surface destroyed.")
+        deviceSurfaceHolder = null
+        if (activeSurface === holder.surface) {
+            releaseActiveSurface()
+        }
+    }
+
+    private val externalSurfaceCallback = object : SurfaceHolder.Callback {
+        override fun surfaceCreated(holder: SurfaceHolder) {
+        }
+
+        override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+            Log.debug(
+                "[EmulationFragment] External display surface changed. Resolution: $width x $height"
+            )
+            externalSurfaceHolder = holder
+            useSurface(holder.surface)
+        }
+
+        override fun surfaceDestroyed(holder: SurfaceHolder) {
+            Log.debug("[EmulationFragment] External display surface destroyed.")
+            externalSurfaceHolder = null
+            if (activeSurface === holder.surface) {
+                // Emulation stays paused until the external display is back, or until
+                // updateExternalDisplay moves the game back to this screen because the display
+                // was disconnected.
+                releaseActiveSurface()
+            }
+        }
+    }
+
+    private fun useSurface(surface: Surface) {
+        activeSurface = surface
+        NativeLibrary.SurfaceChanged(surface)
+        if (runWhenSurfaceIsValid) {
+            runWithValidSurface()
+        }
+    }
+
+    private fun releaseActiveSurface() {
+        // Pauses emulation until a new surface is passed to useSurface.
         NativeLibrary.SurfaceDestroyed()
+        activeSurface = null
         runWhenSurfaceIsValid = true
+    }
+
+    private val displayManager: DisplayManager
+        get() = requireContext().getSystemService(DisplayManager::class.java)
+
+    private val displayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) = updateExternalDisplay()
+        override fun onDisplayRemoved(displayId: Int) = updateExternalDisplay()
+        override fun onDisplayChanged(displayId: Int) = updateExternalDisplay()
+    }
+
+    /**
+     * Shows the game on the first presentation display if the user enabled that, and moves it back
+     * to this screen otherwise. Presentations dismiss themselves when their display changes (for
+     * instance when display glasses switch between 2D and 3D), so this is also called again then.
+     */
+    private fun updateExternalDisplay() {
+        if (!isStarted) {
+            return
+        }
+
+        val display = if (BooleanSetting.MAIN_USE_EXTERNAL_DISPLAY.boolean) {
+            displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION).firstOrNull()
+        } else {
+            null
+        }
+
+        val current = externalDisplayPresentation
+        if (current != null && current.isShowing &&
+            current.display.displayId == display?.displayId
+        ) {
+            return
+        }
+        dismissExternalDisplay()
+        if (display == null) {
+            setDeviceSurfaceVisible(true)
+            return
+        }
+
+        // Keep this screen black while an external display is in use, rather than showing a
+        // stale frame or briefly showing the game here whenever the presentation is recreated.
+        setDeviceSurfaceVisible(false)
+
+        val presentation =
+            ExternalDisplayPresentation(requireActivity(), display, externalSurfaceCallback)
+        presentation.setOnDismissListener {
+            if (externalDisplayPresentation === presentation) {
+                externalDisplayPresentation = null
+                mainHandler.post { updateExternalDisplay() }
+            }
+        }
+        try {
+            presentation.show()
+            externalDisplayPresentation = presentation
+            Log.info("[EmulationFragment] Showing game on external display ${display.displayId}")
+        } catch (e: WindowManager.InvalidDisplayException) {
+            Log.warning("[EmulationFragment] Can't show game on external display: ${e.message}")
+            setDeviceSurfaceVisible(true)
+        }
+    }
+
+    private fun setDeviceSurfaceVisible(visible: Boolean) {
+        val binding = _binding ?: return
+        // Hiding the SurfaceView destroys its surface, which surfaceDestroyed handles.
+        binding.surfaceEmulation.visibility = if (visible) View.VISIBLE else View.INVISIBLE
+        binding.root.setBackgroundColor(if (visible) Color.TRANSPARENT else Color.BLACK)
+    }
+
+    private fun dismissExternalDisplay() {
+        val presentation = externalDisplayPresentation
+        externalDisplayPresentation = null
+        if (presentation != null && presentation.isShowing) {
+            presentation.dismiss()
+        }
     }
 
     fun resetEmulation() {

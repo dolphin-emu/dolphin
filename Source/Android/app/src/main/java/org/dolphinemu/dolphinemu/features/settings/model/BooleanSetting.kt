@@ -282,6 +282,12 @@ enum class BooleanSetting(
         "ShowInputOverlay",
         true
     ),
+    MAIN_USE_EXTERNAL_DISPLAY(
+        Settings.FILE_DOLPHIN,
+        Settings.SECTION_INI_ANDROID,
+        "UseExternalDisplay",
+        false
+    ),
     MAIN_IR_ALWAYS_RECENTER(
         Settings.FILE_DOLPHIN,
         Settings.SECTION_INI_ANDROID,
@@ -824,6 +830,12 @@ enum class BooleanSetting(
         false
     ),
     GFX_STEREO_SWAP_EYES(Settings.FILE_GFX, Settings.SECTION_STEREOSCOPY, "StereoSwapEyes", false),
+    GFX_STEREO_PER_EYE_RESOLUTION_FULL(
+        Settings.FILE_GFX,
+        Settings.SECTION_STEREOSCOPY,
+        "StereoPerEyeResolutionFull",
+        false
+    ),
     GFX_HACK_EFB_ACCESS_ENABLE(
         Settings.FILE_GFX,
         Settings.SECTION_GFX_HACKS,
