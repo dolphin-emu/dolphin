@@ -171,8 +171,9 @@ enum
 {
   BBA_NUM_PAGES = 0x10,
   BBA_PAGE_SIZE = 0x100,
-  BBA_MEM_SIZE = BBA_NUM_PAGES * BBA_PAGE_SIZE,
-  BBA_TXFIFO_SIZE = 1518
+  BBA_REGISTERS_SIZE = 0x100,
+  BBA_MEM_SIZE = BBA_REGISTERS_SIZE + BBA_NUM_PAGES * BBA_PAGE_SIZE,
+  BBA_TXFIFO_SIZE = 0x600,
 };
 
 enum
@@ -280,19 +281,6 @@ private:
     u8 hash_status = 0;
   } exi_status;
 
-  struct Descriptor
-  {
-    u32 word;
-
-    void set(u32 const next_page, u32 const packet_length, u32 const status)
-    {
-      word = 0;
-      word |= (status & 0xff) << 24;
-      word |= (packet_length & 0xfff) << 12;
-      word |= next_page & 0xfff;
-    }
-  };
-
   u16 page_ptr(int const index) const { return ((u16)mBbaMem[index + 1] << 8) | mBbaMem[index]; }
 
   bool IsMXCommand(u32 const data);
@@ -307,8 +295,6 @@ private:
   void SendCompleteBack();
   u8 HashIndex(const u8* dest_eth_addr);
   bool RecvMACFilter();
-  void inc_rwp();
-  void set_rwp(u16 value);
   bool RecvHandlePacket();
 
   std::unique_ptr<u8[]> mBbaMem;
