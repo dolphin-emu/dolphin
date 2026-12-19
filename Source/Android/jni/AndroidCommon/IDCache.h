@@ -147,10 +147,6 @@ jmethodID GetPermissionHandlerRequestRecordAudioPermission();
 
 jmethodID GetRunnableRun();
 
-jclass GetAudioUtilsClass();
-jmethodID GetAudioUtilsGetSampleRate();
-jmethodID GetAudioUtilsGetFramesPerBuffer();
-
 jclass GetTitleDatabaseClass();
 jfieldID GetTitleDatabasePointer();
 jmethodID GetTitleDatabaseConstructor();
