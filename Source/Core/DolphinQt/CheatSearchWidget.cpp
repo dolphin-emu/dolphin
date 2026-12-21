@@ -225,12 +225,13 @@ void CheatSearchWidget::CreateWidgets()
   value_layout->addWidget(m_compare_type_dropdown);
 
   m_value_source_dropdown = new QComboBox();
-  m_value_source_dropdown->addItem(
-      tr("this value:"), QVariant::fromValue(Cheats::FilterType::CompareAgainstSpecificValue));
-  m_value_source_dropdown->addItem(
-      tr("last value"), QVariant::fromValue(Cheats::FilterType::CompareAgainstLastValue));
   m_value_source_dropdown->addItem(tr("any value"),
                                    QVariant::fromValue(Cheats::FilterType::DoNotFilter));
+  m_value_source_dropdown->addItem(
+      tr("last value"), QVariant::fromValue(Cheats::FilterType::CompareAgainstLastValue));
+  m_value_source_dropdown->addItem(
+      tr("this value:"), QVariant::fromValue(Cheats::FilterType::CompareAgainstSpecificValue));
+
   value_layout->addWidget(m_value_source_dropdown);
 
   m_given_value_text = new QLineEdit();
