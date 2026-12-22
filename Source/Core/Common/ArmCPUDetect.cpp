@@ -235,6 +235,11 @@ void CPUInfo::Detect()
   bSHA1 = true;
   bSHA2 = true;
   bCRC32 = true;
+
+  int afp = 0;
+  size_t afp_len = sizeof(afp);
+  if (sysctlbyname("hw.optional.arm.FEAT_AFP", &afp, &afp_len, nullptr, 0) == 0)
+    bAFP = afp != 0;
 #elif defined(_WIN32)
   // NOTE All this info is from cpu core 0 only.
 
