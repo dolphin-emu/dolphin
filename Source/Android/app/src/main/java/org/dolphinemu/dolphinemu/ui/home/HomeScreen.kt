@@ -39,7 +39,9 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -109,10 +112,13 @@ fun HomeScreen(
 ) {
     val platforms by viewModel.platforms.collectAsStateWithLifecycle()
     val viewOptions by viewModel.viewOptions.collectAsStateWithLifecycle()
+    val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
 
     HomeScreen(
         platforms = platforms,
         viewOptions = viewOptions,
+        isRefreshing = isRefreshing,
+        onRefresh = viewModel::refresh,
         onTitleClick = onTitleClick,
         onViewOptionsClick = onViewOptionsClick,
         onSettingsClick = onSettingsClick,
@@ -128,6 +134,8 @@ fun HomeScreen(
 private fun HomeScreen(
     platforms: List<Platform>,
     viewOptions: ViewOptions,
+    isRefreshing: Boolean,
+    onRefresh: () -> Unit,
     onTitleClick: () -> Unit,
     onViewOptionsClick: () -> Unit,
     onSettingsClick: () -> Unit,
@@ -231,50 +239,58 @@ private fun HomeScreen(
             }
         },
     ) { contentPadding ->
-        HorizontalPager(
-            state = pagerState,
-            flingBehavior = PagerDefaults.flingBehavior(
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = onRefresh,
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            HorizontalPager(
                 state = pagerState,
-                snapPositionalThreshold = HomeScreenStyle.current.pageSwipeThreshold,
-            ),
-            modifier = Modifier.fillMaxSize()
-        ) { page ->
-            val gameFiles = platforms[page].games
-            if (gameFiles.isEmpty()) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .padding(contentPadding)
-                        .fillMaxSize(),
-                ) {
-                    AddGamesButton(onClick = onAddGamesClick)
-                }
-            } else {
-                val layoutDirection = LocalLayoutDirection.current
-                val coverPadding = HomeScreenStyle.current.coverPadding
-                LazyVerticalGrid(
-                    state = scrollStates[page],
-                    columns = GridCells.Adaptive(minSize = HomeScreenStyle.current.minCoverWidth),
-                    contentPadding = PaddingValues(
-                        start = (contentPadding.calculateStartPadding(layoutDirection) - coverPadding)
-                            .coerceAtLeast(0.dp),
-                        top = contentPadding.calculateTopPadding(),
-                        end = (contentPadding.calculateEndPadding(layoutDirection) - coverPadding)
-                            .coerceAtLeast(0.dp),
-                        bottom = (contentPadding.calculateBottomPadding() - coverPadding)
-                            .coerceAtLeast(0.dp),
-                    ),
-                    horizontalArrangement = Arrangement.spacedBy(HomeScreenStyle.current.coverSpacing),
-                    verticalArrangement = Arrangement.spacedBy(HomeScreenStyle.current.coverSpacing),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(gameFiles, key = { it.getPath() }) { gameFile ->
-                        GameItem(
-                            gameFile = gameFile,
-                            showTitle = viewOptions.showTitles,
-                            onClick = { onGameClick(gameFile) },
-                            onLongClick = { gamePropertiesSheetGamePath = gameFile.getPath() },
-                        )
+                flingBehavior = PagerDefaults.flingBehavior(
+                    state = pagerState,
+                    snapPositionalThreshold = HomeScreenStyle.current.pageSwipeThreshold,
+                ),
+                modifier = Modifier.fillMaxSize()
+            ) { page ->
+                val gameFiles = platforms[page].games
+                if (gameFiles.isEmpty()) {
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .padding(contentPadding)
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        AddGamesButton(onClick = onAddGamesClick)
+                    }
+                } else {
+                    val layoutDirection = LocalLayoutDirection.current
+                    val coverPadding = HomeScreenStyle.current.coverPadding
+                    LazyVerticalGrid(
+                        state = scrollStates[page],
+                        columns = GridCells.Adaptive(minSize = HomeScreenStyle.current.minCoverWidth),
+                        contentPadding = PaddingValues(
+                            start = (contentPadding.calculateStartPadding(layoutDirection) - coverPadding)
+                                .coerceAtLeast(0.dp),
+                            top = contentPadding.calculateTopPadding(),
+                            end = (contentPadding.calculateEndPadding(layoutDirection) - coverPadding)
+                                .coerceAtLeast(0.dp),
+                            bottom = (contentPadding.calculateBottomPadding() - coverPadding)
+                                .coerceAtLeast(0.dp),
+                        ),
+                        horizontalArrangement = Arrangement.spacedBy(HomeScreenStyle.current.coverSpacing),
+                        verticalArrangement = Arrangement.spacedBy(HomeScreenStyle.current.coverSpacing),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(gameFiles, key = { it.getPath() }) { gameFile ->
+                            GameItem(
+                                gameFile = gameFile,
+                                showTitle = viewOptions.showTitles,
+                                onClick = { onGameClick(gameFile) },
+                                onLongClick = { gamePropertiesSheetGamePath = gameFile.getPath() },
+                            )
+                        }
                     }
                 }
             }

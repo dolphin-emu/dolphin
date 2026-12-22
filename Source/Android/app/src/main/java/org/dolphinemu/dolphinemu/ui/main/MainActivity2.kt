@@ -79,6 +79,7 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
 
         if (!GameFileCacheManager.isFirstLoadDone()) {
             GameFileCacheManager.startLoad()
+            GameFileCacheManager.startRescan()
             GameFileCacheManager.isLoading().asFlow().first { !it }
         }
     }

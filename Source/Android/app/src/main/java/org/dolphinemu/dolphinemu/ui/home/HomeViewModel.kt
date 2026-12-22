@@ -33,6 +33,17 @@ class HomeViewModel(
 
     val viewOptions = viewOptionsStore.options
 
+    val isRefreshing = GameFileCacheManager.isRescanning().asFlow()
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(),
+            GameFileCacheManager.isRescanning().value ?: false
+        )
+
+    fun refresh() {
+        GameFileCacheManager.startRescan()
+    }
+
     private fun toPlatforms(games: Array<GameFile>): List<Platform> {
         val groupedGames = games.groupBy { GamePlatform.fromInt(it.getPlatform()).toPlatformTab() }
         return PlatformTab.entries.map {
