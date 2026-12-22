@@ -2,11 +2,13 @@
 
 package org.dolphinemu.dolphinemu.ui.main
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.asFlow
@@ -25,6 +27,7 @@ import org.dolphinemu.dolphinemu.ui.home.WiiSystemActions
 import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization.DirectoryInitializationState
+import org.dolphinemu.dolphinemu.utils.PermissionsHandler
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 
 class MainActivity2 : AppCompatActivity(), ThemeProvider {
@@ -33,6 +36,14 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
     private val gameFolderPicker = GameFolderPicker(this)
     private val wiiSystemActions = WiiSystemActions(this)
     private val gamePropertiesActions = GamePropertiesActions(this)
+
+    private val requestWritePermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) {
+                PermissionsHandler.setWritePermissionDenied()
+            }
+            DirectoryInitialization.start(this)
+        }
 
     private var loaded = false
 
@@ -43,8 +54,13 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        if (savedInstanceState == null && DirectoryInitialization.isWaitingForWriteAccess(this)) {
+            requestWritePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        }
+
         lifecycleScope.launch {
             awaitGamesLoaded()
+            ThemeHelper.setCorrectTheme(this@MainActivity2)
             loaded = true
             showContent()
         }
@@ -90,6 +106,10 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
     override fun onResume() {
         ThemeHelper.setCorrectTheme(this)
         super.onResume()
+
+        if (DirectoryInitialization.shouldStart(this)) {
+            DirectoryInitialization.start(this)
+        }
     }
 
     override fun onStop() {
