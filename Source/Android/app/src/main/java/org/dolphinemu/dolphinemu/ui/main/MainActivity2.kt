@@ -28,6 +28,7 @@ import org.dolphinemu.dolphinemu.ui.theme.DolphinTheme
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization.DirectoryInitializationState
 import org.dolphinemu.dolphinemu.utils.PermissionsHandler
+import org.dolphinemu.dolphinemu.utils.StartupHandler
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 
 class MainActivity2 : AppCompatActivity(), ThemeProvider {
@@ -56,6 +57,10 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
 
         if (savedInstanceState == null && DirectoryInitialization.isWaitingForWriteAccess(this)) {
             requestWritePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        }
+
+        if (savedInstanceState == null) {
+            StartupHandler.HandleInit(this)
         }
 
         lifecycleScope.launch {
