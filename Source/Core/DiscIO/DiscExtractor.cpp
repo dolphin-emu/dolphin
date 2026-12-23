@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstring>
+#include <filesystem>
 #include <functional>
 #include <optional>
 #include <string>
@@ -15,6 +16,7 @@
 #include "Common/CommonTypes.h"
 #include "Common/FileUtil.h"
 #include "Common/IOFile.h"
+#include "Common/StringUtil.h"
 #include "DiscIO/DiscUtils.h"
 #include "DiscIO/Enums.h"
 #include "DiscIO/Filesystem.h"
@@ -98,6 +100,17 @@ bool ExportFile(const Volume& volume, const Partition& partition, std::string_vi
   return ExportFile(volume, partition, file_system->FindFileInfo(path).get(), export_filename);
 }
 
+namespace
+{
+bool IsPathWithin(const std::string& root, const std::string& path)
+{
+  std::error_code error;
+  const std::filesystem::path relative_path =
+      std::filesystem::relative(StringToPath(path), StringToPath(root), error);
+  return !error && !relative_path.empty() && *relative_path.begin() != "..";
+}
+}  // namespace
+
 void ExportDirectory(const Volume& volume, const Partition& partition, const FileInfo& directory,
                      bool recursive, const std::string& filesystem_path,
                      const std::string& export_folder,
@@ -106,6 +119,12 @@ void ExportDirectory(const Volume& volume, const Partition& partition, const Fil
   std::string export_root = export_folder + '/';
   if (directory.IsDirectory() && !directory.IsRoot())
     export_root += directory.GetName() + '/';
+
+  if (!IsPathWithin(export_folder, export_root))
+  {
+    ERROR_LOG_FMT(DISCIO, "Refusing to export unsafe path {}", export_root);
+    return;
+  }
 
   File::CreateFullPath(export_root);
 
@@ -117,6 +136,12 @@ void ExportDirectory(const Volume& volume, const Partition& partition, const Fil
 
     if (update_progress(path))
       return;
+
+    if (!IsPathWithin(export_root, export_path))
+    {
+      ERROR_LOG_FMT(DISCIO, "Refusing to export unsafe path {}", export_path);
+      continue;
+    }
 
     DEBUG_LOG_FMT(DISCIO, "{}", export_path);
 
