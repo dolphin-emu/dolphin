@@ -55,6 +55,15 @@ static bool SysctlByName(std::string* value, const std::string& name)
   return true;
 }
 
+static bool SysctlByName(int* value, const std::string& name)
+{
+  size_t value_len = sizeof(int);
+  if (sysctlbyname(name.c_str(), value, &value_len, nullptr, 0))
+    return false;
+
+  return true;
+}
+
 #endif
 
 #if defined(_WIN32)
@@ -235,6 +244,12 @@ void CPUInfo::Detect()
   bSHA1 = true;
   bSHA2 = true;
   bCRC32 = true;
+
+  int has_cssc = 0;
+  if (SysctlByName(&has_cssc, "hw.optional.arm.FEAT_CSSC"))
+  {
+    bCSSC = has_cssc == 1;
+  }
 #elif defined(_WIN32)
   // NOTE All this info is from cpu core 0 only.
 
