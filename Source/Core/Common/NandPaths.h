@@ -38,8 +38,14 @@ std::string GetMiiDatabasePath(std::optional<FromWhichRoot> from = {});
 bool IsTitlePath(const std::string& path, std::optional<FromWhichRoot> from = {},
                  u64* title_id = nullptr);
 
+enum class EscapeMode
+{
+  Roundtrip,               // In addition to escaping unsafe or invalid characters, escapes "__".
+  DoNotEscapeUnderscores,  // Underscores are never escaped. Might not roundtrip correctly.
+};
+
 // Escapes characters that are invalid or have special meanings in the host file system
-std::string EscapeFileName(const std::string& filename);
+std::string EscapeFileName(const std::string& filename, EscapeMode mode = EscapeMode::Roundtrip);
 // Escapes characters that are invalid or have special meanings in the host file system
 std::string EscapePath(const std::string& path);
 // Reverses escaping done by EscapeFileName

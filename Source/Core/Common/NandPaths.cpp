@@ -122,19 +122,24 @@ static bool IsIllegalCharacter(char c)
   return static_cast<unsigned char>(c) <= 0x1F || Common::Contains(illegal_chars, c);
 }
 
-std::string EscapeFileName(const std::string& filename)
+std::string EscapeFileName(const std::string& filename, EscapeMode mode)
 {
   // Prevent paths from containing special names like ., .., ..., ...., and so on
   if (std::ranges::all_of(filename, [](char c) { return c == '.'; }))
     return ReplaceAll(filename, ".", "__2e__");
 
   // Escape all double underscores since we will use double underscores for our escape sequences
-  std::string filename_with_escaped_double_underscores = ReplaceAll(filename, "__", "__5f____5f__");
+  std::string filename_with_escaped_double_underscores;
+  if (mode == EscapeMode::Roundtrip)
+    filename_with_escaped_double_underscores = ReplaceAll(filename, "__", "__5f____5f__");
+
+  const std::string& filename2 =
+      mode == EscapeMode::Roundtrip ? filename_with_escaped_double_underscores : filename;
 
   // Escape all other characters that need to be escaped
   std::string result;
-  result.reserve(filename_with_escaped_double_underscores.size());
-  for (char c : filename_with_escaped_double_underscores)
+  result.reserve(filename2.size());
+  for (char c : filename2)
   {
     if (IsIllegalCharacter(c))
       result.append(fmt::format("__{:02x}__", c));
