@@ -130,6 +130,14 @@ bool BootCore(Core::System& system, std::unique_ptr<BootParameters> boot,
   if (system.IsWii() && DiscIO::IsNTSC(StartUp.m_region) && Config::Get(Config::SYSCONF_PAL60))
     Config::SetCurrent(Config::SYSCONF_PAL60, false);
 
+  // 50Hz progressive scan is not a valid setting on real consoles.
+  // It causes the "Visual Controller Test" homebrew to just show a black screen.
+  if (system.IsWii() && StartUp.m_region == DiscIO::Region::PAL &&
+      !Config::Get(Config::SYSCONF_PAL60) && Config::Get(Config::SYSCONF_PROGRESSIVE_SCAN))
+  {
+    Config::SetCurrent(Config::SYSCONF_PROGRESSIVE_SCAN, false);
+  }
+
   // Disable loading time emulation for Riivolution-patched games until we have proper emulation.
   if (!boot->riivolution_patches.empty())
     Config::SetCurrent(Config::MAIN_FAST_DISC_SPEED, true);
