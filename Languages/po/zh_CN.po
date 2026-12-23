@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dolphin Emulator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:57+0100\n"
+"POT-Creation-Date: 2026-12-23 14:49+0100\n"
 "PO-Revision-Date: 2013-01-23 13:48+0000\n"
 "Last-Translator: Ryan Zhou <sentret_c@sina.cn>, 2013-2020,2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/dolphinemu/dolphin-"
@@ -102,8 +102,8 @@ msgstr "解包 SD 卡"
 #: Source/Core/Common/MsgHandler.cpp:57
 #: Source/Core/DolphinQt/GameList/GameList.cpp:738
 #: Source/Core/DolphinQt/GameList/GameList.cpp:799
-#: Source/Core/DolphinQt/MenuBar.cpp:1516
-#: Source/Core/DolphinQt/MenuBar.cpp:1758
+#: Source/Core/DolphinQt/MenuBar.cpp:1514
+#: Source/Core/DolphinQt/MenuBar.cpp:1756
 msgid "Information"
 msgstr "信息"
 
@@ -122,7 +122,7 @@ msgstr "询问"
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:393
 #: Source/Core/DolphinQt/MainWindow.cpp:1189
 #: Source/Core/DolphinQt/MainWindow.cpp:1196
-#: Source/Core/DolphinQt/MenuBar.cpp:1747
+#: Source/Core/DolphinQt/MenuBar.cpp:1745
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:470
 msgid "Warning"
 msgstr "警告"
@@ -311,7 +311,7 @@ msgstr "无音频输出"
 
 #: Source/Core/Core/Config/MainSettings.h:22
 msgid "WASAPI (Exclusive Mode)"
-msgstr "WASAPI （独占模式）"
+msgstr "WASAPI (独占模式)"
 
 #: Source/Core/Core/ConfigManager.cpp:411
 msgid "This WAD is not valid."
@@ -580,13 +580,13 @@ msgstr "停止"
 
 #: Source/Core/Core/HotkeyManager.cpp:32
 msgid "Emulation Menu"
-msgstr ""
+msgstr "模拟菜单"
 
 #: Source/Core/Core/HotkeyManager.cpp:34
 msgid "Toggle Fullscreen"
 msgstr "切换全屏"
 
-#: Source/Core/Core/HotkeyManager.cpp:35 Source/Core/DolphinQt/MenuBar.cpp:396
+#: Source/Core/Core/HotkeyManager.cpp:35 Source/Core/DolphinQt/MenuBar.cpp:395
 msgid "Take Screenshot"
 msgstr "屏幕截图"
 
@@ -1030,11 +1030,11 @@ msgstr "载入最近状态 10"
 msgid "Save Oldest State"
 msgstr "保存到最早状态存档"
 
-#: Source/Core/Core/HotkeyManager.cpp:183 Source/Core/DolphinQt/MenuBar.cpp:415
+#: Source/Core/Core/HotkeyManager.cpp:183 Source/Core/DolphinQt/MenuBar.cpp:413
 msgid "Undo Load State"
 msgstr "撤销载入状态"
 
-#: Source/Core/Core/HotkeyManager.cpp:184 Source/Core/DolphinQt/MenuBar.cpp:432
+#: Source/Core/Core/HotkeyManager.cpp:184 Source/Core/DolphinQt/MenuBar.cpp:430
 msgid "Undo Save State"
 msgstr "撤销保存状态"
 
@@ -1097,7 +1097,7 @@ msgstr "热键"
 
 #: Source/Core/Core/HotkeyManager.cpp:300
 #: Source/Core/Core/HotkeyManager.cpp:302
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:206
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:210
 #: Source/Core/DolphinQt/Config/Graphics/GraphicsPane.cpp:58
 #: Source/Core/DolphinQt/Config/Graphics/PostProcessingConfigWindow.cpp:122
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGeneral.cpp:21
@@ -1169,7 +1169,7 @@ msgid "Graphics Toggles"
 msgstr "图形切换"
 
 #: Source/Core/Core/HotkeyManager.cpp:317
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:571
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:576
 #: Source/Core/DolphinQt/Config/Mapping/HotkeyGraphics.cpp:27
 msgid "Internal Resolution"
 msgstr "内部分辨率"
@@ -1338,7 +1338,7 @@ msgid ""
 "Dolphin was built with Cubeb disabled. The Microphone device cannot be used."
 msgstr "Dolphin 在构建时禁用了 Cubeb。因此无法使用麦克风设备。"
 
-#: Source/Core/Core/HW/EXI/EXI_DeviceEthernet.cpp:76
+#: Source/Core/Core/HW/EXI/EXI_DeviceEthernet.cpp:84
 #, c++-format
 msgid ""
 "BBA MAC address {0} invalid for XLink Kai. A valid Nintendo GameCube MAC "
@@ -2025,8 +2025,8 @@ msgstr "水平视野"
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:240
 #: Source/Core/Core/HW/WiimoteEmu/WiimoteEmu.cpp:248
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/ControlGroup.cpp:40
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:47
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:56
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:48
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:57
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/Force.cpp:59
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/IMUCursor.cpp:34
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/Tilt.cpp:28
@@ -2419,7 +2419,7 @@ msgid "Could not create peer."
 msgstr "无法创建对等点。"
 
 #: Source/Core/Core/NetPlayClient.cpp:172
-#: Source/Core/Core/NetPlayClient.cpp:236
+#: Source/Core/Core/NetPlayClient.cpp:235
 msgid "Could not communicate with host."
 msgstr "无法与主机通信。"
 
@@ -2431,143 +2431,143 @@ msgstr ""
 "主机代码太长。\n"
 "请重新检查你是否有正确的代码。"
 
-#: Source/Core/Core/NetPlayClient.cpp:279
+#: Source/Core/Core/NetPlayClient.cpp:278
 msgid "The server is full."
 msgstr "服务器已满。"
 
-#: Source/Core/Core/NetPlayClient.cpp:283
+#: Source/Core/Core/NetPlayClient.cpp:282
 msgid "The server and client's NetPlay versions are incompatible."
 msgstr "服务器与客户端的联机版本不兼容。"
 
-#: Source/Core/Core/NetPlayClient.cpp:286
+#: Source/Core/Core/NetPlayClient.cpp:285
 msgid "The game is currently running."
 msgstr "游戏当前正在运行。"
 
-#: Source/Core/Core/NetPlayClient.cpp:289
+#: Source/Core/Core/NetPlayClient.cpp:288
 msgid "Nickname is too long."
 msgstr "昵称太长。"
 
-#: Source/Core/Core/NetPlayClient.cpp:292
+#: Source/Core/Core/NetPlayClient.cpp:291
 msgid "The server sent an unknown error message."
 msgstr "服务器发送了一个未知错误消息。"
 
-#: Source/Core/Core/NetPlayClient.cpp:476
+#: Source/Core/Core/NetPlayClient.cpp:475
 #, c++-format
 msgid "Unknown message received with id : {0}"
 msgstr "收到未知的消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1042
+#: Source/Core/Core/NetPlayClient.cpp:1031
 #, c++-format
 msgid "Unknown SYNC_SAVE_DATA message received with id: {0}"
 msgstr "收到未知的 同步_存档_数据 消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1057
+#: Source/Core/Core/NetPlayClient.cpp:1046
 msgid "Synchronizing save data..."
 msgstr "正在同步存档数据..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1089
+#: Source/Core/Core/NetPlayClient.cpp:1078
 msgid "Failed to delete NetPlay memory card. Verify your write permissions."
 msgstr "删除联机存储卡失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1113
+#: Source/Core/Core/NetPlayClient.cpp:1102
 msgid "Failed to reset NetPlay GCI folder. Verify your write permissions."
 msgstr "重置联机 GCI 文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1144
+#: Source/Core/Core/NetPlayClient.cpp:1133
 msgid "Failed to reset NetPlay NAND folder. Verify your write permissions."
 msgstr "重置联机 NAND 文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1150
+#: Source/Core/Core/NetPlayClient.cpp:1139
 msgid "Failed to reset NetPlay redirect folder. Verify your write permissions."
 msgstr "重置联机重定向文件夹失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1180
+#: Source/Core/Core/NetPlayClient.cpp:1176
 msgid "Failed to write Mii data."
 msgstr "写入 Mii 数据失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1271
+#: Source/Core/Core/NetPlayClient.cpp:1302
 msgid "Failed to write Wii save."
 msgstr "写入 Wii 存档失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1284
+#: Source/Core/Core/NetPlayClient.cpp:1321
 msgid "Failed to write redirected save."
 msgstr "写入重定向存档失败。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1305
+#: Source/Core/Core/NetPlayClient.cpp:1342
 #, c++-format
 msgid ""
 "Failed to delete NetPlay GBA{0} save file. Verify your write permissions."
 msgstr "删除联机 GBA{0} 存档文件失败。请验证你的写入权限。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1347
+#: Source/Core/Core/NetPlayClient.cpp:1384
 #, c++-format
 msgid "Unknown SYNC_CODES message received with id: {0}"
 msgstr "收到未知的 同步_代码 消息，ID：{0}"
 
-#: Source/Core/Core/NetPlayClient.cpp:1380
+#: Source/Core/Core/NetPlayClient.cpp:1417
 msgid "Synchronizing Gecko codes..."
 msgstr "正在同步 Gecko 代码..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1447
+#: Source/Core/Core/NetPlayClient.cpp:1484
 msgid "Synchronizing AR codes..."
 msgstr "正在同步 AR 代码..."
 
-#: Source/Core/Core/NetPlayClient.cpp:1607
+#: Source/Core/Core/NetPlayClient.cpp:1644
 msgid "Quality of Service (QoS) was successfully enabled."
 msgstr "已成功启用服务质量 (QoS)。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1611
+#: Source/Core/Core/NetPlayClient.cpp:1648
 msgid "Quality of Service (QoS) couldn't be enabled."
 msgstr "无法启用服务质量 (QoS)。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1761
+#: Source/Core/Core/NetPlayClient.cpp:1798
 msgid "Game is already running!"
 msgstr "游戏已经运行!"
 
-#: Source/Core/Core/NetPlayClient.cpp:1829
+#: Source/Core/Core/NetPlayClient.cpp:1866
 msgid "Data received!"
 msgstr "数据已接收！"
 
-#: Source/Core/Core/NetPlayClient.cpp:1830
+#: Source/Core/Core/NetPlayClient.cpp:1867
 msgid "Error processing data."
 msgstr "处理数据时出错。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1858
+#: Source/Core/Core/NetPlayClient.cpp:1895
 msgid "Error processing codes."
 msgstr "处理代码时出错。"
 
-#: Source/Core/Core/NetPlayClient.cpp:1871
+#: Source/Core/Core/NetPlayClient.cpp:1908
 msgid "Codes received!"
 msgstr "代码已接收！"
 
-#: Source/Core/Core/NetPlayClient.cpp:1939
+#: Source/Core/Core/NetPlayClient.cpp:1976
 msgid "Traversal server timed out connecting to the host"
 msgstr "穿透服务器与主机连接超时"
 
-#: Source/Core/Core/NetPlayClient.cpp:1942
+#: Source/Core/Core/NetPlayClient.cpp:1979
 msgid "Server rejected traversal attempt"
 msgstr "穿透尝试被服务器拒绝"
 
-#: Source/Core/Core/NetPlayClient.cpp:1945
+#: Source/Core/Core/NetPlayClient.cpp:1982
 msgid "Invalid host"
 msgstr "无效主机"
 
-#: Source/Core/Core/NetPlayClient.cpp:1948
+#: Source/Core/Core/NetPlayClient.cpp:1985
 #, c++-format
 msgid "Unknown error {0:x}"
 msgstr "未知错误 {0:x}"
 
-#: Source/Core/Core/NetPlayCommon.cpp:27
+#: Source/Core/Core/NetPlayCommon.cpp:26
 #, c++-format
 msgid "Failed to open file \"{0}\"."
 msgstr "打开文件 “{0}” 失败。"
 
-#: Source/Core/Core/NetPlayCommon.cpp:61
+#: Source/Core/Core/NetPlayCommon.cpp:60
 #, c++-format
 msgid "Error reading file: {0}"
 msgstr "读取文件时出错：{0}"
 
-#: Source/Core/Core/NetPlayCommon.cpp:68 Source/Core/Core/NetPlayCommon.cpp:152
+#: Source/Core/Core/NetPlayCommon.cpp:67 Source/Core/Core/NetPlayCommon.cpp:151
 msgid "Internal LZO Error - compression failed"
 msgstr "内部 LZO 错误 - 压缩失败"
 
@@ -2577,12 +2577,12 @@ msgid "Failed to open file \"{0}\". Verify your write permissions."
 msgstr "打开文件 “{0}” 失败。请验证你的写入权限。"
 
 #: Source/Core/Core/NetPlayCommon.cpp:216
-#: Source/Core/Core/NetPlayCommon.cpp:315
+#: Source/Core/Core/NetPlayCommon.cpp:316
 msgid "Internal LZO Error - decompression failed"
 msgstr "内部 LZO 错误 - 解压失败"
 
 #: Source/Core/Core/NetPlayCommon.cpp:222
-#: Source/Core/Core/NetPlayCommon.cpp:321
+#: Source/Core/Core/NetPlayCommon.cpp:322
 msgid "LZO error - output is too large"
 msgstr "LZO 错误 - 输出过大"
 
@@ -2591,68 +2591,68 @@ msgstr "LZO 错误 - 输出过大"
 msgid "Error writing file: {0}"
 msgstr "写入文件时出错：{0}"
 
-#: Source/Core/Core/NetPlayCommon.cpp:332
+#: Source/Core/Core/NetPlayCommon.cpp:333
 msgid "LZO error - output size mismatch"
 msgstr "LZO 错误 - 输出大小不匹配"
 
-#: Source/Core/Core/NetPlayServer.cpp:127
+#: Source/Core/Core/NetPlayServer.cpp:128
 msgid "Enet Didn't Initialize"
 msgstr "Enet 没有初始化"
 
-#: Source/Core/Core/NetPlayServer.cpp:1175
+#: Source/Core/Core/NetPlayServer.cpp:1181
 msgid "All players' saves synchronized."
 msgstr "所有玩家存档已同步。"
 
-#: Source/Core/Core/NetPlayServer.cpp:1196
+#: Source/Core/Core/NetPlayServer.cpp:1202
 #, c++-format
 msgid "{0} failed to synchronize."
 msgstr "{0} 同步失败。"
 
-#: Source/Core/Core/NetPlayServer.cpp:1205
+#: Source/Core/Core/NetPlayServer.cpp:1211
 #, c++-format
 msgid ""
 "Unknown SYNC_SAVE_DATA message with id:{0} received from player:{1} Kicking "
 "player!"
 msgstr "收到未知的 同步_存档_数据 消息，ID：{0} 来自玩家：{1} 剔除玩家！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1233
+#: Source/Core/Core/NetPlayServer.cpp:1239
 msgid "All players' codes synchronized."
 msgstr "所有玩家代码已同步。"
 
-#: Source/Core/Core/NetPlayServer.cpp:1254
+#: Source/Core/Core/NetPlayServer.cpp:1260
 #, c++-format
 msgid "{0} failed to synchronize codes."
 msgstr "{0} 同步代码失败。"
 
-#: Source/Core/Core/NetPlayServer.cpp:1262
+#: Source/Core/Core/NetPlayServer.cpp:1268
 #, c++-format
 msgid ""
 "Unknown SYNC_GECKO_CODES message with id:{0} received from player:{1} "
 "Kicking player!"
 msgstr "收到未知的 同步_GECKO_代码 消息，ID：{0} 来自玩家：{1} 剔除玩家！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1270
+#: Source/Core/Core/NetPlayServer.cpp:1276
 #, c++-format
 msgid "Unknown message with id:{0} received from player:{1} Kicking player!"
 msgstr "收到未知的消息，ID：{0} 来自玩家：{1} 剔除玩家！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1364
-#: Source/Core/Core/NetPlayServer.cpp:1743
-#: Source/Core/Core/NetPlayServer.cpp:2071
+#: Source/Core/Core/NetPlayServer.cpp:1370
+#: Source/Core/Core/NetPlayServer.cpp:1749
+#: Source/Core/Core/NetPlayServer.cpp:2077
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:487
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:884
 msgid "Selected game doesn't exist in game list!"
 msgstr "所选游戏在游戏列表中不存在！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1528
+#: Source/Core/Core/NetPlayServer.cpp:1534
 msgid "Error collecting save data!"
 msgstr "收集存档数据时出错！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1550
+#: Source/Core/Core/NetPlayServer.cpp:1556
 msgid "Error synchronizing save data!"
 msgstr "同步存档数据时出错！"
 
-#: Source/Core/Core/NetPlayServer.cpp:1564
+#: Source/Core/Core/NetPlayServer.cpp:1570
 msgid "Error synchronizing cheat codes!"
 msgstr "同步保存金手指代码时出错！"
 
@@ -3009,8 +3009,8 @@ msgid ""
 "Example: {2}"
 msgstr ""
 "{0} 缺少序列号和/或版本数据\n"
-"下载时请在 dat 文件网址后附加 “{0}”（不带引号）\n"
-"例如：{2}"
+"下载时请在 datfile URL 后附加 “{1}” (不带引号)\n"
+"例如: {2}"
 
 #: Source/Core/DiscIO/VolumeVerifier.cpp:337
 msgid "Good dump"
@@ -3692,12 +3692,12 @@ msgstr ""
 
 #: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:134
 msgid "Play Sounds for Notifications"
-msgstr ""
+msgstr "播放提示音"
 
 #: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:136
 msgid ""
 "Play audio cues for unlocking achievements and submitting to leaderboards."
-msgstr ""
+msgstr "在解锁成就和提交到排行榜时播放声音提示"
 
 #. i18n: Settings that affect the functionality of unlocking achievements.
 #: Source/Core/DolphinQt/Achievements/AchievementSettingsWidget.cpp:147
@@ -4129,7 +4129,7 @@ msgstr "写入（部分）值时出错。"
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:240
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1015
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:243
-#: Source/Core/DolphinQt/MenuBar.cpp:730
+#: Source/Core/DolphinQt/MenuBar.cpp:728
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:93
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:102
 msgid "Description"
@@ -4144,7 +4144,7 @@ msgstr "说明"
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:188
 #: Source/Core/DolphinQt/Debugger/ThreadWidget.cpp:240
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:91
-#: Source/Core/DolphinQt/MenuBar.cpp:1073
+#: Source/Core/DolphinQt/MenuBar.cpp:1071
 msgid "Address"
 msgstr "地址"
 
@@ -4306,16 +4306,16 @@ msgstr ""
 #: Source/Core/DolphinQt/Debugger/BranchWatchDialog.cpp:1103
 #: Source/Core/DolphinQt/Debugger/BreakpointDialog.cpp:251
 #: Source/Core/DolphinQt/Debugger/JITWidget.cpp:368
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:750
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:756
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:765
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:777
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:796
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:802
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:817
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:825
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:941
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:948
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:751
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:757
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:766
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:778
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:797
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:803
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:818
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:826
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:942
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:949
 #: Source/Core/DolphinQt/Debugger/RegisterColumn.cpp:86
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:283
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:433
@@ -4333,18 +4333,18 @@ msgstr ""
 #: Source/Core/DolphinQt/MainWindow.cpp:1705
 #: Source/Core/DolphinQt/MainWindow.cpp:1811
 #: Source/Core/DolphinQt/MainWindow.cpp:1919
-#: Source/Core/DolphinQt/MenuBar.cpp:223 Source/Core/DolphinQt/MenuBar.cpp:1433
-#: Source/Core/DolphinQt/MenuBar.cpp:1523
-#: Source/Core/DolphinQt/MenuBar.cpp:1546
-#: Source/Core/DolphinQt/MenuBar.cpp:1561
-#: Source/Core/DolphinQt/MenuBar.cpp:1592
-#: Source/Core/DolphinQt/MenuBar.cpp:1617
-#: Source/Core/DolphinQt/MenuBar.cpp:1834
-#: Source/Core/DolphinQt/MenuBar.cpp:1846
-#: Source/Core/DolphinQt/MenuBar.cpp:1858
-#: Source/Core/DolphinQt/MenuBar.cpp:1880
-#: Source/Core/DolphinQt/MenuBar.cpp:1906
-#: Source/Core/DolphinQt/MenuBar.cpp:1958
+#: Source/Core/DolphinQt/MenuBar.cpp:222 Source/Core/DolphinQt/MenuBar.cpp:1431
+#: Source/Core/DolphinQt/MenuBar.cpp:1521
+#: Source/Core/DolphinQt/MenuBar.cpp:1544
+#: Source/Core/DolphinQt/MenuBar.cpp:1559
+#: Source/Core/DolphinQt/MenuBar.cpp:1590
+#: Source/Core/DolphinQt/MenuBar.cpp:1615
+#: Source/Core/DolphinQt/MenuBar.cpp:1832
+#: Source/Core/DolphinQt/MenuBar.cpp:1844
+#: Source/Core/DolphinQt/MenuBar.cpp:1856
+#: Source/Core/DolphinQt/MenuBar.cpp:1878
+#: Source/Core/DolphinQt/MenuBar.cpp:1904
+#: Source/Core/DolphinQt/MenuBar.cpp:1956
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:311
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:478
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:731
@@ -4423,6 +4423,10 @@ msgstr "其他输入源"
 msgid "SDL Controller Settings"
 msgstr "SDL 控制器设置"
 
+#: Source/Core/DolphinQt/Config/ConfigControls/ConfigControl.h:65
+msgid "Invalid Selection"
+msgstr ""
+
 #: Source/Core/DolphinQt/Config/ConfigControls/ConfigUserPath.cpp:45
 msgid "Empty Value"
 msgstr "空白值"
@@ -4462,7 +4466,7 @@ msgstr "应用"
 
 #: Source/Core/DolphinQt/Config/ControllerInterface/DualShockUDPClientEditServerDialog.cpp:65
 #: Source/Core/DolphinQt/Config/VerifyWidget.cpp:164
-#: Source/Core/DolphinQt/MenuBar.cpp:1567
+#: Source/Core/DolphinQt/MenuBar.cpp:1565
 #: Source/Core/DolphinQt/NKitWarningDialog.cpp:59
 #: Source/Core/DolphinQt/Settings/USBDevicePicker.cpp:52
 #: Source/Core/DolphinQt/Settings/WiiPane.cpp:236
@@ -4565,8 +4569,8 @@ msgstr "提取系统数据"
 #: Source/Core/DolphinQt/ConvertDialog.cpp:522
 #: Source/Core/DolphinQt/GameList/GameList.cpp:667
 #: Source/Core/DolphinQt/GameList/GameList.cpp:695
-#: Source/Core/DolphinQt/MenuBar.cpp:232 Source/Core/DolphinQt/MenuBar.cpp:1205
-#: Source/Core/DolphinQt/MenuBar.cpp:1428
+#: Source/Core/DolphinQt/MenuBar.cpp:231 Source/Core/DolphinQt/MenuBar.cpp:1203
+#: Source/Core/DolphinQt/MenuBar.cpp:1426
 msgid "Success"
 msgstr "成功"
 
@@ -4833,7 +4837,7 @@ msgid "Deterministic dual core:"
 msgstr "确定性双核:"
 
 #: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:139
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:210
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:211
 msgid "Stereoscopy"
 msgstr "立体 3D"
 
@@ -4861,30 +4865,30 @@ msgid "Depth Percentage:"
 msgstr "深度百分比:"
 
 #: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:163
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:234
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:235
 msgid "Convergence:"
 msgstr "会聚："
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:183
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:187
 msgid "Default Config (Read Only)"
 msgstr "默认配置 (只读)"
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:190
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:194
 msgid "User Config"
 msgstr "用户配置"
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:209
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:213
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:504
 #: Source/Core/DolphinQt/Config/SettingsWindow.cpp:195
 #: Source/Core/DolphinQt/ToolBar.cpp:130
 msgid "Graphics"
 msgstr "图形"
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:211
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:215
 msgid "Editor"
 msgstr "编辑器"
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:261
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:265
 msgid ""
 "Italics mark default game settings, bold marks user settings.\n"
 "Right-click to remove user settings.\n"
@@ -4897,13 +4901,13 @@ msgstr ""
 "图形选项卡不显示默认游戏设置的数值。\n"
 "当全局图形后端与游戏设置不匹配时，抗锯齿设置将被禁用。"
 
-#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:266
+#: Source/Core/DolphinQt/Config/GameConfigWidget.cpp:270
 msgid "These settings override core Dolphin settings."
 msgstr "这些设置会覆盖核心 Dolphin 设置。"
 
 #: Source/Core/DolphinQt/Config/GamecubeControllersWidget.cpp:30
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:111
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:413
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:112
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:418
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:259
 #: Source/Core/DolphinQt/Debugger/NetworkWidget.cpp:522
 #: Source/Core/DolphinQt/InfinityBase/InfinityBaseWindow.cpp:133
@@ -4955,8 +4959,8 @@ msgid "Port %1"
 msgstr "端口 %1"
 
 #: Source/Core/DolphinQt/Config/GamecubeControllersWidget.cpp:83
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:139
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:147
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:140
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:148
 #: Source/Core/DolphinQt/Config/WiimoteControllersWidget.cpp:257
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:58
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:73
@@ -5623,241 +5627,241 @@ msgstr "HDR 白色亮度尼特数："
 msgid "HDR Paper White Nits"
 msgstr "HDR 白色亮度尼特数"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:65
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:66
 #: Source/Core/DolphinQt/Config/Graphics/GraphicsPane.cpp:59
 msgid "Enhancements"
 msgstr "增强"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:69
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:70
 msgid "Auto (Multiple of 640x528)"
 msgstr "自动（640x528 的倍数）"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:69
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:70
 msgid "Native (640x528)"
 msgstr "原生 (640x528)"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:77
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:78
 msgid "720p"
 msgstr "720p"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:77
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:78
 msgid "1080p"
 msgstr "1080p"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:77
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:78
 msgid "1440p"
 msgstr "1440p"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:78
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:79
 msgid "4K"
 msgstr "4K"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:78
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:79
 msgid "5K"
 msgstr "5K"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:79
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:80
 msgid "8K"
 msgstr "8K"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:98
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:99
 msgid "%1x Native (%2x%3)"
 msgstr "%1x 原生 (%2x%3)"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:103
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:104
 msgid "%1x Native (%2x%3) for %4"
 msgstr "%1x 原生 (%2x%3) 适合 %4"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:117
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:135
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:118
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
 #: Source/Core/DolphinQt/Config/Mapping/MappingWindow.cpp:183
 #: Source/Core/DolphinQt/Settings/TriforcePane.cpp:91
 msgid "Default"
 msgstr "默认"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:118
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:119
 msgid "1x Anisotropic"
 msgstr "1x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:119
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:120
 msgid "2x Anisotropic"
 msgstr "2x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:120
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:121
 msgid "4x Anisotropic"
 msgstr "4x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:121
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:122
 msgid "8x Anisotropic"
 msgstr "8x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:122
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:123
 msgid "16x Anisotropic"
 msgstr "16x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:123
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:124
 msgid "Force Nearest and 1x Anisotropic "
 msgstr "强制邻近和 1x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:125
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:126
 msgid "Force Linear and 1x Anisotropic"
 msgstr "强制线性和 1x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:126
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:127
 msgid "Force Linear and 2x Anisotropic"
 msgstr "强制线性和 2x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:127
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:128
 msgid "Force Linear and 4x Anisotropic"
 msgstr "强制线性和 4x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:128
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:129
 msgid "Force Linear and 8x Anisotropic"
 msgstr "强制线性和 8x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:129
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:130
 msgid "Force Linear and 16x Anisotropic"
 msgstr "强制线性和 16x 各向异性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:135
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
 msgid "Bilinear"
 msgstr "双线性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:135
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
 msgid "Bicubic: B-Spline"
 msgstr "双三次插值：B样条曲线"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:135
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
 msgid "Bicubic: Mitchell-Netravali"
 msgstr "双三次插值：Mitchell-Netravali 过滤"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:137
 msgid "Bicubic: Catmull-Rom"
 msgstr "双三次插值：Catmull-Rom 插值"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:137
 msgid "Sharp Bilinear"
 msgstr "锐利双线性"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:136
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:137
 msgid "Area Sampling"
 msgstr "区域取样"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:151
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:152
 msgid "Scaled EFB Copy"
 msgstr "缩放 EFB 副本"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:153
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:154
 msgid "Per-Pixel Lighting"
 msgstr "逐像素光照"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:156
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:157
 msgid "Widescreen Hack"
 msgstr "宽屏修正"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:157
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:158
 msgid "Disable Fog"
 msgstr "禁用雾"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:159
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:160
 msgid "Force 24-Bit Color"
 msgstr "强制 24 位色"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:160
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:161
 msgid "Disable Copy Filter"
 msgstr "禁用副本过滤"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:163
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:164
 msgid "Arbitrary Mipmap Detection"
 msgstr "特殊多级纹理检测"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:165
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:166
 msgid "HDR Post-Processing"
 msgstr "HDR 后处理"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:168
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:169
 msgid "Internal Resolution:"
 msgstr "内部分辨率："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:172
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:173
 msgid "Anti-Aliasing:"
 msgstr "抗锯齿："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:176
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:177
 msgid "Texture Filtering:"
 msgstr "纹理过滤："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:180
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:181
 msgid "Output Resampling:"
 msgstr "输出重采样："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:184
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:185
 msgid "Color Correction:"
 msgstr "色彩校正："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:188
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:189
 msgid "Post-Processing Effect:"
 msgstr "后处理效果："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:214
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
 msgid "Off"
 msgstr "关"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:214
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
 msgid "Side-by-Side"
 msgstr "左右"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:214
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
 msgid "Top-and-Bottom"
 msgstr "上下"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:214
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
 msgid "Anaglyph"
 msgstr "色差"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:216
 msgid "HDMI 3D"
 msgstr "HDMI 3D"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:215
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:216
 msgid "Passive"
 msgstr "被动"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:224
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:225
 msgid "Swap Eyes"
 msgstr "交换双眼"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:227
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:228
 msgid "Use Full Resolution Per Eye"
 msgstr "对每只眼睛使用全分辨率"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:229
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:230
 msgid "Stereoscopic 3D Mode:"
 msgstr "立体 3D 模式："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:231
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:232
 msgid "Depth:"
 msgstr "深度："
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:306
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:311
 msgid "(off)"
 msgstr "(关)"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:367
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:372
 msgid "%1 doesn't support this feature."
 msgstr "%1 不支持此特性。"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:419
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:424
 #, c-format
 msgid "%1x MSAA"
 msgstr "%1x MSAA"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:427
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:432
 #, c-format
 msgid "%1x SSAA"
 msgstr "%1x SSAA"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:445
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:450
 msgid ""
 "Controls the rendering resolution.<br><br>A high resolution greatly improves "
 "visual quality, but also greatly increases GPU load and can cause issues in "
@@ -5869,7 +5873,7 @@ msgstr ""
 "GPU 负荷且可能在一些游戏中引起故障。一般而言，内部分辨率越低，性能将越高。"
 "<br><br><dolphin_emphasis>如无法确定，请选择“原生”。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:451
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:456
 msgid ""
 "Reduces the amount of aliasing caused by rasterizing 3D graphics, resulting "
 "in smoother edges on objects. Increases GPU load and sometimes causes "
@@ -5883,7 +5887,7 @@ msgstr ""
 "锯齿并且还可将抗锯齿应用于光源、着色器效果与纹理。<br><br><dolphin_emphasis>"
 "如无法确定，选择“无”。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:458
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:463
 msgid ""
 "Adjust the texture filtering. Anisotropic filtering enhances the visual "
 "quality of textures that are at oblique viewing angles. Force Nearest and "
@@ -5899,7 +5903,7 @@ msgstr ""
 "被禁用。<br><br><dolphin_emphasis>如无法确定，请选择“默认”。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:465
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:470
 msgid ""
 "Affects how the game output is scaled to the window resolution.<br>The "
 "performance mostly depends on the number of samples each method uses."
@@ -5936,13 +5940,13 @@ msgstr ""
 "在 2 倍以上的场合。<br><br><dolphin_emphasis>如无法确定，请选择“默认”。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:496
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:501
 msgid ""
 "A group of features to make the colors more accurate, matching the color "
 "space Wii and GC games were meant for."
 msgstr "一些使颜色更准确的功能，使其与 Wii 和 GC 游戏的色彩空间相匹配。"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:499
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:504
 msgid ""
 "Applies a post-processing effect after rendering a frame.<br><br /"
 "><dolphin_emphasis>If unsure, select (off).</dolphin_emphasis>"
@@ -5950,7 +5954,7 @@ msgstr ""
 "在渲染完一帧后应用后处理效果。<br><br /><dolphin_emphasis>如无法确定，请选择"
 "“关闭”。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:502
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:507
 msgid ""
 "Greatly increases the quality of textures generated using render-to-texture "
 "effects.<br><br>Slightly increases GPU load and causes relatively few "
@@ -5962,7 +5966,7 @@ msgstr ""
 "图像问题。提高内部分辨率将增强此选项的效果。<br><br><dolphin_emphasis>如无法"
 "确定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:507
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:512
 msgid ""
 "Calculates lighting of 3D objects per-pixel rather than per-vertex, "
 "smoothing out the appearance of lit polygons and making individual triangles "
@@ -5973,7 +5977,7 @@ msgstr ""
 "三角面更不明显。<br><br />很少造成速度降低或图像问题。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:513
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:518
 msgid ""
 "Forces the game to output graphics at any aspect ratio by expanding the view "
 "frustum without stretching the image.<br>This is a hack, and its results "
@@ -5987,7 +5991,7 @@ msgstr ""
 "高比补丁较此更为可取，如果有的话。<br><br><dolphin_emphasis>如无法确定，请不"
 "要选中此选项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:519
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:524
 msgid ""
 "Makes distant objects more visible by removing fog, thus increasing the "
 "overall detail.<br><br>Disabling fog will break some games which rely on "
@@ -5998,7 +6002,7 @@ msgstr ""
 "雾模拟，禁用雾将破坏其游戏性。<br><br><dolphin_emphasis>如无法确定，请不要选"
 "中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:524
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:529
 msgid ""
 "Selects the stereoscopic 3D mode. Stereoscopy allows a better feeling of "
 "depth if the necessary hardware is present. Heavily decreases emulation "
@@ -6014,7 +6018,7 @@ msgstr ""
 "一部分电视采用被动模式。<br><br><dolphin_emphasis>如无法确定，请选择“关”。</"
 "dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:531
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:536
 msgid ""
 "Controls the separation distance between the virtual cameras.<br><br>A "
 "higher value creates a stronger feeling of depth while a lower value is more "
@@ -6023,7 +6027,7 @@ msgstr ""
 "控制虚拟摄像机之间的分开距离。<br><br>数值越高则深度感会越强，而数值越低观感"
 "会越舒适。"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:534
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:539
 msgid ""
 "Controls the distance of the convergence plane. This is the distance at "
 "which virtual objects will appear to be in front of the screen.<br><br>A "
@@ -6033,7 +6037,7 @@ msgstr ""
 "控制会聚平面的距离。即虚拟物体看起来出现在屏幕前方的距离。<br><br>数值越高凸"
 "出屏幕效果越强，而数值越低观感会越舒适。"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:538
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:543
 msgid ""
 "Swaps the left and right eye. Most useful in side-by-side stereoscopy mode."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
@@ -6041,7 +6045,7 @@ msgstr ""
 "交换左右眼图像。通常用于左右并排立体模式。<br><br><dolphin_emphasis>如无法确"
 "定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:541
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:546
 msgid ""
 "Whether each eye gets full or half image resolution when using side-by-side "
 "or above-and-below 3D.<br><br><dolphin_emphasis>If unsure, leave this "
@@ -6050,7 +6054,7 @@ msgstr ""
 "使用左右并排或上下 3D 模式时每只眼睛是获得完整还是一半的图像分辨率。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:545
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:550
 msgid ""
 "Forces the game to render the RGB color channels in 24-bit, thereby "
 "increasing quality by reducing color banding.<br><br>Has no impact on "
@@ -6061,7 +6065,7 @@ msgstr ""
 "性能没有影响，并且几乎没有图形问题。<br><br><dolphin_emphasis>如无法确定，请"
 "选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:550
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:555
 msgid ""
 "Disables the blending of adjacent rows when copying the EFB. This is known "
 "in some games as \"deflickering\" or \"smoothing\".<br><br>Disabling the "
@@ -6073,7 +6077,7 @@ msgstr ""
 "过滤器对性能没有影响，但会使图像更锐利，且很少导致图像问题。"
 "<br><br><dolphin_emphasis>如无法确定，请选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:556
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:561
 msgid ""
 "Enables detection of arbitrary mipmaps, which some games use for special "
 "distance-based effects.<br><br>May have false positives that result in "
@@ -6089,7 +6093,7 @@ msgstr ""
 "果启用此设置，GPU 纹理解码将被禁用。<br><br><dolphin_emphasis>如无法确定，请"
 "不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:564
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:569
 msgid ""
 "Enables scRGB HDR output (if supported by your graphics backend and "
 "monitor). Fullscreen might be required.<br><br>This gives post process "
@@ -6103,35 +6107,35 @@ msgstr ""
 "全显示 PAL 和 NTSC-J 色彩空间。<br><br>请注意，游戏仍然在内部以 SDR 渲染。"
 "<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:574
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:579
 msgid "Anti-Aliasing"
 msgstr "抗锯齿"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:577
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:582
 msgid "Texture Filtering"
 msgstr "纹理过滤"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:580
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:585
 msgid "Output Resampling"
 msgstr "输出重采样"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:583
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:588
 msgid "Color Correction"
 msgstr "色彩校正"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:586
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:591
 msgid "Post-Processing Effect"
 msgstr "后处理效果"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:605
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:610
 msgid "Stereoscopic 3D Mode"
 msgstr "立体 3D 模式"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:608
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:613
 msgid "Depth"
 msgstr "深度"
 
-#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:611
+#: Source/Core/DolphinQt/Config/Graphics/EnhancementsWidget.cpp:616
 msgid "Convergence"
 msgstr "会聚"
 
@@ -6915,7 +6919,7 @@ msgstr "注意：体感输入可能需要在使用前配置备用输入源。"
 
 #: Source/Core/DolphinQt/Config/Mapping/FreeLookRotation.cpp:41
 msgid "Incremental Rotation (rad/sec)"
-msgstr "增量旋转（度/秒）"
+msgstr "增量旋转 (弧度/秒)"
 
 #: Source/Core/DolphinQt/Config/Mapping/GCKeyboardEmu.cpp:30
 msgid ""
@@ -7998,10 +8002,10 @@ msgstr "基地址"
 
 #: Source/Core/DolphinQt/Debugger/AssemblerWidget.cpp:437
 #: Source/Core/DolphinQt/Debugger/WatchWidget.cpp:276
-#: Source/Core/DolphinQt/MenuBar.cpp:1539
-#: Source/Core/DolphinQt/MenuBar.cpp:1598
-#: Source/Core/DolphinQt/MenuBar.cpp:1865
-#: Source/Core/DolphinQt/MenuBar.cpp:1890
+#: Source/Core/DolphinQt/MenuBar.cpp:1537
+#: Source/Core/DolphinQt/MenuBar.cpp:1596
+#: Source/Core/DolphinQt/MenuBar.cpp:1863
+#: Source/Core/DolphinQt/MenuBar.cpp:1888
 msgid "Input"
 msgstr "输入"
 
@@ -8316,7 +8320,7 @@ msgid "&Misc. Controls"
 msgstr "其他控件(&M)"
 
 #: Source/Core/DolphinQt/Debugger/BranchWatchDialog.cpp:509
-#: Source/Core/DolphinQt/MenuBar.cpp:241
+#: Source/Core/DolphinQt/MenuBar.cpp:240
 msgid "&File"
 msgstr "文件(&F)"
 
@@ -8369,7 +8373,7 @@ msgid "Wipe &Inspection Data"
 msgstr "擦除检验数据(&I)"
 
 #: Source/Core/DolphinQt/Debugger/BranchWatchDialog.cpp:533
-#: Source/Core/DolphinQt/MenuBar.cpp:671
+#: Source/Core/DolphinQt/MenuBar.cpp:669
 msgid "&Help"
 msgstr "帮助(&H)"
 
@@ -8825,7 +8829,7 @@ msgstr "参数"
 #: Source/Core/DolphinQt/Debugger/CodeWidget.cpp:160
 #: Source/Core/DolphinQt/Debugger/CodeWidget.cpp:162
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:257
-#: Source/Core/DolphinQt/MenuBar.cpp:1068
+#: Source/Core/DolphinQt/MenuBar.cpp:1066
 msgid "Symbols"
 msgstr "符号"
 
@@ -9240,7 +9244,7 @@ msgid "Toggle software JIT block profiling (will clear the JIT cache)."
 msgstr "切换软件 JIT 区块分析（将清除 JIT 缓存）。"
 
 #: Source/Core/DolphinQt/Debugger/JITWidget.cpp:594
-#: Source/Core/DolphinQt/MenuBar.cpp:950
+#: Source/Core/DolphinQt/MenuBar.cpp:948
 msgid "Clear Cache"
 msgstr "清除缓存"
 
@@ -9412,7 +9416,7 @@ msgstr "有符号 32"
 
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:152
 #: Source/Core/DolphinQt/FIFO/FIFOAnalyzer.cpp:84
-#: Source/Core/DolphinQt/MenuBar.cpp:615 Source/Core/DolphinQt/MenuBar.cpp:617
+#: Source/Core/DolphinQt/MenuBar.cpp:613 Source/Core/DolphinQt/MenuBar.cpp:615
 msgid "Search"
 msgstr "搜索"
 
@@ -9528,7 +9532,7 @@ msgid "Filter Label List"
 msgstr "过滤标签列表"
 
 #: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:277
-#: Source/Core/DolphinQt/MenuBar.cpp:480
+#: Source/Core/DolphinQt/MenuBar.cpp:478
 msgid "&View"
 msgstr "视图(&V)"
 
@@ -9578,59 +9582,59 @@ msgstr "转储副内存(&A)"
 msgid "Dump &FakeVMEM"
 msgstr "转储伪显存(&F)"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:750
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:796
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1013
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:751
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:797
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1014
 msgid "Bad address provided."
 msgstr "地址格式不正确。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:756
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:802
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1019
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:757
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:803
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1020
 msgid "Bad offset provided."
 msgstr "提交的偏移量不正确。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:765
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:766
 msgid "Bad value provided."
 msgstr "值格式不正确。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:777
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:778
 msgid "Target address range is invalid."
 msgstr "目标地址范围无效。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:806
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:807
 msgid "Select a file"
 msgstr "选择文件"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:807
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:808
 msgid "All files (*)"
 msgstr "所有文件 (*)"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:817
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:818
 msgid "Unable to open file."
 msgstr "无法打开文件。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:825
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:826
 msgid "Unable to read file."
 msgstr "无法读取文件。"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:942
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:943
 msgid "Failed to dump %1: Can't open file"
 msgstr "转储 %1 失败：无法打开文件"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:949
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:950
 msgid "Failed to dump %1: Failed to write to file"
 msgstr "转储 %1 失败：无法写入文件"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1027
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1028
 msgid "Bad Value Given"
 msgstr "给定值错误"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1049
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1050
 msgid "Match Found"
 msgstr "找到匹配"
 
-#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1061
+#: Source/Core/DolphinQt/Debugger/MemoryWidget.cpp:1062
 msgid "No Match"
 msgstr "无匹配"
 
@@ -10391,7 +10395,7 @@ msgstr "向桌面添加快捷方式时出现问题"
 #: Source/Core/DolphinQt/GameList/GameList.cpp:530
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1026
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:261
-#: Source/Core/DolphinQt/MenuBar.cpp:741
+#: Source/Core/DolphinQt/MenuBar.cpp:739
 msgid "Tags"
 msgstr "标签"
 
@@ -10408,13 +10412,13 @@ msgid "Host with NetPlay"
 msgstr "建主机联网游戏"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:605
-#: Source/Core/DolphinQt/MenuBar.cpp:1352
+#: Source/Core/DolphinQt/MenuBar.cpp:1350
 msgid "Select Export Directory"
 msgstr "选择导出目录"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:625
 #: Source/Core/DolphinQt/GameList/GameList.cpp:630
-#: Source/Core/DolphinQt/MenuBar.cpp:1358
+#: Source/Core/DolphinQt/MenuBar.cpp:1356
 msgid "Save Export"
 msgstr "存档导出"
 
@@ -10429,17 +10433,17 @@ msgstr "成功导出存档文件"
 #: Source/Core/DolphinQt/GameList/GameList.cpp:667
 #: Source/Core/DolphinQt/GameList/GameList.cpp:695
 #: Source/Core/DolphinQt/GameList/GameList.cpp:872
-#: Source/Core/DolphinQt/MenuBar.cpp:1210
+#: Source/Core/DolphinQt/MenuBar.cpp:1208
 msgid "Failure"
 msgstr "失败"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:668
-#: Source/Core/DolphinQt/MenuBar.cpp:1206
+#: Source/Core/DolphinQt/MenuBar.cpp:1204
 msgid "Successfully installed this title to the NAND."
 msgstr "成功将此软件安装到 NAND。"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:669
-#: Source/Core/DolphinQt/MenuBar.cpp:1210
+#: Source/Core/DolphinQt/MenuBar.cpp:1208
 msgid "Failed to install this title to the NAND."
 msgstr "无法将该游戏安装到 NAND。"
 
@@ -10479,79 +10483,79 @@ msgid ""
 msgstr "请检查您是否有删除该文件的权限以及其是否仍在使用。"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1012
-#: Source/Core/DolphinQt/MenuBar.cpp:727
+#: Source/Core/DolphinQt/MenuBar.cpp:725
 msgid "Platform"
 msgstr "平台"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1013
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:241
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:150
-#: Source/Core/DolphinQt/MenuBar.cpp:728
+#: Source/Core/DolphinQt/MenuBar.cpp:726
 msgid "Banner"
 msgstr "标图"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1014
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:237
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:152
-#: Source/Core/DolphinQt/MenuBar.cpp:729
+#: Source/Core/DolphinQt/MenuBar.cpp:727
 msgid "Title"
 msgstr "标题"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1016
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:245
-#: Source/Core/DolphinQt/MenuBar.cpp:731
+#: Source/Core/DolphinQt/MenuBar.cpp:729
 msgid "Maker"
 msgstr "制作者"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1017
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:247
-#: Source/Core/DolphinQt/MenuBar.cpp:732
+#: Source/Core/DolphinQt/MenuBar.cpp:730
 msgid "File Name"
 msgstr "文件名"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1018
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:249
-#: Source/Core/DolphinQt/MenuBar.cpp:733
+#: Source/Core/DolphinQt/MenuBar.cpp:731
 msgid "File Path"
 msgstr "文件路径"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1019
-#: Source/Core/DolphinQt/MenuBar.cpp:734
+#: Source/Core/DolphinQt/MenuBar.cpp:732
 msgid "Game ID"
 msgstr "游戏 ID"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1020
-#: Source/Core/DolphinQt/MenuBar.cpp:735
+#: Source/Core/DolphinQt/MenuBar.cpp:733
 #: Source/Core/DolphinQt/NetPlay/NetPlayBrowser.cpp:220
 msgid "Region"
 msgstr "地区"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1021
-#: Source/Core/DolphinQt/MenuBar.cpp:736
+#: Source/Core/DolphinQt/MenuBar.cpp:734
 msgid "File Size"
 msgstr "文件大小"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1022
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:253
-#: Source/Core/DolphinQt/MenuBar.cpp:737
+#: Source/Core/DolphinQt/MenuBar.cpp:735
 msgid "File Format"
 msgstr "文件格式"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1023
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:255
-#: Source/Core/DolphinQt/MenuBar.cpp:738
+#: Source/Core/DolphinQt/MenuBar.cpp:736
 msgid "Block Size"
 msgstr "区块大小"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1024
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:257
-#: Source/Core/DolphinQt/MenuBar.cpp:739
+#: Source/Core/DolphinQt/MenuBar.cpp:737
 msgid "Compression"
 msgstr "压缩"
 
 #: Source/Core/DolphinQt/GameList/GameList.cpp:1025
 #: Source/Core/DolphinQt/GameList/GameListModel.cpp:259
-#: Source/Core/DolphinQt/MenuBar.cpp:740
+#: Source/Core/DolphinQt/MenuBar.cpp:738
 msgid "Time Played"
 msgstr "游戏时间"
 
@@ -10620,7 +10624,7 @@ msgid "&Scan e-Reader Card(s)..."
 msgstr "扫描 e-Reader 卡(&S)..."
 
 #: Source/Core/DolphinQt/GBAWidget.cpp:399
-#: Source/Core/DolphinQt/MenuBar.cpp:392
+#: Source/Core/DolphinQt/MenuBar.cpp:391
 msgid "&Reset"
 msgstr "重置游戏(&R)"
 
@@ -10779,7 +10783,7 @@ msgid "Slot B"
 msgstr "插槽 B"
 
 #: Source/Core/DolphinQt/GCMemcardManager.cpp:132
-#: Source/Core/DolphinQt/MenuBar.cpp:243 Source/Core/DolphinQt/MenuBar.cpp:245
+#: Source/Core/DolphinQt/MenuBar.cpp:242 Source/Core/DolphinQt/MenuBar.cpp:244
 msgid "&Open..."
 msgstr "打开(&O)..."
 
@@ -11341,739 +11345,739 @@ msgstr "Dolphin 签名 CSV 文件"
 msgid "WiiTools Signature MEGA File"
 msgstr "WiiTools 签名 MEGA 文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:224
+#: Source/Core/DolphinQt/MenuBar.cpp:223
 msgid "Failed to open \"%1\" for writing."
 msgstr "打开 “%1” 进行写入失败。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:232
+#: Source/Core/DolphinQt/MenuBar.cpp:231
 msgid "Wrote to \"%1\"."
 msgstr "已写入 “%1”。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:250
+#: Source/Core/DolphinQt/MenuBar.cpp:249
 msgid "Change &Disc..."
 msgstr "切换光盘(&D)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:251
+#: Source/Core/DolphinQt/MenuBar.cpp:250
 msgid "&Eject Disc"
 msgstr "弹出光盘(&E)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:256
+#: Source/Core/DolphinQt/MenuBar.cpp:255
 msgid "Open &User Folder"
 msgstr "打开用户目录(&U)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:262
+#: Source/Core/DolphinQt/MenuBar.cpp:261
 msgid "Open &Config Folder"
 msgstr "打开配置目录(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:267
+#: Source/Core/DolphinQt/MenuBar.cpp:266
 msgid "Open C&ache Folder"
 msgstr "打开缓存目录(&A)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:272
+#: Source/Core/DolphinQt/MenuBar.cpp:271
 msgid "E&xit"
 msgstr "退出(&X)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:278
+#: Source/Core/DolphinQt/MenuBar.cpp:277
 msgid "&Tools"
 msgstr "工具(&T)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:280
+#: Source/Core/DolphinQt/MenuBar.cpp:279
 msgid "&Resource Pack Manager"
 msgstr "资源包管理器(&R)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:283
+#: Source/Core/DolphinQt/MenuBar.cpp:282
 msgid "&Cheats Manager"
 msgstr "金手指管理器(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:285
+#: Source/Core/DolphinQt/MenuBar.cpp:284
 msgid "&FIFO Player"
 msgstr "FIFO 回放器(&F)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:287
+#: Source/Core/DolphinQt/MenuBar.cpp:286
 msgid "&Emulated USB Devices"
 msgstr "模拟 USB 设备(&E)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:288
+#: Source/Core/DolphinQt/MenuBar.cpp:287
 msgid "&Skylanders Portal"
 msgstr "Skylanders 传送门(&S)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:289
+#: Source/Core/DolphinQt/MenuBar.cpp:288
 msgid "&Infinity Base"
 msgstr "Infinity 底座(&I)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:290
+#: Source/Core/DolphinQt/MenuBar.cpp:289
 msgid "&Wii Speak"
 msgstr "Wii 语音(&W)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:291
+#: Source/Core/DolphinQt/MenuBar.cpp:290
 msgid "&Logitech USB Microphone"
 msgstr "罗技 USB 麦克风(&L)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:296
+#: Source/Core/DolphinQt/MenuBar.cpp:295
 msgid "Start &NetPlay..."
 msgstr "开始联机(&N)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:297
+#: Source/Core/DolphinQt/MenuBar.cpp:296
 msgid "Browse &NetPlay Sessions...."
 msgstr "浏览联机会话(&N)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:303
+#: Source/Core/DolphinQt/MenuBar.cpp:302
 msgid "&Achievements"
 msgstr "成就(&A)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:305
+#: Source/Core/DolphinQt/MenuBar.cpp:304
 msgid "RetroAchievements Development"
 msgstr "RetroAchievements 开发"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:313
+#: Source/Core/DolphinQt/MenuBar.cpp:312
 msgid "Load &GameCube Main Menu"
 msgstr "载入 GameCube 主菜单(&G)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:315
+#: Source/Core/DolphinQt/MenuBar.cpp:314
 msgid "NTSC-&J"
 msgstr "NTSC-J(&J)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:317
+#: Source/Core/DolphinQt/MenuBar.cpp:316
 msgid "NTSC-&U"
 msgstr "NTSC-U(&U)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:320
+#: Source/Core/DolphinQt/MenuBar.cpp:319
 msgid "&PAL"
 msgstr "PAL(&P)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:322
+#: Source/Core/DolphinQt/MenuBar.cpp:321
 msgid "&Triforce"
 msgstr "Triforce(&T)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:325
+#: Source/Core/DolphinQt/MenuBar.cpp:324
 msgid "&Memory Card Manager"
 msgstr "存储卡管理器(&M)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:331
+#: Source/Core/DolphinQt/MenuBar.cpp:330
 msgid "Install &WAD..."
 msgstr "安装 WAD(&W)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:332
+#: Source/Core/DolphinQt/MenuBar.cpp:331
 msgid "Manage &NAND"
 msgstr "管理 NAND(&N)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:333
+#: Source/Core/DolphinQt/MenuBar.cpp:332
 msgid "Import &BootMii NAND Backup..."
 msgstr "导入 BootMii NAND 备份(&B)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:335
+#: Source/Core/DolphinQt/MenuBar.cpp:334
 msgid "Check &NAND..."
 msgstr "校验 NAND(&N)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:336
+#: Source/Core/DolphinQt/MenuBar.cpp:335
 msgid "Extract &Certificates from NAND"
 msgstr "从 NAND 中提取证书(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:344
+#: Source/Core/DolphinQt/MenuBar.cpp:343
 msgid "Perform Online System &Update"
 msgstr "执行在线系统更新(&U)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:346
+#: Source/Core/DolphinQt/MenuBar.cpp:345
 msgid "&Current Region"
 msgstr "当前地区(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:348
+#: Source/Core/DolphinQt/MenuBar.cpp:347
 msgid "&Europe"
 msgstr "欧洲(&E)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:350
+#: Source/Core/DolphinQt/MenuBar.cpp:349
 msgid "&Japan"
 msgstr "日本(&J)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:352
+#: Source/Core/DolphinQt/MenuBar.cpp:351
 msgid "&Korea"
 msgstr "韩国(&K)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:354
+#: Source/Core/DolphinQt/MenuBar.cpp:353
 msgid "&United States"
 msgstr "美国(&U)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:360
+#: Source/Core/DolphinQt/MenuBar.cpp:359
 msgid "Import &Wii Save..."
 msgstr "导入 Wii 存档文件(&W)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:362
+#: Source/Core/DolphinQt/MenuBar.cpp:361
 msgid "Import &Wii Saves..."
 msgstr "导入 Wii 存档文件夹(&W)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:364
+#: Source/Core/DolphinQt/MenuBar.cpp:363
 msgid "Export All &Wii Saves"
 msgstr "导出所有 Wii 存档(&W)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:367
+#: Source/Core/DolphinQt/MenuBar.cpp:366
 msgid "&Connect Wii Remotes"
 msgstr "连接 Wii 遥控器(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:375
+#: Source/Core/DolphinQt/MenuBar.cpp:374
 msgid "Connect Wii Remote &%1"
 msgstr "连接 Wii 遥控器 %1(&%1)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:381
+#: Source/Core/DolphinQt/MenuBar.cpp:380
 msgid "Connect &Balance Board"
 msgstr "连接平衡板(&B)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:388
+#: Source/Core/DolphinQt/MenuBar.cpp:387
 msgid "&Emulation"
 msgstr "模拟(&E)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:389
+#: Source/Core/DolphinQt/MenuBar.cpp:388
 msgid "&Play"
 msgstr "开始游戏(&P)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:390
+#: Source/Core/DolphinQt/MenuBar.cpp:389
 msgid "&Pause"
 msgstr "暂停游戏(&P)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:391
+#: Source/Core/DolphinQt/MenuBar.cpp:390
 msgid "&Stop"
 msgstr "停止游戏(&S)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:393
+#: Source/Core/DolphinQt/MenuBar.cpp:392
 msgid "Toggle &Fullscreen"
 msgstr "切换全屏(&F)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:394
+#: Source/Core/DolphinQt/MenuBar.cpp:393
 msgid "&Frame Advance"
 msgstr "逐帧播放(&F)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:411
+#: Source/Core/DolphinQt/MenuBar.cpp:409
 msgid "&Load State"
 msgstr "载入状态(&L)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:412
+#: Source/Core/DolphinQt/MenuBar.cpp:410
 msgid "Load State from File"
 msgstr "从文件中载入状态"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:413
+#: Source/Core/DolphinQt/MenuBar.cpp:411
 msgid "Load State from Selected Slot"
 msgstr "从选择的插槽中加载状态"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:414
+#: Source/Core/DolphinQt/MenuBar.cpp:412
 msgid "Load State from Slot"
 msgstr "从插槽中载入状态"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:427
+#: Source/Core/DolphinQt/MenuBar.cpp:425
 msgid "Sa&ve State"
 msgstr "保存状态(&V)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:428
+#: Source/Core/DolphinQt/MenuBar.cpp:426
 msgid "Save State to File"
 msgstr "保存状态到文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:429
+#: Source/Core/DolphinQt/MenuBar.cpp:427
 msgid "Save State to Selected Slot"
 msgstr "保存状态到选中的插槽"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:430
+#: Source/Core/DolphinQt/MenuBar.cpp:428
 msgid "Save State to Oldest Slot"
 msgstr "保存状态到最早的插槽"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:431
+#: Source/Core/DolphinQt/MenuBar.cpp:429
 msgid "Save State to Slot"
 msgstr "保存状态到插槽"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:444
+#: Source/Core/DolphinQt/MenuBar.cpp:442
 msgid "Select State Slot"
 msgstr "选择状态插槽"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:472
+#: Source/Core/DolphinQt/MenuBar.cpp:470
 msgid "Load from Slot %1 - %2"
 msgstr "从插槽 %1 - %2 载入"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:473
+#: Source/Core/DolphinQt/MenuBar.cpp:471
 msgid "Save to Slot %1 - %2"
 msgstr "保存到插槽 %1 - %2"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:474
+#: Source/Core/DolphinQt/MenuBar.cpp:472
 msgid "Select Slot %1 - %2"
 msgstr "选择插槽 %1 - %2"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:482
+#: Source/Core/DolphinQt/MenuBar.cpp:480
 msgid "Show &Log"
 msgstr "显示日志(&L)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:488
+#: Source/Core/DolphinQt/MenuBar.cpp:486
 msgid "Show Log &Configuration"
 msgstr "显示日志设置(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:495
+#: Source/Core/DolphinQt/MenuBar.cpp:493
 msgid "Show &Toolbar"
 msgstr "显示工具栏(&T)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:507
+#: Source/Core/DolphinQt/MenuBar.cpp:505
 msgid "&Lock Widgets In Place"
 msgstr "锁定部件位置(&L)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:515
+#: Source/Core/DolphinQt/MenuBar.cpp:513
 msgid "&Code"
 msgstr "代码(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:523
+#: Source/Core/DolphinQt/MenuBar.cpp:521
 msgid "&Registers"
 msgstr "寄存器(&R)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:532
+#: Source/Core/DolphinQt/MenuBar.cpp:530
 msgid "&Threads"
 msgstr "线程(&T)"
 
 #. i18n: This kind of "watch" is used for watching emulated memory.
 #. It's not related to timekeeping devices.
-#: Source/Core/DolphinQt/MenuBar.cpp:542
+#: Source/Core/DolphinQt/MenuBar.cpp:540
 msgid "&Watch"
 msgstr "监视(&W)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:550
+#: Source/Core/DolphinQt/MenuBar.cpp:548
 msgid "&Breakpoints"
 msgstr "断点(&B)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:559
+#: Source/Core/DolphinQt/MenuBar.cpp:557
 msgid "&Memory"
 msgstr "内存(&M)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:567
+#: Source/Core/DolphinQt/MenuBar.cpp:565
 msgid "&Network"
 msgstr "网络(&N)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:575
+#: Source/Core/DolphinQt/MenuBar.cpp:573
 msgid "&JIT"
 msgstr "JIT(&J)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:581
+#: Source/Core/DolphinQt/MenuBar.cpp:579
 msgid "&Assembler"
 msgstr "汇编器(&A)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:599
+#: Source/Core/DolphinQt/MenuBar.cpp:597
 msgid "Show Game Count"
 msgstr "显示游戏计数"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:607
+#: Source/Core/DolphinQt/MenuBar.cpp:605
 msgid "Purge Game List Cache"
 msgstr "清除游戏列表缓存"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:623
+#: Source/Core/DolphinQt/MenuBar.cpp:621
 msgid "&Options"
 msgstr "选项(&O)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:626 Source/Core/DolphinQt/MenuBar.cpp:629
+#: Source/Core/DolphinQt/MenuBar.cpp:624 Source/Core/DolphinQt/MenuBar.cpp:627
 msgid "Co&nfiguration"
 msgstr "程序设置(&N)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:633
+#: Source/Core/DolphinQt/MenuBar.cpp:631
 msgid "&Graphics Settings"
 msgstr "图形设置(&G)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:634
+#: Source/Core/DolphinQt/MenuBar.cpp:632
 msgid "&Audio Settings"
 msgstr "音频设置(&A)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:636
+#: Source/Core/DolphinQt/MenuBar.cpp:634
 msgid "&Controller Settings"
 msgstr "控制器设置(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:637
+#: Source/Core/DolphinQt/MenuBar.cpp:635
 msgid "&Hotkey Settings"
 msgstr "热键设置(&H)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:638
+#: Source/Core/DolphinQt/MenuBar.cpp:636
 msgid "&Free Look Settings"
 msgstr "自由视点设置(&F)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:643
+#: Source/Core/DolphinQt/MenuBar.cpp:641
 msgid "Boot to Pause"
 msgstr "引导后暂停"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:650
+#: Source/Core/DolphinQt/MenuBar.cpp:648
 msgid "Reset Ignore Panic Handler"
 msgstr "重置忽略异常警告"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:656
+#: Source/Core/DolphinQt/MenuBar.cpp:654
 msgid "&Font..."
 msgstr "字体(&F)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:673
+#: Source/Core/DolphinQt/MenuBar.cpp:671
 msgid "&Website"
 msgstr "网站(&W)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:676
+#: Source/Core/DolphinQt/MenuBar.cpp:674
 msgid "Online &Documentation"
 msgstr "在线文档(&D)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:680
+#: Source/Core/DolphinQt/MenuBar.cpp:678
 msgid "&GitHub Repository"
 msgstr "GitHub 资源库(&G)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:684
+#: Source/Core/DolphinQt/MenuBar.cpp:682
 msgid "&Bug Tracker"
 msgstr "错误跟踪器(&B)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:694
+#: Source/Core/DolphinQt/MenuBar.cpp:692
 msgid "&Check for Updates..."
 msgstr "检查更新(&C)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:701
+#: Source/Core/DolphinQt/MenuBar.cpp:699
 msgid "&About"
 msgstr "关于(&A)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:706
+#: Source/Core/DolphinQt/MenuBar.cpp:704
 msgid "List View"
 msgstr "列表视图"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:709
+#: Source/Core/DolphinQt/MenuBar.cpp:707
 msgid "Grid View"
 msgstr "网格视图"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:744
+#: Source/Core/DolphinQt/MenuBar.cpp:742
 msgid "List Columns"
 msgstr "列表列"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:764
+#: Source/Core/DolphinQt/MenuBar.cpp:762
 msgid "Show Wii"
 msgstr "显示 Wii"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:765
+#: Source/Core/DolphinQt/MenuBar.cpp:763
 msgid "Show GameCube"
 msgstr "显示 GameCube"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:766
+#: Source/Core/DolphinQt/MenuBar.cpp:764
 msgid "Show Triforce"
 msgstr "显示 Triforce"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:767
+#: Source/Core/DolphinQt/MenuBar.cpp:765
 msgid "Show WAD"
 msgstr "显示 WAD"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:768
+#: Source/Core/DolphinQt/MenuBar.cpp:766
 msgid "Show ELF/DOL"
 msgstr "显示 ELF/DOL"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:771
+#: Source/Core/DolphinQt/MenuBar.cpp:769
 msgid "Show Platforms"
 msgstr "显示平台"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:791
+#: Source/Core/DolphinQt/MenuBar.cpp:789
 msgid "Show JPN"
 msgstr "显示日本"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:792
+#: Source/Core/DolphinQt/MenuBar.cpp:790
 msgid "Show PAL"
 msgstr "显示 PAL"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:793
+#: Source/Core/DolphinQt/MenuBar.cpp:791
 msgid "Show USA"
 msgstr "显示美国"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:794
+#: Source/Core/DolphinQt/MenuBar.cpp:792
 msgid "Show Australia"
 msgstr "显示澳大利亚"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:795
+#: Source/Core/DolphinQt/MenuBar.cpp:793
 msgid "Show France"
 msgstr "显示法国"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:796
+#: Source/Core/DolphinQt/MenuBar.cpp:794
 msgid "Show Germany"
 msgstr "显示德国"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:797
+#: Source/Core/DolphinQt/MenuBar.cpp:795
 msgid "Show Italy"
 msgstr "显示意大利"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:798
+#: Source/Core/DolphinQt/MenuBar.cpp:796
 msgid "Show Korea"
 msgstr "显示韩国"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:799
+#: Source/Core/DolphinQt/MenuBar.cpp:797
 msgid "Show Netherlands"
 msgstr "显示荷兰"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:800
+#: Source/Core/DolphinQt/MenuBar.cpp:798
 msgid "Show Russia"
 msgstr "显示俄罗斯"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:801
+#: Source/Core/DolphinQt/MenuBar.cpp:799
 msgid "Show Spain"
 msgstr "显示西班牙"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:802
+#: Source/Core/DolphinQt/MenuBar.cpp:800
 msgid "Show Taiwan"
 msgstr "显示台湾"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:803
+#: Source/Core/DolphinQt/MenuBar.cpp:801
 msgid "Show World"
 msgstr "显示全球"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:804
+#: Source/Core/DolphinQt/MenuBar.cpp:802
 msgid "Show Unknown"
 msgstr "显示未知"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:806
+#: Source/Core/DolphinQt/MenuBar.cpp:804
 msgid "Show Regions"
 msgstr "显示地区"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:808
+#: Source/Core/DolphinQt/MenuBar.cpp:806
 msgid "Show All"
 msgstr "显示全部"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:809
+#: Source/Core/DolphinQt/MenuBar.cpp:807
 msgid "Hide All"
 msgstr "隐藏全部"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:835
+#: Source/Core/DolphinQt/MenuBar.cpp:833
 msgid "&Movie"
 msgstr "影片(&M)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:838
+#: Source/Core/DolphinQt/MenuBar.cpp:836
 msgid "Start Re&cording Input"
 msgstr "开始录制输入(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:840
+#: Source/Core/DolphinQt/MenuBar.cpp:838
 msgid "P&lay Input Recording..."
 msgstr "播放输入录制(&L)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:841
+#: Source/Core/DolphinQt/MenuBar.cpp:839
 msgid "Stop Playing/Recording Input"
 msgstr "停止播放/录制输入"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:844
+#: Source/Core/DolphinQt/MenuBar.cpp:842
 msgid "Export Recording..."
 msgstr "导出录制..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:851
+#: Source/Core/DolphinQt/MenuBar.cpp:849
 msgid "&Read-Only Mode"
 msgstr "只读模式(&R)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:857
+#: Source/Core/DolphinQt/MenuBar.cpp:855
 msgid "TAS Input"
 msgstr "TAS 输入"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:861
+#: Source/Core/DolphinQt/MenuBar.cpp:859
 msgid "Pause at End of Movie"
 msgstr "在影片末尾暂停"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:867
+#: Source/Core/DolphinQt/MenuBar.cpp:865
 msgid "Enable Movie Window"
 msgstr "启用影像窗口"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:873
+#: Source/Core/DolphinQt/MenuBar.cpp:871
 msgid "Customize Movie Window"
 msgstr "自定义影像窗口"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:877
+#: Source/Core/DolphinQt/MenuBar.cpp:875
 msgid "Dump Frames"
 msgstr "转储帧"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:883
+#: Source/Core/DolphinQt/MenuBar.cpp:881
 msgid "Dump Audio"
 msgstr "转储音频"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:892
+#: Source/Core/DolphinQt/MenuBar.cpp:890
 msgid "JIT"
 msgstr "JIT"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:895
+#: Source/Core/DolphinQt/MenuBar.cpp:893
 msgid "Interpreter Core"
 msgstr "解释器核心"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:907
+#: Source/Core/DolphinQt/MenuBar.cpp:905
 msgid "JIT Block Linking Off"
 msgstr "关闭 JIT 区块链接"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:915
+#: Source/Core/DolphinQt/MenuBar.cpp:913
 msgid "Disable JIT Cache"
 msgstr "禁用 JIT 缓存"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:923
+#: Source/Core/DolphinQt/MenuBar.cpp:921
 msgid "Disable Fastmem"
 msgstr "禁用快速内存"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:929
+#: Source/Core/DolphinQt/MenuBar.cpp:927
 msgid "Disable Page Table Fastmem"
 msgstr "禁用页表快速内存"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:936
+#: Source/Core/DolphinQt/MenuBar.cpp:934
 msgid "Disable Fastmem Arena"
 msgstr "禁用快速内存区"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:942
+#: Source/Core/DolphinQt/MenuBar.cpp:940
 msgid "Disable Large Entry Points Map"
 msgstr "禁用超大入口端点映射"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:955
+#: Source/Core/DolphinQt/MenuBar.cpp:953
 msgid "Log JIT Instruction Coverage"
 msgstr "记录 JIT 指令范围"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:957
+#: Source/Core/DolphinQt/MenuBar.cpp:955
 msgid "Search for an Instruction"
 msgstr "搜索一个指令"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:961
+#: Source/Core/DolphinQt/MenuBar.cpp:959
 msgid "Enable JIT Block Profiling"
 msgstr "启用 JIT 区块分析"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:967
+#: Source/Core/DolphinQt/MenuBar.cpp:965
 msgid "Wipe JIT Block Profiling Data"
 msgstr "擦除 JIT 块分析数据"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:970
+#: Source/Core/DolphinQt/MenuBar.cpp:968
 msgid "Write JIT Block Log Dump"
 msgstr "写入 JIT 区块日志转储"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:974
+#: Source/Core/DolphinQt/MenuBar.cpp:972
 msgid "JIT Off (JIT Core)"
 msgstr "关闭 JIT (JIT 核心)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:980
+#: Source/Core/DolphinQt/MenuBar.cpp:978
 msgid "JIT LoadStore Off"
 msgstr "关闭 JIT 加载存储"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:987
+#: Source/Core/DolphinQt/MenuBar.cpp:985
 msgid "JIT LoadStore lbzx Off"
 msgstr "关闭 JIT 加载存储 Ibzx"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:994
+#: Source/Core/DolphinQt/MenuBar.cpp:992
 msgid "JIT LoadStore lXz Off"
 msgstr "关闭 JIT 加载存储 IXz"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1001
+#: Source/Core/DolphinQt/MenuBar.cpp:999
 msgid "JIT LoadStore lwz Off"
 msgstr "关闭 JIT 加载存储 Iwz"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1008
+#: Source/Core/DolphinQt/MenuBar.cpp:1006
 msgid "JIT LoadStore Floating Off"
 msgstr "关闭 JIT 加载存储浮动"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1016
+#: Source/Core/DolphinQt/MenuBar.cpp:1014
 msgid "JIT LoadStore Paired Off"
 msgstr "关闭 JIT 加载存储配对"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1023
+#: Source/Core/DolphinQt/MenuBar.cpp:1021
 msgid "JIT FloatingPoint Off"
 msgstr "关闭 JIT 浮点"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1030
+#: Source/Core/DolphinQt/MenuBar.cpp:1028
 msgid "JIT Integer Off"
 msgstr "关闭 JIT 整数"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1037
+#: Source/Core/DolphinQt/MenuBar.cpp:1035
 msgid "JIT Paired Off"
 msgstr "关闭 JIT 配对"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1044
+#: Source/Core/DolphinQt/MenuBar.cpp:1042
 msgid "JIT SystemRegisters Off"
 msgstr "关闭 JIT 系统寄存器"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1051
+#: Source/Core/DolphinQt/MenuBar.cpp:1049
 msgid "JIT Branch Off"
 msgstr "关闭 JIT 分支"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1058
+#: Source/Core/DolphinQt/MenuBar.cpp:1056
 msgid "JIT Register Cache Off"
 msgstr "关闭 JIT 寄存器缓存"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1070
+#: Source/Core/DolphinQt/MenuBar.cpp:1068
 msgid "&Clear Symbols"
 msgstr "清除符号(&C)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1072
+#: Source/Core/DolphinQt/MenuBar.cpp:1070
 msgid "&Generate Symbols From"
 msgstr "生成符号来自(&G)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1074
+#: Source/Core/DolphinQt/MenuBar.cpp:1072
 msgid "Signature Database"
 msgstr "签名数据库"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1075
+#: Source/Core/DolphinQt/MenuBar.cpp:1073
 msgid "RSO Modules"
 msgstr "RSO 模块"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1076
+#: Source/Core/DolphinQt/MenuBar.cpp:1074
 msgid "Show &Demangled Names"
 msgstr "显示反修饰名称(&D)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1079
+#: Source/Core/DolphinQt/MenuBar.cpp:1077
 msgid "&Load Symbol Map"
 msgstr "载入符号映射(&L)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1080
+#: Source/Core/DolphinQt/MenuBar.cpp:1078
 msgid "&Save Symbol Map"
 msgstr "保存符号映射(&S)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1083
+#: Source/Core/DolphinQt/MenuBar.cpp:1081
 msgid "Load &Other Map File..."
 msgstr "载入其他映射文件(&O)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1084
+#: Source/Core/DolphinQt/MenuBar.cpp:1082
 msgid "Load &Bad Map File..."
 msgstr "载入损坏映射文件(&B)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1085
+#: Source/Core/DolphinQt/MenuBar.cpp:1083
 msgid "Save Symbol Map &As..."
 msgstr "保存符号映射为(&A)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1088
+#: Source/Core/DolphinQt/MenuBar.cpp:1086
 msgid "Sa&ve Code"
 msgstr "保存代码(&V)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1091
+#: Source/Core/DolphinQt/MenuBar.cpp:1089
 msgid "C&reate Signature File..."
 msgstr "创建签名文件(&R)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1092
+#: Source/Core/DolphinQt/MenuBar.cpp:1090
 msgid "Append to &Existing Signature File..."
 msgstr "附加到现有签名文件(&E)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1094
+#: Source/Core/DolphinQt/MenuBar.cpp:1092
 msgid "Combine &Two Signature Files..."
 msgstr "合并两个签名文件(&T)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1096
+#: Source/Core/DolphinQt/MenuBar.cpp:1094
 msgid "Appl&y Signature File..."
 msgstr "应用签名文件(&Y)..."
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1099
+#: Source/Core/DolphinQt/MenuBar.cpp:1097
 msgid "&Patch HLE Functions"
 msgstr "修补 HLE 功能函数(&P)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1137
+#: Source/Core/DolphinQt/MenuBar.cpp:1135
 msgid "Load vWii &System Menu %1"
 msgstr "加载 vWii 系统菜单 %1(&S)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1138
+#: Source/Core/DolphinQt/MenuBar.cpp:1136
 msgid "Load Wii &System Menu %1"
 msgstr "加载 Wii 系统菜单 %1(&S)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1196
+#: Source/Core/DolphinQt/MenuBar.cpp:1194
 msgid "Select Title to Install to NAND"
 msgstr "选择要安装到 NAND 的软件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1197
+#: Source/Core/DolphinQt/MenuBar.cpp:1195
 msgid "WAD files (*.wad)"
 msgstr "WAD 文件 (*.wad)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1217
+#: Source/Core/DolphinQt/MenuBar.cpp:1215
 msgid "Select Save File"
 msgstr "选择存档文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1218
+#: Source/Core/DolphinQt/MenuBar.cpp:1216
 msgid "Wii save files (*.bin);;All Files (*)"
 msgstr "Wii 存档文件 (*.bin);; 所有文件 (*)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1226
-#: Source/Core/DolphinQt/MenuBar.cpp:1236
-#: Source/Core/DolphinQt/MenuBar.cpp:1239
-#: Source/Core/DolphinQt/MenuBar.cpp:1245
-#: Source/Core/DolphinQt/MenuBar.cpp:1252
-#: Source/Core/DolphinQt/MenuBar.cpp:1287
-#: Source/Core/DolphinQt/MenuBar.cpp:1341
+#: Source/Core/DolphinQt/MenuBar.cpp:1224
+#: Source/Core/DolphinQt/MenuBar.cpp:1234
+#: Source/Core/DolphinQt/MenuBar.cpp:1237
+#: Source/Core/DolphinQt/MenuBar.cpp:1243
+#: Source/Core/DolphinQt/MenuBar.cpp:1250
+#: Source/Core/DolphinQt/MenuBar.cpp:1285
+#: Source/Core/DolphinQt/MenuBar.cpp:1339
 msgid "Save Import"
 msgstr "存档导入"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1227
+#: Source/Core/DolphinQt/MenuBar.cpp:1225
 msgid ""
 "Save data for this title already exists in the NAND. Consider backing up the "
 "current data before overwriting.\n"
@@ -12084,22 +12088,22 @@ msgstr ""
 "\n"
 "是否覆盖现有存档数据？ "
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1236
+#: Source/Core/DolphinQt/MenuBar.cpp:1234
 msgid "Successfully imported save file."
 msgstr "导入存档文件成功。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1240
+#: Source/Core/DolphinQt/MenuBar.cpp:1238
 msgid ""
 "Failed to import save file. The given file appears to be corrupted or is not "
 "a valid Wii save."
 msgstr "导入存档文件失败。给定的文件似乎已损坏或不是有效的 Wii 存档。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1246
+#: Source/Core/DolphinQt/MenuBar.cpp:1244
 msgid ""
 "Failed to import save file. Please launch the game once, then try again."
 msgstr "导入存档文件失败。请运行一次游戏，然后重试。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1253
+#: Source/Core/DolphinQt/MenuBar.cpp:1251
 msgid ""
 "Failed to import save file. Your NAND may be corrupt, or something is "
 "preventing access to files within it. Try repairing your NAND (Tools -> "
@@ -12108,11 +12112,11 @@ msgstr ""
 "导入存档文件失败。您的 NAND 可能已损坏，或某些因素阻止访问里面的文件。请尝试"
 "修复 NAND（工具 -> 管理 NAND -> 校验 NAND...），然后再次导入存档。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1263
+#: Source/Core/DolphinQt/MenuBar.cpp:1261
 msgid "Select Save Folder"
 msgstr "选择存档文件夹"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1288
+#: Source/Core/DolphinQt/MenuBar.cpp:1286
 msgid ""
 "%1: Save data for this title already exists in the NAND. Consider backing up "
 "the current data before overwriting.\n"
@@ -12123,18 +12127,18 @@ msgstr ""
 "\n"
 "是否覆盖现有存档数据？ "
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1315
+#: Source/Core/DolphinQt/MenuBar.cpp:1313
 msgid ""
 "%1: Failed to import save file. The given file appears to be corrupted or is "
 "not a valid Wii save."
 msgstr "%1: 导入存档文件失败。给定的文件似乎已损坏或不是有效的 Wii 存档。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1322
+#: Source/Core/DolphinQt/MenuBar.cpp:1320
 msgid ""
 "%1: Failed to import save file. Please launch the game once, then try again."
 msgstr "%1: 导入存档文件失败。请运行一次游戏，然后重试。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1330
+#: Source/Core/DolphinQt/MenuBar.cpp:1328
 msgid ""
 "%1: Failed to import save file. Your NAND may be corrupt, or something is "
 "preventing access to files within it. Try repairing your NAND (Tools -> "
@@ -12143,17 +12147,17 @@ msgstr ""
 "%1: 导入存档文件失败。您的 NAND 可能已损坏，或某些因素阻止访问里面的文件。请"
 "尝试修复 NAND（工具 -> 管理 NAND -> 校验 NAND...），然后再次导入存档。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1342
+#: Source/Core/DolphinQt/MenuBar.cpp:1340
 msgid "Successfully imported %1 save file(s) with %2 failure(s)"
 msgstr "成功导入 %1 个存档文件并有 %2 个导入失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1359
+#: Source/Core/DolphinQt/MenuBar.cpp:1357
 #, c-format
 msgctxt ""
 msgid "Exported %n save(s)"
 msgstr "已导出 %n 个存档"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1371
+#: Source/Core/DolphinQt/MenuBar.cpp:1369
 msgid ""
 "The user-accessible part of your NAND contains %1 blocks (%2 KiB) of data, "
 "out of an allowed maximum of %3 blocks (%4 KiB)."
@@ -12161,7 +12165,7 @@ msgstr ""
 "NAND 中用户可访问分区包含 %1 个数据块(%2 KiB)，而允许的最大数据块数为 %3 (%4 "
 "KiB)。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1379
+#: Source/Core/DolphinQt/MenuBar.cpp:1377
 msgid ""
 "The system-reserved part of your NAND contains %1 blocks (%2 KiB) of data, "
 "out of an allowed maximum of %3 blocks (%4 KiB)."
@@ -12169,139 +12173,139 @@ msgstr ""
 "NAND 中的系统保留分区包含 %1 个数据块(%2 KiB)，而允许的最大数据块数为 %3 (%4 "
 "KiB)。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1389
-#: Source/Core/DolphinQt/MenuBar.cpp:1398
-#: Source/Core/DolphinQt/MenuBar.cpp:1415
-#: Source/Core/DolphinQt/MenuBar.cpp:1419
+#: Source/Core/DolphinQt/MenuBar.cpp:1387
+#: Source/Core/DolphinQt/MenuBar.cpp:1396
+#: Source/Core/DolphinQt/MenuBar.cpp:1413
+#: Source/Core/DolphinQt/MenuBar.cpp:1417
 #: Source/Core/DolphinQt/NANDRepairDialog.cpp:29
 msgid "NAND Check"
 msgstr "NAND 校验"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1391
+#: Source/Core/DolphinQt/MenuBar.cpp:1389
 msgid ""
 "Your NAND contains more data than allowed. Wii software may behave "
 "incorrectly or not allow saving."
 msgstr ""
 "您的 NAND 包含的数据超过了允许的数量。Wii 软件可能出现异常或不允许保存。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1400
+#: Source/Core/DolphinQt/MenuBar.cpp:1398
 msgid "No issues have been detected."
 msgstr "没有发现问题。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1415
+#: Source/Core/DolphinQt/MenuBar.cpp:1413
 msgid "The NAND has been repaired."
 msgstr "NAND 已修复。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1420
+#: Source/Core/DolphinQt/MenuBar.cpp:1418
 msgid ""
 "The NAND could not be repaired. It is recommended to back up your current "
 "data and start over with a fresh NAND."
 msgstr "该 NAND 无法修复。建议备份您当前的数据并使用新的 NAND 启动。"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1429
+#: Source/Core/DolphinQt/MenuBar.cpp:1427
 msgid "Successfully extracted certificates from NAND"
 msgstr "已成功从 NAND 中提取证书"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1433
+#: Source/Core/DolphinQt/MenuBar.cpp:1431
 msgid "Failed to extract certificates from NAND"
 msgstr "从 NAND 中提取证书失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1469
+#: Source/Core/DolphinQt/MenuBar.cpp:1467
 msgid "Pick a debug font"
 msgstr "选择调试字体"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1477
+#: Source/Core/DolphinQt/MenuBar.cpp:1475
 #: Source/Core/DolphinQt/NetPlay/NetPlayDialog.cpp:497
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:241
 msgid "Confirmation"
 msgstr "确认"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1478
+#: Source/Core/DolphinQt/MenuBar.cpp:1476
 msgid "Do you want to clear the list of symbol names?"
 msgstr "你是否要清除符号名称列表？"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1517
+#: Source/Core/DolphinQt/MenuBar.cpp:1515
 msgid "Generated symbol names from '%1'"
 msgstr "从 '%1' 中生成符号名"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1524
+#: Source/Core/DolphinQt/MenuBar.cpp:1522
 msgid "'%1' not found, no symbol names generated"
 msgstr "找不到 '%1'，未生成符号名"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1534
+#: Source/Core/DolphinQt/MenuBar.cpp:1532
 msgid "RSO auto-detection"
 msgstr "RSO 自动检测"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1534
+#: Source/Core/DolphinQt/MenuBar.cpp:1532
 msgid "Auto-detect RSO modules?"
 msgstr "自动检测 RSO 模块？"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1539
+#: Source/Core/DolphinQt/MenuBar.cpp:1537
 msgid "Enter the RSO module address:"
 msgstr "请输入 RSO 模块地址:"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1546
+#: Source/Core/DolphinQt/MenuBar.cpp:1544
 msgid "Invalid RSO module address: %1"
 msgstr "无效 RSO 模块地址: %1"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1561
-#: Source/Core/DolphinQt/MenuBar.cpp:1617
+#: Source/Core/DolphinQt/MenuBar.cpp:1559
+#: Source/Core/DolphinQt/MenuBar.cpp:1615
 msgid "Failed to load RSO module at %1"
 msgstr "无法在 %1 处加载 RSO 模块"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1567
-#: Source/Core/DolphinQt/MenuBar.cpp:1717
+#: Source/Core/DolphinQt/MenuBar.cpp:1565
+#: Source/Core/DolphinQt/MenuBar.cpp:1715
 msgid "Modules found: %1"
 msgstr "已找到模块: %1"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1568
+#: Source/Core/DolphinQt/MenuBar.cpp:1566
 msgid "Detecting RSO Modules"
 msgstr "正在检测 RSO 模块"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1592
+#: Source/Core/DolphinQt/MenuBar.cpp:1590
 msgid "Unable to auto-detect RSO module"
 msgstr "无法自动检测 RSO 模块"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1598
+#: Source/Core/DolphinQt/MenuBar.cpp:1596
 msgid "Select the RSO module address:"
 msgstr "选择 RSO 模块地址:"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1748
+#: Source/Core/DolphinQt/MenuBar.cpp:1746
 msgid "'%1' not found, scanning for common functions instead"
 msgstr "找不到 '%1'，改为扫描常用函数"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1759
+#: Source/Core/DolphinQt/MenuBar.cpp:1757
 msgid "Loaded symbols from '%1'"
 msgstr "已从 '%1' 中加载符号"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1777
-#: Source/Core/DolphinQt/MenuBar.cpp:1794
+#: Source/Core/DolphinQt/MenuBar.cpp:1775
+#: Source/Core/DolphinQt/MenuBar.cpp:1792
 msgid "Load Map File"
 msgstr "载入映射文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1778
-#: Source/Core/DolphinQt/MenuBar.cpp:1795
-#: Source/Core/DolphinQt/MenuBar.cpp:1814
+#: Source/Core/DolphinQt/MenuBar.cpp:1776
+#: Source/Core/DolphinQt/MenuBar.cpp:1793
+#: Source/Core/DolphinQt/MenuBar.cpp:1812
 msgid "Dolphin Map File (*.map)"
 msgstr "Dolphin 映射文件 (*.map)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1812
+#: Source/Core/DolphinQt/MenuBar.cpp:1810
 msgid "Save Map File"
 msgstr "保存映射文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1835
+#: Source/Core/DolphinQt/MenuBar.cpp:1833
 msgid "Failed to save code map to path '%1'"
 msgstr "保存代码映射到路径 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1846
+#: Source/Core/DolphinQt/MenuBar.cpp:1844
 msgid "Failed to load map file '%1'"
 msgstr "载入映射文件 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1859
+#: Source/Core/DolphinQt/MenuBar.cpp:1857
 msgid "Failed to save symbol map to path '%1'"
 msgstr "保存符号映射到路径 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1865
+#: Source/Core/DolphinQt/MenuBar.cpp:1863
 msgid ""
 "Only export symbols with prefix:\n"
 "(Blank for all symbols)"
@@ -12309,15 +12313,15 @@ msgstr ""
 "只导出有前缀的符号：\n"
 "(对应所有符号的区块)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1868
+#: Source/Core/DolphinQt/MenuBar.cpp:1866
 msgid "Save Signature File"
 msgstr "保存签名文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1880
+#: Source/Core/DolphinQt/MenuBar.cpp:1878
 msgid "Failed to save signature file '%1'"
 msgstr "保存签名文件 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1890
+#: Source/Core/DolphinQt/MenuBar.cpp:1888
 msgid ""
 "Only append symbols with prefix:\n"
 "(Blank for all symbols)"
@@ -12325,39 +12329,39 @@ msgstr ""
 "仅附加有此前缀的符号:\n"
 "(留空表示全部)"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1893
+#: Source/Core/DolphinQt/MenuBar.cpp:1891
 msgid "Append Signature To"
 msgstr "附加签名到"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1907
+#: Source/Core/DolphinQt/MenuBar.cpp:1905
 msgid "Failed to append to signature file '%1'"
 msgstr "附加到签名文件 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1916
+#: Source/Core/DolphinQt/MenuBar.cpp:1914
 msgid "Apply Signature File"
 msgstr "应用签名文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1936
+#: Source/Core/DolphinQt/MenuBar.cpp:1934
 msgid "Choose Priority Input File"
 msgstr "选择优先输入文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1941
+#: Source/Core/DolphinQt/MenuBar.cpp:1939
 msgid "Choose Secondary Input File"
 msgstr "选择次要输入文件"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1946
+#: Source/Core/DolphinQt/MenuBar.cpp:1944
 msgid "Save Combined Output File As"
 msgstr "将组合输出文件另存为"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1959
+#: Source/Core/DolphinQt/MenuBar.cpp:1957
 msgid "Failed to save to signature file '%1'"
 msgstr "保存到签名文件 '%1' 失败"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1987
+#: Source/Core/DolphinQt/MenuBar.cpp:1985
 msgid "Search instruction"
 msgstr "搜索指令"
 
-#: Source/Core/DolphinQt/MenuBar.cpp:1987
+#: Source/Core/DolphinQt/MenuBar.cpp:1985
 msgid "Instruction:"
 msgstr "指令:"
 
@@ -13119,7 +13123,7 @@ msgstr "自动检测首选麦克风"
 #: Source/Core/DolphinQt/QtUtils/CubebUtils.cpp:54
 #, c-format
 msgid "Volume modifier (value: %1dB)"
-msgstr "音量调节（数值: %1d 贝）"
+msgstr "音量调节 (值: %1dB)"
 
 #: Source/Core/DolphinQt/ResourcePackManager.cpp:28
 msgid "Resource Pack Manager"
@@ -13597,17 +13601,17 @@ msgstr "启用 Wii 遥控器音频路由"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:260
 msgid "GBA Audio Routing"
-msgstr ""
+msgstr "GBA 音频路由"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:265
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:613
 msgid "Enable GBA Audio Routing"
-msgstr ""
+msgstr "启用 GBA 音频路由"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:275
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:618
 msgid "GBA %1"
-msgstr ""
+msgstr "GBA %1"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:496
 msgid ""
@@ -13761,16 +13765,21 @@ msgid ""
 "disabled when an audio backend other than Cubeb is selected."
 "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"
 msgstr ""
+"将每台 GBA 的扬声器音频路由至一个单独的音频输出设备。此设置在模拟进行中不可修"
+"改。<br><br>如果选择了 Cubeb 以外的音频后端，本设置将被禁用。"
+"<br><br><dolphin_emphasis>如无法确定，请不要选中此项。</dolphin_emphasis>"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:605
 msgid "Enables routing this GBA's speaker audio to a separate output device."
-msgstr ""
+msgstr "将此 GBA 的扬声器音频路由至一个单独的输出设备。"
 
 #: Source/Core/DolphinQt/Settings/AudioPane.cpp:607
 msgid ""
 "Selects the audio output device for this GBA's speaker audio.<br><br>This "
 "setting is disabled when this port is not set to GBA (Integrated)."
 msgstr ""
+"选择用于此 GBA 扬声器音频的音频输出设备。<br><br>此端口没有设置为 GBA (集成) "
+"时，此选项将被禁用。"
 
 #. i18n: MAC stands for Media Access Control. A MAC address uniquely identifies a network
 #. interface (physical) like a serial number. "MAC" should be kept in translations.
@@ -14414,6 +14423,8 @@ msgid ""
 "<br><br><dolphin_emphasis>Disabled in RetroAchievements Hardcore Mode.</"
 "dolphin_emphasis>"
 msgstr ""
+"<br><br><dolphin_emphasis>在 RetroAchievements 硬核模式中禁用。</"
+"dolphin_emphasis>"
 
 #: Source/Core/DolphinQt/Settings/InterfacePane.cpp:339
 msgid ""
@@ -16026,48 +16037,54 @@ msgstr "隐藏"
 msgid "Recenter"
 msgstr "回到中心"
 
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:32
+#. i18n: A button that's mapped to this will enable Relative Input while held.
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:33
 msgid "Relative Input Hold"
 msgstr "保持相对输入"
 
 #. i18n: Refers to a positional offset applied to an emulated wiimote.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:38
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:39
 msgid "Vertical Offset"
 msgstr "垂直偏移"
 
 #. i18n: The symbol/abbreviation for centimeters.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:40
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:41
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/Force.cpp:28
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/Force.cpp:141
 msgid "cm"
 msgstr "厘米"
 
 #. i18n: Refers to an amount of rotational movement about the "yaw" axis.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:45
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:46
 #: Source/Core/InputCommon/ControllerEmu/ControlGroup/IMUCursor.cpp:32
 msgid "Total Yaw"
 msgstr "总偏转"
 
 #. i18n: Refers to emulated wii remote movements.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:49
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:50
 msgid "Total rotation about the yaw axis."
 msgstr "围绕偏转轴的总旋转量。"
 
 #. i18n: Refers to an amount of rotational movement about the "pitch" axis.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:54
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:55
 msgid "Total Pitch"
 msgstr "总俯仰"
 
 #. i18n: Refers to emulated wii remote movements.
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:58
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:59
 msgid "Total rotation about the pitch axis."
 msgstr "围绕俯仰轴的总旋转量。"
 
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:61
+#. i18n: This is a setting for the Wii Remote's Point action. If relative input is off, the input
+#. is directly mapped to the pointer's position. For example, if the input is a stick, holding the
+#. pointer still in the top-right of the screen requires holding the stick in its top-right
+#. position. If relative input is instead on, having the stick centered holds the pointer still,
+#. and pushing the stick in a direction makes the cursor gradually move in that direction.
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:67
 msgid "Relative Input"
 msgstr "相对输入"
 
-#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:62
+#: Source/Core/InputCommon/ControllerEmu/ControlGroup/Cursor.cpp:68
 msgid "Auto-Hide"
 msgstr "自动隐藏"
 
@@ -16670,7 +16687,7 @@ msgstr ""
 "\n"
 "更多错误将被发送到视频后端日志，Dolphin 现在可能会崩溃或挂起。"
 
-#: Source/Core/VideoCommon/FrameDumper.cpp:327
+#: Source/Core/VideoCommon/FrameDumper.cpp:332
 #, c++-format
 msgid "Frame dump image(s) '{0}' already exists. Overwrite?"
 msgstr "帧转储图像 ‘{0}’ 已经存在。是否覆盖？"
