@@ -8,7 +8,6 @@ import android.view.View
 import android.widget.ImageView
 import coil.ImageLoader
 import coil.decode.DataSource
-import coil.executeBlocking
 import coil.fetch.DrawableResult
 import coil.fetch.FetchResult
 import coil.fetch.Fetcher
@@ -17,6 +16,7 @@ import coil.key.Keyer
 import coil.memory.MemoryCache
 import coil.request.ImageRequest
 import coil.request.Options
+import coil.request.SuccessResult
 import org.dolphinemu.dolphinemu.DolphinApplication
 import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.adapters.GameAdapter.GameViewHolder
@@ -34,14 +34,16 @@ class GameCoverFetcher(
         val builder = ImageRequest.Builder(DolphinApplication.getAppContext())
         var dataSource = DataSource.DISK
         val drawable: Drawable? = if (customCoverUri != null) {
-            val request = builder.data(customCoverUri).error(R.drawable.no_banner).build()
-            DolphinApplication.getAppContext().imageLoader.executeBlocking(request).drawable
+            val request = builder.data(customCoverUri).build()
+            val result = DolphinApplication.getAppContext().imageLoader.execute(request)
+            (result as? SuccessResult)?.drawable
         } else if (BooleanSetting.MAIN_USE_GAME_COVERS.boolean) {
             val request = builder.data(
                 CoverHelper.buildGameTDBUrl(game, CoverHelper.getRegion(game))
-            ).error(R.drawable.no_banner).build()
+            ).build()
             dataSource = DataSource.NETWORK
-            DolphinApplication.getAppContext().imageLoader.executeBlocking(request).drawable
+            val result = DolphinApplication.getAppContext().imageLoader.execute(request)
+            (result as? SuccessResult)?.drawable
         } else {
             null
         }
@@ -62,7 +64,8 @@ class GameCoverFetcher(
 }
 
 class GameCoverKeyer : Keyer<GameFile> {
-    override fun key(data: GameFile, options: Options): String = data.getGameId() + data.getPath()
+    override fun key(data: GameFile, options: Options): String =
+        data.getGameId() + data.getPath() + BooleanSetting.MAIN_USE_GAME_COVERS.boolean
 }
 
 object CoilUtils {
