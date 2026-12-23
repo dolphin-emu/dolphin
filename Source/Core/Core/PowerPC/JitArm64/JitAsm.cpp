@@ -240,6 +240,7 @@ void JitArm64::GenerateAsm()
   GenerateCommonAsm();
 
   FlushIcache();
+  m_far_code.FlushIcache();
 }
 
 void JitArm64::GenerateCommonAsm()
