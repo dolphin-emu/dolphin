@@ -240,9 +240,12 @@ void Accelerator::DoState(PointerWrap& p)
   p.Do(m_end_address);
   p.Do(m_current_address);
   p.Do(m_sample_format);
+  p.Do(m_gain);
   p.Do(m_yn1);
   p.Do(m_yn2);
   p.Do(m_pred_scale);
+  p.Do(m_input);
+  p.Do(m_unk_d2);
   p.Do(m_reads_stopped);
 }
 
@@ -266,7 +269,7 @@ void Accelerator::SetCurrentAddress(u32 address)
 
 void Accelerator::SetSampleFormat(u16 format)
 {
-  m_sample_format.hex = format;
+  m_sample_format.hex = format & 0x3f;
 }
 
 void Accelerator::SetGain(s16 gain)
@@ -293,6 +296,13 @@ void Accelerator::SetPredScale(u16 pred_scale)
 void Accelerator::SetInput(u16 input)
 {
   m_input = input;
+}
+
+void Accelerator::SetUnknownD2(u16 value)
+{
+  // No idea what this does but it is partially stateful.
+  WARN_LOG_FMT(DSPLLE, "writing 0x{:04X} to unknown DSP register at 0xFxD2", value);
+  m_unk_d2 = value & 0x50FF;
 }
 
 }  // namespace DSP
