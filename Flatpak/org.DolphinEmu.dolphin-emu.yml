@@ -5,6 +5,9 @@ sdk: org.kde.Sdk
 command: dolphin-emu-wrapper
 rename-desktop-file: dolphin-emu.desktop
 rename-icon: dolphin-emu
+# Dolphin has its own language picker, so ship every translation instead of letting
+# the system pick which translations to install.
+separate-locales: false
 finish-args:
   - --device=all
   - --socket=pulseaudio
