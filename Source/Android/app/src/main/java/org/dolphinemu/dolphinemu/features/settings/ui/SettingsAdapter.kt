@@ -279,7 +279,12 @@ class SettingsAdapter(
                 slider.stepSize = item.stepSize.toFloat()
             }
         }
-        slider.value = (seekbarProgress / slider.stepSize).roundToInt() * slider.stepSize
+        // Snap to the step grid using decimal math. Float math can give values like 100.079994
+        // for a 0.01 step, which Slider rejects with an IllegalStateException.
+        val steps = ((seekbarProgress - slider.valueFrom) / slider.stepSize).roundToInt()
+        val snappedValue =
+            slider.valueFrom.toBigDecimal() + slider.stepSize.toBigDecimal() * steps.toBigDecimal()
+        slider.value = snappedValue.toFloat().coerceIn(slider.valueFrom, slider.valueTo)
         slider.addOnChangeListener(this)
 
         dialog = MaterialAlertDialogBuilder(fragmentView.fragmentActivity).setTitle(item.name)

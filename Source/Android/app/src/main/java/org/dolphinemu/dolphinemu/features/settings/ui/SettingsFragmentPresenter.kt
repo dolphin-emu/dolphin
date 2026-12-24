@@ -489,6 +489,15 @@ class SettingsFragmentPresenter(
         sl.add(
             SwitchSetting(
                 context,
+                BooleanSetting.MAIN_USE_EXTERNAL_DISPLAY,
+                R.string.use_external_display,
+                R.string.use_external_display_description
+            )
+        )
+
+        sl.add(
+            SwitchSetting(
+                context,
                 BooleanSetting.MAIN_USE_PANIC_HANDLERS,
                 R.string.panic_handlers,
                 R.string.panic_handlers_description
@@ -2513,6 +2522,14 @@ class SettingsFragmentPresenter(
                 BooleanSetting.GFX_STEREO_SWAP_EYES,
                 R.string.stereoscopy_swap_eyes,
                 R.string.stereoscopy_swap_eyes_description
+            )
+        )
+        sl.add(
+            SwitchSetting(
+                context,
+                BooleanSetting.GFX_STEREO_PER_EYE_RESOLUTION_FULL,
+                R.string.stereoscopy_per_eye_resolution_full,
+                R.string.stereoscopy_per_eye_resolution_full_description
             )
         )
     }
