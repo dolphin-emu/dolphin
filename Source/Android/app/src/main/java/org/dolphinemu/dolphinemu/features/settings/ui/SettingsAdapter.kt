@@ -75,7 +75,9 @@ import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
 import java.util.Calendar
+import java.time.LocalDate
 import java.util.TimeZone
+import java.time.ZoneOffset
 import kotlin.math.roundToInt
 
 class SettingsAdapter(
@@ -411,9 +413,19 @@ class SettingsAdapter(
         calendar.timeInMillis = storedTime
         calendar.timeZone = TimeZone.getTimeZone("UTC")
 
-        // Start and end epoch times available for the Wii's date picker
+        // Start and end epoch times available for the GC's date picker
         val calendarConstraints =
-            CalendarConstraints.Builder().setStart(946684800000L).setEnd(2082672000000L).build()
+            CalendarConstraints.Builder().setStart(
+                LocalDate.of(2000, 1, 1)
+                    .atStartOfDay(ZoneOffset.UTC)
+                    .toInstant()
+                    .toEpochMilli()
+            ).setEnd(
+                LocalDate.of(2099, 12, 31)
+                    .atStartOfDay(ZoneOffset.UTC)
+                    .toInstant()
+                    .toEpochMilli()
+            ).build()
 
         var timeFormat = TimeFormat.CLOCK_12H
         if (DateFormat.is24HourFormat(fragmentView.fragmentActivity)) {
