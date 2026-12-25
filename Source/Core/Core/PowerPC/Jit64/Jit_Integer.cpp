@@ -1910,7 +1910,7 @@ void Jit64::rlwinmx(UGeckoInstruction inst)
   // If not, we need to do a test later to get them.
   bool needs_test = true;
   // If we know the high bit can't be set, we can avoid doing a sign extend for flag storage.
-  bool needs_sext = true;
+  const bool needs_sext = (mask & 0x80000000) != 0;
   int mask_size = inst.ME - inst.MB + 1;
 
   if (simple_mask && !(inst.SH & (mask_size - 1)) && !gpr.GetHostRegister(s) && !gpr.IsImm(s))
@@ -1930,8 +1930,6 @@ void Jit64::rlwinmx(UGeckoInstruction inst)
     RCX64Reg Ra = gpr.Bind(a, RCMode::Write);
     RegCache::Realize(Ra);
     MOVZX(32, mask_size, Ra, mem_source);
-
-    needs_sext = false;
   }
   else
   {
@@ -1949,14 +1947,12 @@ void Jit64::rlwinmx(UGeckoInstruction inst)
       MOVZX(32, prerotate_mask == 0xff ? 8 : 16, Ra, Rs);
       if (inst.SH)
         ROL(32, Ra, Imm8(inst.SH));
-      needs_sext = (mask & 0x80000000) != 0;
     }
     // Use BEXTR where possible: Only AMD implements this in one uop
     else if (field_extract && cpu_info.bBMI1 && cpu_info.vendor == CPUVendor::AMD)
     {
       MOV(32, R(RSCRATCH), Imm32((mask_size << 8) | (32 - inst.SH)));
       BEXTR(32, Ra, Rs, RSCRATCH);
-      needs_sext = false;
     }
     else if (left_shift)
     {
@@ -1971,7 +1967,6 @@ void Jit64::rlwinmx(UGeckoInstruction inst)
         MOV(32, Ra, Rs);
 
       SHR(32, Ra, Imm8(inst.MB));
-      needs_sext = false;
     }
     else
     {
@@ -1984,7 +1979,6 @@ void Jit64::rlwinmx(UGeckoInstruction inst)
           AND(32, Ra, Imm32(mask));
         else
           AndWithMask(Ra, mask);
-        needs_sext = inst.MB == 0;
         needs_test = false;
       }
     }
