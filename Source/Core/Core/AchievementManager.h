@@ -255,8 +255,6 @@ private:
   static void HandleResetEvent(const rc_client_event_t* client_event);
   static void HandleServerErrorEvent(const rc_client_event_t* client_event);
 
-  static void Request(const rc_api_request_t* request, rc_client_server_callback_t callback,
-                      void* callback_data, rc_client_t* client);
   static u32 MemoryPeeker(u32 address, u8* buffer, u32 num_bytes, rc_client_t* client);
   void FetchBadge(Badge* badge, u32 badge_type, BadgeNameFunction function,
                   UpdatedItems callback_data);
@@ -317,7 +315,22 @@ private:
   std::string m_title_estimate;
 #endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
 
-  Common::AsyncWorkThread m_queue;
+  struct RCHttpRequest
+  {
+    std::string url;
+    std::string post_data;
+
+    rc_client_server_callback_t callback;
+    void* callback_data;
+
+    std::stop_token stoken;
+  };
+
+  static void ProcessHttpRequest(RCHttpRequest);
+
+  std::stop_source m_http_requests_stop_source;
+  Common::WorkQueueThread<RCHttpRequest> m_http_requests;
+
   Common::AsyncWorkThread m_image_queue;
   mutable std::recursive_mutex m_lock;
   std::recursive_mutex m_filereader_lock;
