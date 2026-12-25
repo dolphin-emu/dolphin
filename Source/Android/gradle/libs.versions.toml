@@ -10,7 +10,7 @@ coreKtx = "1.19.0"
 coreSplashscreen = "1.2.0"
 desugar_jdk_libs = "2.1.5"
 espressoCore = "3.7.0"
-filepicker = "4.2.1"
+filepicker = "5.0.0"
 fragmentKtx = "1.8.9"
 junit = "1.3.0"
 kotlin = "2.4.0"
@@ -61,7 +61,7 @@ androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomato
 coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 desugar_jdk_libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
-filepicker = { group = "com.nononsenseapps", name = "filepicker", version.ref = "filepicker" }
+filepicker = { group = "com.github.TeamNewPipe", name = "NoNonsense-FilePicker", version.ref = "filepicker" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
