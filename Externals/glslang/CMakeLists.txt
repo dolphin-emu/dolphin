@@ -26,10 +26,4 @@ if(TARGET glslang)
     # Silence warnings on glslang by flagging it as a system include
     set_target_properties(glslang PROPERTIES SYSTEM TRUE)
   endif()
-  target_include_directories(glslang
-  INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/glslang/Public>
-  PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}"
-  )
 endif()
