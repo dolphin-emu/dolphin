@@ -55,6 +55,15 @@ static bool SysctlByName(std::string* value, const std::string& name)
   return true;
 }
 
+static bool SysctlByName(int* value, const std::string& name)
+{
+  size_t value_len = sizeof(int);
+  if (sysctlbyname(name.c_str(), value, &value_len, nullptr, 0))
+    return false;
+
+  return true;
+}
+
 #endif
 
 #if defined(_WIN32)
@@ -235,6 +244,12 @@ void CPUInfo::Detect()
   bSHA1 = true;
   bSHA2 = true;
   bCRC32 = true;
+
+  int has_cssc = 0;
+  if (SysctlByName(&has_cssc, "hw.optional.arm.FEAT_CSSC"))
+  {
+    bCSSC = has_cssc == 1;
+  }
 #elif defined(_WIN32)
   // NOTE All this info is from cpu core 0 only.
 
@@ -289,9 +304,14 @@ void CPUInfo::Detect()
   bSHA1 = hwcap & HWCAP_SHA1;
   bSHA2 = hwcap & HWCAP_SHA2;
 
-#if defined(AT_HWCAP2) && defined(HWCAP2_AFP)
+#if defined(AT_HWCAP2)
   const u32 hwcap2 = ReadHwCap(AT_HWCAP2);
+#if defined(HWCAP2_AFP)
   bAFP = hwcap2 & HWCAP2_AFP;
+#endif
+#if defined(HWCAP2_CSSC)
+  bCSSC = hwcap2 & HWCAP2_CSSC;
+#endif
 #endif
 
   u64 midr = 0;
@@ -348,6 +368,8 @@ std::string CPUInfo::Summarize()
     sum.push_back("SHA1");
   if (bSHA2)
     sum.push_back("SHA2");
+  if (bCSSC)
+    sum.push_back("CSSC");
 
   return fmt::to_string(fmt::join(sum, ","));
 }
