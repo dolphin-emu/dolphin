@@ -133,7 +133,7 @@ enum class MenuTag {
         }
 
         private fun getMenuTag(tag: String, subtype: Int): MenuTag {
-            for (menuTag in values()) {
+            for (menuTag in entries) {
                 if (menuTag.tag == tag && menuTag.subType == subtype) return menuTag
             }
             throw IllegalArgumentException(
