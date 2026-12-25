@@ -276,8 +276,8 @@ constexpr std::array<Jit64OpTemplate, 107> s_table31{{
     {467, &Jit64::mtspr},                  // mtspr
     {371, &Jit64::mftb},                   // mftb
     {512, &Jit64::mcrxr},                  // mcrxr
-    {595, &Jit64::FallBackToInterpreter},  // mfsr
-    {659, &Jit64::FallBackToInterpreter},  // mfsrin
+    {595, &Jit64::mfsr},                   // mfsr
+    {659, &Jit64::mfsrin},                 // mfsrin
 
     {4, &Jit64::twX},                      // tw
     {598, &Jit64::DoNothing},              // sync
