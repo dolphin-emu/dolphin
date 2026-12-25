@@ -1,8 +1,8 @@
 dolphin_fetchcontent_declare(
   mgba
   GIT_REPOSITORY https://github.com/mgba-emu/mgba.git
-  # Note: GIT_SHALLOW would fail because this isn't a tag.
-  GIT_TAG 0b40863f64d0940f333fa1c638e75f86f8a26a33
+  GIT_SHALLOW TRUE
+  GIT_TAG d93e4449b8b2ed334e70bd1eb629d3a4484851cb # 0.11.0
 )
 
 set(LIBMGBA_ONLY ON)

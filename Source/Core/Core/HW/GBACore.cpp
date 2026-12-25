@@ -160,23 +160,11 @@ Core::Core(::Core::System& system, int device_number)
     : m_device_number(device_number), m_system(system)
 {
   mLogSetDefaultLogger(&s_stub_logger);
-
-  MutexInit(&m_core_sync.videoFrameMutex);
-  ConditionInit(&m_core_sync.videoFrameAvailableCond);
-  ConditionInit(&m_core_sync.videoFrameRequiredCond);
-  ConditionInit(&m_core_sync.audioRequiredCond);
-  MutexInit(&m_core_sync.audioBufferMutex);
 }
 
 Core::~Core()
 {
   Stop();
-
-  MutexDeinit(&m_core_sync.videoFrameMutex);
-  ConditionDeinit(&m_core_sync.videoFrameAvailableCond);
-  ConditionDeinit(&m_core_sync.videoFrameRequiredCond);
-  ConditionDeinit(&m_core_sync.audioRequiredCond);
-  MutexDeinit(&m_core_sync.audioBufferMutex);
 }
 
 bool Core::Start(u64 gc_ticks)
@@ -265,9 +253,6 @@ bool Core::Start(u64 gc_ticks)
   SetVideoBuffer();
   SetAudioBufferSize();
   AddCallbacks();
-  SetupEvent();
-
-  m_core->setSync(m_core, &m_core_sync);
 
   m_core->reset(m_core);
   m_started = true;
@@ -501,17 +486,6 @@ void Core::SetAVStream()
   m_core->setAVStream(m_core, &m_stream);
 }
 
-void Core::SetupEvent()
-{
-  m_event.context = this;
-  m_event.name = "Dolphin Sync";
-  m_event.callback = [](mTiming* /*timing*/, void* context, u32 /*cycles_late*/) {
-    auto* const core = static_cast<Core*>(context);
-    core->m_waiting_for_event = false;
-  };
-  m_event.priority = 0x80;
-}
-
 void Core::SyncJoybus(u64 gc_ticks, u16 keys)
 {
   PushEvent({
@@ -590,12 +564,30 @@ void Core::RunUntil(u64 gc_ticks)
   const u64 gc_frequency = m_system.GetSystemTimers().GetTicksPerSecond();
   const u32 core_frequency = GetCoreFrequency(m_core);
 
-  mTimingSchedule(m_core->timing, &m_event,
+  bool waiting_for_event = true;
+
+  auto callback = [&] {
+    // GB[A]Interrupt makes mGBA exit runLoop sooner.
+    if (m_core->platform(m_core) == mPLATFORM_GBA)
+      GBAInterrupt(static_cast<::GBA*>(m_core->board));
+    else if (m_core->platform(m_core) == mPLATFORM_GB)
+      GBInterrupt(static_cast<::GB*>(m_core->board));
+
+    waiting_for_event = false;
+  };
+
+  mTimingEvent event{
+      .context = &callback,
+      .callback = [](mTiming*, void* ctx,
+                     u32 /*cycles_late*/) { std::invoke(*static_cast<decltype(&callback)>(ctx)); },
+      .name = "Dolphin Sync",
+      .priority = 0x80,
+  };
+  mTimingSchedule(m_core->timing, &event,
                   static_cast<s32>((gc_ticks - m_last_gc_ticks) * core_frequency / gc_frequency));
-  m_waiting_for_event = true;
 
   s32 begin_time = mTimingCurrentTime(m_core->timing);
-  while (m_waiting_for_event)
+  while (waiting_for_event)
     m_core->runLoop(m_core);
   s32 end_time = mTimingCurrentTime(m_core->timing);
 
@@ -719,11 +711,20 @@ void Core::DoState(PointerWrap& p)
 
   p.Do(core_state);
 
-  if (p.IsReadMode() && m_core->stateSize(m_core) == core_state.size())
+  if (p.IsReadMode())
   {
-    m_core->loadState(m_core, core_state.data());
-    if (auto host = m_host.lock())
+    if (m_core->stateSize(m_core) != core_state.size() ||
+        !m_core->loadState(m_core, core_state.data()))
+    {
+      ::Core::DisplayMessage(
+          fmt::format("Failed to load GBA{} state. Aborting load state.", m_device_number + 1),
+          3000);
+      p.SetVerifyMode();
+    }
+    else if (auto host = m_host.lock())
+    {
       host->FrameEnded(m_video_buffer);
+    }
   }
 }
 
