@@ -184,7 +184,6 @@ PUBLIC
   ${CMAKE_THREAD_LIBS_INIT}
   enet::enet
   fmt::fmt
-  MbedTLS::mbedtls
   MINIZIP::minizip-ng
   sfml-network
 
@@ -194,6 +193,7 @@ PRIVATE
   spng::spng
   ZLIB::ZLIB
   watcher
+  wolfssl
   ${VTUNE_LIBRARIES}
 )
 
