@@ -18,7 +18,7 @@ import org.dolphinemu.dolphinemu.model.GameFileCache
 import org.dolphinemu.dolphinemu.model.TitleDatabase
 import org.dolphinemu.dolphinemu.ui.platform.Platform
 import org.dolphinemu.dolphinemu.ui.platform.PlatformTab
-import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
+import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import java.util.Arrays
 import java.util.concurrent.atomic.AtomicReference
 
@@ -126,8 +126,9 @@ object GameFileCacheManager {
 
         if (!loadInProgress.value!!) {
             loadInProgress.value = true
-            AfterDirectoryInitializationRunner().runWithoutLifecycle {
-                MainScope().launch { load() }
+            MainScope().launch {
+                DirectoryInitialization.waitUntilInitialized()
+                load()
             }
         }
     }
@@ -144,8 +145,9 @@ object GameFileCacheManager {
 
         if (!rescanInProgress.value!!) {
             rescanInProgress.value = true
-            AfterDirectoryInitializationRunner().runWithoutLifecycle {
-                MainScope().launch { rescan() }
+            MainScope().launch {
+                DirectoryInitialization.waitUntilInitialized()
+                rescan()
             }
         }
     }

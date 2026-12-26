@@ -20,7 +20,6 @@ import org.dolphinemu.dolphinemu.activities.EmulationActivity
 import org.dolphinemu.dolphinemu.databinding.ActivityRiivolutionBootBinding
 import org.dolphinemu.dolphinemu.features.riivolution.model.RiivolutionPatches
 import org.dolphinemu.dolphinemu.features.settings.model.StringSetting
-import org.dolphinemu.dolphinemu.utils.AfterDirectoryInitializationRunner
 import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.InsetsHelper
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
@@ -45,7 +44,9 @@ class RiivolutionBootActivity : AppCompatActivity() {
 
         binding.buttonStart.isEnabled = false
 
-        AfterDirectoryInitializationRunner().runWithLifecycle(this) {
+        lifecycleScope.launch {
+            DirectoryInitialization.waitUntilInitialized()
+
             var loadPath = StringSetting.MAIN_LOAD_PATH.string
             if (loadPath.isEmpty()) loadPath = DirectoryInitialization.getUserDirectory() + "/Load"
             binding.textSdRoot.text = getString(R.string.riivolution_sd_root, "$loadPath/Riivolution")
@@ -53,16 +54,14 @@ class RiivolutionBootActivity : AppCompatActivity() {
             binding.buttonStart.isEnabled = true
             binding.buttonStart.setOnClickListener {
                 if (patches != null) patches!!.saveConfig()
-                EmulationActivity.launch(this, path!!, true)
+                EmulationActivity.launch(this@RiivolutionBootActivity, path!!, true)
             }
 
-            lifecycleScope.launch {
-                withContext(Dispatchers.IO) {
-                    val patches = RiivolutionPatches(gameId!!, revision, discNumber)
-                    patches.loadConfig()
-                    withContext(Dispatchers.Main) {
-                        populateList(patches)
-                    }
+            withContext(Dispatchers.IO) {
+                val patches = RiivolutionPatches(gameId!!, revision, discNumber)
+                patches.loadConfig()
+                withContext(Dispatchers.Main) {
+                    populateList(patches)
                 }
             }
         }
