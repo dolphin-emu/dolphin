@@ -7,8 +7,8 @@
 #include <optional>
 #include <string_view>
 
+#include <SPIRV/disassemble.h>
 #include <fmt/format.h>
-#include <glslang/SPIRV/disassemble.h>
 #include <wrl/client.h>
 #include "spirv_hlsl.hpp"
 

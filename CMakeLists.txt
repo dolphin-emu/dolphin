@@ -626,6 +626,11 @@ dolphin_add_bundled_library(ImGui Externals/imgui)
 dolphin_add_bundled_library(ImPlot Externals/implot)
 
 dolphin_find_optional_system_library(glslang Externals/glslang DOLPHIN_TRY_VERSIONS 15 16)
+# Installed glslang puts SPIRV headers in <glslang/SPIRV/...>, but the source tree has <SPIRV/...>
+if(glslang_TYPE STREQUAL "System")
+  find_path(GLSLANG_SPIRV_INCLUDE_DIR SPIRV/GlslangToSpv.h PATH_SUFFIXES glslang REQUIRED)
+  target_include_directories(glslang::SPIRV INTERFACE "${GLSLANG_SPIRV_INCLUDE_DIR}")
+endif()
 
 # SPIRV-Cross is used on Windows for GLSL to HLSL conversion for the Direct3D 11 and Direct3D 12
 # video backends, and on Apple devices for the Metal video backend.

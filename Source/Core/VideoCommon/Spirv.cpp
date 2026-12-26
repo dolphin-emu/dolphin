@@ -5,7 +5,7 @@
 
 #include <fstream>
 
-#include <glslang/SPIRV/GlslangToSpv.h>
+#include <SPIRV/GlslangToSpv.h>
 
 #include "Common/FileUtil.h"
 #include "Common/Logging/Log.h"
