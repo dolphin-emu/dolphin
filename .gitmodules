@@ -34,10 +34,6 @@
 	path = Externals/curl/curl
 	url = https://github.com/curl/curl.git
 	shallow = true
-[submodule "Externals/fmt/fmt"]
-	path = Externals/fmt/fmt
-	url = https://github.com/fmtlib/fmt.git
-	shallow = true
 [submodule "Externals/xxhash/xxHash"]
 	path = Externals/xxhash/xxHash
 	url = https://github.com/Cyan4973/xxHash.git
