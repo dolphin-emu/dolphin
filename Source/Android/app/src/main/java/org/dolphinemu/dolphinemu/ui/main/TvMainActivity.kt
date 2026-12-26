@@ -181,7 +181,7 @@ class TvMainActivity : FragmentActivity(), MainView, OnRefreshListener {
             GameFileCacheManager.startLoad()
         }
 
-        for (platformTab in PlatformTab.values()) {
+        for (platformTab in PlatformTab.entries) {
             val row = buildGamesRow(
                 platformTab,
                 GameFileCacheManager.getGameFilesForPlatformTab(platformTab)
