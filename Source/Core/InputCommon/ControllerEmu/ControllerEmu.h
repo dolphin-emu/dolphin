@@ -113,6 +113,7 @@ struct RawValue
   constexpr explicit RawValue(const T& value_) : value{value_} {}
 
   static constexpr size_t BITS_OF_PRECISION = Bits;
+  static constexpr size_t MAX = size_t(-1) >> (std::numeric_limits<size_t>::digits - Bits);
 
   T value;
 
