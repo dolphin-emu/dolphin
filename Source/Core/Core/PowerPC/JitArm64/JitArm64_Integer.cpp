@@ -1217,7 +1217,7 @@ void JitArm64::subfex(UGeckoInstruction inst)
   }
   else
   {
-    gpr.BindToRegister(d, d == a || d == b);
+    gpr.BindToRegister(d, d == a || (!mex && d == b));
     {
       Arm64GPRCache::ScopedARM64Reg RB;
       if (mex)
@@ -1510,7 +1510,7 @@ void JitArm64::addex(UGeckoInstruction inst)
   }
   else
   {
-    gpr.BindToRegister(d, d == a || d == b);
+    gpr.BindToRegister(d, d == a || (!mex && d == b));
     {
       Arm64GPRCache::ScopedARM64Reg RB;
       if (mex)
