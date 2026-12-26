@@ -25,4 +25,10 @@ if(LibUSB_TYPE STREQUAL Bundled)
   set(SDL_HIDAPI_LIBUSB_SHARED OFF)
 endif()
 
-add_subdirectory(SDL)
+dolphin_fetchcontent_declare(
+  SDL
+  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+  GIT_TAG 4efb4a0d95e8187a77f2574d197e6843e483c5bf # 3.4.22
+  GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(SDL)
