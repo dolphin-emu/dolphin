@@ -7,7 +7,6 @@ package org.dolphinemu.dolphinemu.ui.home
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,7 +99,6 @@ import org.dolphinemu.dolphinemu.utils.CoilUtils
 
 @Composable
 fun HomeScreen(
-    onTitleClick: () -> Unit,
     onViewOptionsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
@@ -119,7 +117,6 @@ fun HomeScreen(
         viewOptions = viewOptions,
         isRefreshing = isRefreshing,
         onRefresh = viewModel::refresh,
-        onTitleClick = onTitleClick,
         onViewOptionsClick = onViewOptionsClick,
         onSettingsClick = onSettingsClick,
         onNetplayClick = onNetplayClick,
@@ -136,7 +133,6 @@ private fun HomeScreen(
     viewOptions: ViewOptions,
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
-    onTitleClick: () -> Unit,
     onViewOptionsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
@@ -227,7 +223,6 @@ private fun HomeScreen(
         navigationStyle = viewOptions.navigationStyle,
         moreButtonPlacement = viewOptions.moreButtonPlacement,
         moreActionPlacements = viewOptions.moreActionPlacements,
-        onTitleClick = onTitleClick,
         onMoreActionClick = { action ->
             when (action) {
                 MoreAction.ViewOptions -> onViewOptionsClick()
@@ -308,7 +303,6 @@ private fun MainLayout(
     navigationStyle: FloatingNavigationBarStyle,
     moreButtonPlacement: MoreButtonPlacement,
     moreActionPlacements: Map<MoreAction, MoreActionPlacement>,
-    onTitleClick: () -> Unit,
     onMoreActionClick: (MoreAction) -> Unit,
     games: @Composable (contentPadding: PaddingValues) -> Unit,
 ) {
@@ -341,7 +335,6 @@ private fun MainLayout(
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(HomeScreenStyle.current.logoSpacing),
-                            modifier = Modifier.clickable(onClick = onTitleClick),
                         ) {
                             Image(
                                 painter = painterResource(R.drawable.ic_dolphin),

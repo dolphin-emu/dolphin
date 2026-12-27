@@ -172,19 +172,4 @@ object ThemeHelper {
             }
         }
     }
-
-    @JvmStatic
-    fun enableStatusBarScrollTint(activity: AppCompatActivity, appBarLayout: AppBarLayout) {
-        appBarLayout.addOnOffsetChangedListener { _: AppBarLayout, verticalOffset: Int ->
-            if (-verticalOffset > 0) {
-                @ColorInt val color = MaterialColors.getColor(appBarLayout, R.attr.colorSurface)
-                setStatusBarColor(activity, color)
-            } else {
-                @ColorInt val statusBarColor = ContextCompat.getColor(
-                    activity.applicationContext, android.R.color.transparent
-                )
-                setStatusBarColor(activity, statusBarColor)
-            }
-        }
-    }
 }

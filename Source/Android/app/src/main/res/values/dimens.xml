@@ -4,9 +4,7 @@
     <dimen name="spacing_large">16dp</dimen>
     <dimen name="spacing_xtralarge">32dp</dimen>
     <dimen name="spacing_list">64dp</dimen>
-    <dimen name="spacing_fab">72dp</dimen>
     <dimen name="menu_width">256dp</dimen>
-    <dimen name="card_width">135dp</dimen>
     <dimen name="tv_settings_card_width">120dp</dimen>
     <dimen name="tv_settings_card_height">80dp</dimen>
 

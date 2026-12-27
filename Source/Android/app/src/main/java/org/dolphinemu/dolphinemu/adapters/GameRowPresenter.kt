@@ -69,7 +69,7 @@ class GameRowPresenter : Presenter() {
                 holder.cardParent.contentText = gameFile.getCompany()
             }
         }
-        CoilUtils.loadGameCover(null, holder.imageScreenshot, gameFile)
+        CoilUtils.loadGameCover(holder.imageScreenshot, gameFile)
     }
 
     override fun onUnbindViewHolder(viewHolder: ViewHolder) {

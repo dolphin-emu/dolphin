@@ -32,7 +32,6 @@ private data object ViewOptions : NavKey
 
 @Composable
 fun MainScreen(
-    onStartMainActivityClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onNetplayClick: () -> Unit,
     onAddGamesClick: () -> Unit,
@@ -56,7 +55,6 @@ fun MainScreen(
         entryProvider = entryProvider {
             entry<Home> {
                 HomeScreen(
-                    onTitleClick = onStartMainActivityClick,
                     onViewOptionsClick = { backStack.add(ViewOptions) },
                     onSettingsClick = onSettingsClick,
                     onNetplayClick = onNetplayClick,

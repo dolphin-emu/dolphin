@@ -4,7 +4,6 @@ package org.dolphinemu.dolphinemu.utils
 
 import android.graphics.drawable.Drawable
 import android.net.Uri
-import android.view.View
 import android.widget.ImageView
 import coil.ImageLoader
 import coil.decode.DataSource
@@ -19,7 +18,6 @@ import coil.request.Options
 import coil.request.SuccessResult
 import org.dolphinemu.dolphinemu.DolphinApplication
 import org.dolphinemu.dolphinemu.R
-import org.dolphinemu.dolphinemu.adapters.GameAdapter.GameViewHolder
 import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
 import org.dolphinemu.dolphinemu.model.GameFile
 import java.io.File
@@ -82,7 +80,6 @@ object CoilUtils {
         .build()
 
     fun loadGameCover(
-        gameViewHolder: GameViewHolder?,
         imageView: ImageView,
         gameFile: GameFile
     ) {
@@ -91,24 +88,8 @@ object CoilUtils {
             .data(gameFile)
             .error(R.drawable.no_banner)
             .target(imageView)
-            .listener(
-                onSuccess = { _, _ -> disableInnerTitle(gameViewHolder) },
-                onError = { _, _ -> enableInnerTitle(gameViewHolder) }
-            )
             .build()
         imageLoader.enqueue(imageRequest)
-    }
-
-    private fun enableInnerTitle(gameViewHolder: GameViewHolder?) {
-        if (gameViewHolder != null && !BooleanSetting.MAIN_SHOW_GAME_TITLES.boolean) {
-            gameViewHolder.binding.textGameTitleInner.visibility = View.VISIBLE
-        }
-    }
-
-    private fun disableInnerTitle(gameViewHolder: GameViewHolder?) {
-        if (gameViewHolder != null && !BooleanSetting.MAIN_SHOW_GAME_TITLES.boolean) {
-            gameViewHolder.binding.textGameTitleInner.visibility = View.GONE
-        }
     }
 
     fun findCustomCover(gameFile: GameFile): Uri? {

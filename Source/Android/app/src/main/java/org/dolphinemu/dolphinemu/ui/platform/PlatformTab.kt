@@ -22,14 +22,4 @@ enum class PlatformTab(
     fun toInt(): Int {
         return value
     }
-
-    companion object {
-        fun fromInt(i: Int): PlatformTab {
-            return values()[i]
-        }
-
-        fun fromPosition(position: Int): PlatformTab {
-            return values()[position]
-        }
-    }
 }

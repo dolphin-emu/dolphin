@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used by the settings row in TvMainActivity -->
+    <item name="menu_settings" type="id" />
+    <item name="button_add_directory" type="id" />
+    <item name="menu_grid_options" type="id" />
+    <item name="menu_refresh" type="id" />
+    <item name="menu_open_file" type="id" />
+    <item name="menu_install_wad" type="id" />
+    <item name="menu_load_wii_system_menu" type="id" />
+    <item name="menu_import_wii_save" type="id" />
+    <item name="menu_import_nand_backup" type="id" />
+    <item name="menu_online_system_update" type="id" />
+    <item name="menu_about" type="id" />
+</resources>

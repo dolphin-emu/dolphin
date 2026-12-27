@@ -88,9 +88,6 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
         setContent {
             DolphinTheme {
                 MainScreen(
-                    onStartMainActivityClick = {
-                        startActivity(Intent(this, MainActivity::class.java))
-                    },
                     onSettingsClick = { SettingsActivity.launch(this, MenuTag.SETTINGS) },
                     onNetplayClick = { NetplaySetupActivity.launch(this) },
                     onAddGamesClick = gameFolderPicker::launch,

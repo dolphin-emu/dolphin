@@ -2,7 +2,6 @@
 <resources>
 
     <!-- Title of the app -->
-    <string name="app_name">Dolphin Emulator</string>
     <string name="host">app</string>
     <string name="scheme">dolphinemu</string>
 
@@ -165,7 +164,6 @@
     <string name="time_tracking">Enable Play Time Tracking</string>
     <string name="time_tracking_description">Tracks the time you spend playing games and shows it in the game details.</string>
     <string name="download_game_covers">Download Game Covers from GameTDB.com</string>
-    <string name="show_titles_in_game_list">Show Titles</string>
     <string name="change_theme">Change App Theme</string>
     <string name="change_theme_mode">Change Theme Mode</string>
     <string name="use_black_backgrounds">Use Black Backgrounds</string>
@@ -502,7 +500,6 @@
     <string name="platform_gamecube">GameCube Games</string>
     <string name="platform_wii">Wii Games</string>
     <string name="platform_wiiware">WiiWare Games</string>
-    <string name="add_games">Add Games</string>
     <string name="add_directory_title">Add Folder to Library</string>
     <string name="grid_menu_settings">Settings</string>
     <string name="grid_menu_grid_options">Grid Options</string>

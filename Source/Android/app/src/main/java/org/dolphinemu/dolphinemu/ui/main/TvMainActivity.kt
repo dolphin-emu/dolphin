@@ -45,8 +45,6 @@ class TvMainActivity : FragmentActivity(), MainView, OnRefreshListener {
 
     private var browseFragment: BrowseSupportFragment? = null
 
-    private val gameRows = ArrayList<ArrayObjectAdapter>()
-
     private lateinit var binding: ActivityTvMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -139,12 +137,6 @@ class TvMainActivity : FragmentActivity(), MainView, OnRefreshListener {
         buildRowsAdapter()
     }
 
-    override fun reloadGrid() {
-        for (row in gameRows) {
-            row.notifyArrayItemRangeChanged(0, row.size())
-        }
-    }
-
     override fun showGridOptions() {
         GridOptionDialogFragment().show(supportFragmentManager, "gridOptions")
     }
@@ -175,7 +167,6 @@ class TvMainActivity : FragmentActivity(), MainView, OnRefreshListener {
 
     private fun buildRowsAdapter() {
         val rowsAdapter = ArrayObjectAdapter(ListRowPresenter())
-        gameRows.clear()
 
         if (!DirectoryInitialization.isWaitingForWriteAccess(this)) {
             GameFileCacheManager.startLoad()
@@ -207,9 +198,6 @@ class TvMainActivity : FragmentActivity(), MainView, OnRefreshListener {
         // Create an adapter for this row.
         val row = ArrayObjectAdapter(GameRowPresenter())
         row.addAll(0, gameFiles)
-
-        // Keep a reference to the row in case we need to refresh it.
-        gameRows.add(row)
 
         // Create a header for this row.
         val header = HeaderItem(platformTab.toInt().toLong(), getString(platformTab.headerName))

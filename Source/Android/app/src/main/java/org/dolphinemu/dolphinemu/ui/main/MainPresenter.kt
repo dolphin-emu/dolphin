@@ -10,7 +10,6 @@ import androidx.lifecycle.Observer
 import org.dolphinemu.dolphinemu.BuildConfig
 import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.activities.EmulationActivity
-import org.dolphinemu.dolphinemu.features.netplay.ui.NetplaySetupActivity
 import org.dolphinemu.dolphinemu.features.settings.ui.MenuTag
 import org.dolphinemu.dolphinemu.fragments.AboutDialogFragment
 import org.dolphinemu.dolphinemu.services.GameFileCacheManager
@@ -52,10 +51,6 @@ class MainPresenter(private val mainView: MainView, private val activity: Fragme
             Observer<Boolean> { _: Boolean? -> mainView.setRefreshing(GameFileCacheManager.isLoadingOrRescanning()) }
         GameFileCacheManager.isLoading().observe(activity, refreshObserver)
         GameFileCacheManager.isRescanning().observe(activity, refreshObserver)
-    }
-
-    fun launchFileListActivity() {
-        gameFolderPicker.launch()
     }
 
     fun handleOptionSelection(itemId: Int, activity: ComponentActivity): Boolean = when (itemId) {
@@ -107,11 +102,6 @@ class MainPresenter(private val mainView: MainView, private val activity: Fragme
 
         R.id.menu_import_nand_backup -> {
             wiiSystemActions.launch(WiiSystemAction.ImportNandBackup)
-            true
-        }
-
-        R.id.menu_netplay -> {
-            NetplaySetupActivity.launch(activity)
             true
         }
 
