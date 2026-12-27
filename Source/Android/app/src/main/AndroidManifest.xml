@@ -54,7 +54,7 @@
             tools:targetApi="29" />
 
         <activity
-            android:name=".ui.main.MainActivity2"
+            android:name=".ui.main.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.Dolphin.Splash.Main">
 

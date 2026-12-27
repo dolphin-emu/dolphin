@@ -31,7 +31,7 @@ import org.dolphinemu.dolphinemu.utils.PermissionsHandler
 import org.dolphinemu.dolphinemu.utils.StartupHandler
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 
-class MainActivity2 : AppCompatActivity(), ThemeProvider {
+class MainActivity : AppCompatActivity(), ThemeProvider {
     override var themeId: Int = 0
 
     private val gameFolderPicker = GameFolderPicker(this)
@@ -65,7 +65,7 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
 
         lifecycleScope.launch {
             awaitGamesLoaded()
-            ThemeHelper.setCorrectTheme(this@MainActivity2)
+            ThemeHelper.setCorrectTheme(this@MainActivity)
             loaded = true
             showContent()
         }
@@ -125,7 +125,7 @@ class MainActivity2 : AppCompatActivity(), ThemeProvider {
     companion object {
         @JvmStatic
         fun launch(context: Context) {
-            context.startActivity(Intent(context, MainActivity2::class.java))
+            context.startActivity(Intent(context, MainActivity::class.java))
         }
     }
 }
