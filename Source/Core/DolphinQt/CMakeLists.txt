@@ -675,6 +675,11 @@ if(ENABLE_LOCALIZATION)
   if(TARGET Gettext)
     add_dependencies(dolphin-emu Gettext)
   endif()
+  if(Gettext_TYPE STREQUAL "Bundled")
+    set(msgfmt_executable "${DOLPHIN_BUNDLED_MSGFMT_EXECUTABLE}")
+  else()
+    set(msgfmt_executable "${GETTEXT_MSGFMT_EXECUTABLE}")
+  endif()
   set(pot_file "${PROJECT_SOURCE_DIR}/Languages/po/dolphin-emu.pot")
   file(GLOB LINGUAS ${PROJECT_SOURCE_DIR}/Languages/po/*.po)
 
@@ -706,7 +711,7 @@ if(ENABLE_LOCALIZATION)
 
     add_custom_command(OUTPUT ${mo}
       COMMAND ${CMAKE_COMMAND} -E make_directory ${mo_dir}
-      COMMAND ${GETTEXT_MSGFMT_EXECUTABLE} -o ${mo} ${po}
+      COMMAND ${msgfmt_executable} -o ${mo} ${po}
       DEPENDS ${po}
     )
   endforeach()

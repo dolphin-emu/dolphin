@@ -53,5 +53,6 @@ else()
     ExternalProject_Get_Property(Gettext INSTALL_DIR)
 endif()
 
-set(GETTEXT_MSGMERGE_EXECUTABLE "${INSTALL_DIR}/bin/msgmerge${CMAKE_EXECUTABLE_SUFFIX}" CACHE PATH "" FORCE)
-set(GETTEXT_MSGFMT_EXECUTABLE "${INSTALL_DIR}/bin/msgfmt${CMAKE_EXECUTABLE_SUFFIX}" CACHE PATH "" FORCE)
+# We don't simply store this in GETTEXT_MSGFMT_EXECUTABLE so that the next configure
+# doesn't mistake the bundled tools for the system's.
+set(DOLPHIN_BUNDLED_MSGFMT_EXECUTABLE "${INSTALL_DIR}/bin/msgfmt${CMAKE_EXECUTABLE_SUFFIX}" CACHE PATH "" FORCE)
