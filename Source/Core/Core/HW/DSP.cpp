@@ -151,14 +151,14 @@ void DSPManager::Reinit(bool hle)
 
 void DSPManager::Shutdown()
 {
+  m_dsp_emulator->Shutdown();
+  m_dsp_emulator.reset();
+
   if (!m_aram.wii_mode)
   {
     Common::FreeMemoryPages(m_aram.ptr, m_aram.size);
     m_aram.ptr = nullptr;
   }
-
-  m_dsp_emulator->Shutdown();
-  m_dsp_emulator.reset();
 }
 
 void DSPManager::RegisterMMIO(MMIO::Mapping* mmio, u32 base)
