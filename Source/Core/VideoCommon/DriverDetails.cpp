@@ -125,6 +125,7 @@ static const char* to_string(Bug bug)
   switch (bug)
   {
     case BUG_BROKEN_UBO:                                 return "broken-ubo";
+    case BUG_STALE_PINNED_TEXTURE_BUFFER:                return "stale-pinned-texture-buffer";
     case BUG_BROKEN_PINNED_MEMORY:                       return "broken-pinned-memory";
     case BUG_BROKEN_BUFFER_STREAM:                       return "broken-buffer-stream";
     case BUG_BROKEN_BUFFER_STORAGE:                      return "broken-buffer-storage";
@@ -190,6 +191,8 @@ constexpr BugInfo m_known_bugs[] = {
     {API_OPENGL, OS_ALL, VENDOR_MESA, DRIVER_I965, Family::UNKNOWN, BUG_BROKEN_UBO, 900, 920, true},
     {API_OPENGL, OS_ALL, VENDOR_MESA, DRIVER_ALL, Family::UNKNOWN, BUG_BROKEN_COPYIMAGE, -1.0,
      1064.0, true},
+    {API_OPENGL, OS_WINDOWS, VENDOR_ATI, DRIVER_ATI, Family::UNKNOWN,
+     BUG_STALE_PINNED_TEXTURE_BUFFER, -1.0, -1.0, true},
     {API_OPENGL, OS_LINUX, VENDOR_ATI, DRIVER_ATI, Family::UNKNOWN, BUG_BROKEN_PINNED_MEMORY, -1.0,
      -1.0, true},
     {API_OPENGL, OS_ALL, VENDOR_MESA, DRIVER_R600, Family::UNKNOWN, BUG_BROKEN_PINNED_MEMORY, -1.0,
