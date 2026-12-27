@@ -28,6 +28,7 @@ Q_IMPORT_PLUGIN(QOffscreenIntegrationPlugin)
 Q_IMPORT_PLUGIN(QXcbIntegrationPlugin)
 #elifdef Q_OS_WIN
 Q_IMPORT_PLUGIN(QWindowsIntegrationPlugin)
+Q_IMPORT_PLUGIN(QModernWindowsStylePlugin)
 #elifdef Q_OS_MACOS
 Q_IMPORT_PLUGIN(QCocoaIntegrationPlugin)
 #endif
