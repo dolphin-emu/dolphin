@@ -90,7 +90,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
     private fun updateOverlaySurfacePosition() {
         val overlay = inputOverlay ?: return
-        val surfaceView = binding.surfaceEmulation
+        val surfaceView = _binding?.surfaceEmulation ?: return
 
         val overlayX = overlay.left
         val overlayY = overlay.top
