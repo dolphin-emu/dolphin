@@ -38,7 +38,7 @@ jobs:
 
       - name: Install Android build tools
         run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;30.0.15729638" "cmake;3.31.6"
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;30.0.15729638" "cmake;3.31.6"
 
       - name: Build debug APK
         working-directory: Source/Android
