@@ -19,5 +19,5 @@ target_link_libraries(LibUSB::LibUSB
 )
 target_include_directories(LibUSB::LibUSB
   INTERFACE
-  ${libusb_SOURCE_DIR}/libusb
+  ${libusb_SOURCE_DIR}/libusb/libusb
 )
