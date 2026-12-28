@@ -52,6 +52,8 @@ private:
   u32 m_last_mail = 0;
   // When halted, the DSP itself is not running, but the last mail can be read.
   bool m_halted = false;
+  // Used to keep track of if an interrupt has been scheduled by the mail handler.
+  bool m_interrupt_scheduled;
 
   DSP::DSPManager& m_dsp;
 };

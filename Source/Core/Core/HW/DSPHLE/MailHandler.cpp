@@ -22,6 +22,7 @@ void CMailHandler::PushMail(u32 mail, bool interrupt, int cycles_into_future)
 {
   if (interrupt)
   {
+    m_interrupt_scheduled = true;
     if (m_pending_mails.empty())
     {
       m_dsp.GenerateDSPInterruptFromDSPEmu(DSP::INT_DSP, cycles_into_future);
@@ -55,6 +56,7 @@ u16 CMailHandler::ReadDSPMailboxLow()
 
     m_pending_mails.pop_front();
 
+    m_interrupt_scheduled = generate_interrupt;
     if (generate_interrupt)
     {
       m_dsp.GenerateDSPInterruptFromDSPEmu(DSP::INT_DSP);
@@ -75,7 +77,7 @@ void CMailHandler::ClearPending()
 
 bool CMailHandler::HasPending() const
 {
-  return !m_pending_mails.empty();
+  return !m_pending_mails.empty() && !m_interrupt_scheduled;
 }
 
 void CMailHandler::SetHalted(bool halt)
@@ -88,5 +90,6 @@ void CMailHandler::DoState(PointerWrap& p)
   p.Do(m_pending_mails);
   p.Do(m_last_mail);
   p.Do(m_halted);
+  p.Do(m_interrupt_scheduled);
 }
 }  // namespace DSP::HLE
