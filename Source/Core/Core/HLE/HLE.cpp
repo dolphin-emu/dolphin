@@ -238,7 +238,8 @@ bool IsEnabled(HookFlag flag, PowerPC::CoreMode mode)
 
 u32 UnPatch(Core::System& system, std::string_view patch_name)
 {
-  const auto patch = std::ranges::find(os_patches, patch_name, &Hook::name);
+  const auto patch = std::ranges::find(os_patches, patch_name,
+                                       [](auto&& hook) { return std::string_view{hook.name}; });
   if (patch == std::end(os_patches))
     return 0;
 

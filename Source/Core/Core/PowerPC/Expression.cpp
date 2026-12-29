@@ -347,7 +347,8 @@ Expression::Expression(std::string_view text, ExprPointer ex, ExprVarListPointer
                 "Expression: Sorted lookup should not contain duplicate keys.");
   for (auto* v = m_vars->head; v != nullptr; v = v->next)
   {
-    const auto iter = std::ranges::lower_bound(sorted_lookup, v->name, {}, &LookupKV::first);
+    const auto iter =
+        std::ranges::lower_bound(sorted_lookup, std::string_view{v->name}, {}, &LookupKV::first);
     if (iter != sorted_lookup.end() && iter->first == v->name)
       m_binds.emplace_back(iter->second);
     else
