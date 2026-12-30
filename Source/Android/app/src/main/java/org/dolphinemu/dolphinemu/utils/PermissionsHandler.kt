@@ -4,10 +4,14 @@ package org.dolphinemu.dolphinemu.utils
 
 import android.Manifest
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Environment
+import android.net.Uri
+import android.provider.Settings
 import androidx.annotation.Keep
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
@@ -42,6 +46,30 @@ object PermissionsHandler {
     @JvmStatic
     fun isExternalStorageLegacy(): Boolean {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || Environment.isExternalStorageLegacy()
+    }
+
+    /**
+     * Returns whether the app can browse and select arbitrary directories on shared storage.
+     * On Android 11 and newer, this is also possible with the special all-files access permission.
+     */
+    @JvmStatic
+    fun canChangeDirectoryPaths(): Boolean {
+        return isExternalStorageLegacy() ||
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager())
+    }
+
+    @JvmStatic
+    fun openAllFilesAccessSettings(activity: Activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+
+        val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+            data = Uri.parse("package:${activity.packageName}")
+        }
+        try {
+            activity.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            activity.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+        }
     }
 
     @JvmStatic

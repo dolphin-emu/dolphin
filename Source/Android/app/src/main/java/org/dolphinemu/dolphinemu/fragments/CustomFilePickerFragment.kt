@@ -3,7 +3,9 @@
 package org.dolphinemu.dolphinemu.fragments
 
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.FileProvider
@@ -15,6 +17,18 @@ import java.util.Locale
 
 class CustomFilePickerFragment : FilePickerFragment() {
     private var extensions: HashSet<String>? = null
+
+    /**
+     * NoNonsense-FilePicker only checks WRITE_EXTERNAL_STORAGE, which is not granted
+     * on Android 11+ even when MANAGE_EXTERNAL_STORAGE has been granted.
+     */
+    override fun hasPermission(path: File): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            super.hasPermission(path)
+        }
+    }
 
     fun setExtensions(extensions: HashSet<String>?) {
         var b = arguments

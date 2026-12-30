@@ -665,6 +665,8 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="gc_adapter_bongos">Bongo Controller</string>
     <string name="gc_adapter_bongos_description">Enable this if you are using bongos on this port.</string>
 
+    <string name="path_manage_all_files_access">To change this path on Android 11 and newer, Dolphin needs the “Allow access to manage all files” permission. Open system settings to enable it.</string>
+    <string name="open_all_files_access_settings">Open Settings</string>
     <string name="path_not_changeable_scoped_storage">Due to the Scoped Storage policy in Android 11 and newer, you can\'t change this path.</string>
     <string name="load_settings">Loading Settings…</string>
     <string name="setting_not_runtime_editable">This setting can\'t be changed while a game is running.</string>

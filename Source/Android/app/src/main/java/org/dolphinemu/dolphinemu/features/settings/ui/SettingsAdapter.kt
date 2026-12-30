@@ -376,10 +376,21 @@ class SettingsAdapter(
         clickedPosition = position
         val directoryPicker = item as DirectoryPicker
 
-        if (!PermissionsHandler.isExternalStorageLegacy()) {
-            MaterialAlertDialogBuilder(context).setMessage(R.string.path_not_changeable_scoped_storage)
-                .setPositiveButton(R.string.ok) { dialog: DialogInterface, _: Int -> dialog.dismiss() }
-                .show()
+        if (!PermissionsHandler.canChangeDirectoryPaths()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                MaterialAlertDialogBuilder(context)
+                    .setMessage(R.string.path_manage_all_files_access)
+                    .setPositiveButton(R.string.open_all_files_access_settings) { dialog: DialogInterface, _: Int ->
+                        dialog.dismiss()
+                        PermissionsHandler.openAllFilesAccessSettings(fragmentView.fragmentActivity)
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            } else {
+                MaterialAlertDialogBuilder(context).setMessage(R.string.path_not_changeable_scoped_storage)
+                    .setPositiveButton(R.string.ok) { dialog: DialogInterface, _: Int -> dialog.dismiss() }
+                    .show()
+            }
         } else {
             val intent = FileBrowserHelper.createDirectoryPickerIntent(
                 fragmentView.fragmentActivity, FileBrowserHelper.GAME_EXTENSIONS
