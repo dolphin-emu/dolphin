@@ -2,6 +2,8 @@
 
 package org.dolphinemu.dolphinemu.fragments
 
+import android.os.Handler
+import android.os.Looper
 import android.content.Context
 import android.graphics.Rect
 import android.os.Bundle
@@ -40,6 +42,11 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
     private var _binding: FragmentEmulationBinding? = null
     private val binding get() = _binding!!
+
+    private val updateOverlaySurfacePositionRunnable =
+        Runnable { updateOverlaySurfacePosition() }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -80,11 +87,12 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         val doneButton = binding.doneControlConfig
         doneButton?.setOnClickListener { stopConfiguringControls() }
 
-        view.post { updateOverlaySurfacePosition() }
+        mainHandler.post(updateOverlaySurfacePositionRunnable)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        mainHandler.removeCallbacks(updateOverlaySurfacePositionRunnable)
         _binding = null
     }
 
