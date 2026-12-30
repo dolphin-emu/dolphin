@@ -141,8 +141,7 @@ enum Bug
   // Workaround: As they were even too lazy to implement asynchronous buffer updates,
   //             BufferSubData stalls as well, so we have to use the slowest possible path:
   //             Alloc one buffer per draw call with BufferData.
-  // TODO: some Windows AMD driver/GPU combination seems also affected
-  //       but as they all support pinned memory, it doesn't matter
+  // TODO: Check whether unsynchronized mapping also stalls on some Windows AMD drivers.
   BUG_BROKEN_UNSYNC_MAPPING,
   // Bug: Intel's Window driver broke buffer_storage with GL_ELEMENT_ARRAY_BUFFER
   // Affected devices: Intel (Windows)
@@ -357,7 +356,13 @@ enum Bug
   // Affected devices: Official AMD (RADV is unaffected)
   // Started Version: -1
   // Ended Version: -1
-  BUG_BROKEN_DEPTH_CLAMP_CONTROL
+  BUG_BROKEN_DEPTH_CLAMP_CONTROL,
+
+  // Bug: Texture buffers backed by GL_AMD_pinned_memory can return stale data after CPU writes.
+  // Affected devices: AMD Windows OpenGL driver
+  // Started Version: -1
+  // Ended Version: -1
+  BUG_STALE_PINNED_TEXTURE_BUFFER,
 };
 
 // Initializes our internal vendor, device family, and driver version

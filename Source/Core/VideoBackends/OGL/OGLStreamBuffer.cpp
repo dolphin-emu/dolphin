@@ -359,10 +359,15 @@ std::unique_ptr<StreamBuffer> StreamBuffer::Create(u32 type, u32 size)
   // Prefer the syncing buffers over the orphaning one
   if (g_ogl_config.bSupportsGLSync)
   {
-    // pinned memory is much faster than buffer storage on AMD cards
+    // Pinned memory can be much faster than buffer storage on AMD cards.
+    // Keep it enabled for other buffer types when only texture buffers are affected.
     if (g_ogl_config.bSupportsGLPinnedMemory &&
-        !(DriverDetails::HasBug(DriverDetails::BUG_BROKEN_PINNED_MEMORY)))
+        !DriverDetails::HasBug(DriverDetails::BUG_BROKEN_PINNED_MEMORY) &&
+        !(type == GL_TEXTURE_BUFFER &&
+          DriverDetails::HasBug(DriverDetails::BUG_STALE_PINNED_TEXTURE_BUFFER)))
+    {
       return std::make_unique<PinnedMemory>(type, size);
+    }
 
     // buffer storage works well in most situations
     if (g_ogl_config.bSupportsGLBufferStorage &&
