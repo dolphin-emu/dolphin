@@ -6,13 +6,12 @@
 #ifdef USE_RETRO_ACHIEVEMENTS
 #include <QGroupBox>
 
-#include "rcheevos/include/rc_client.h"
-
 class QLabel;
 class QProgressBar;
 class QWidget;
 
 struct rc_api_achievement_definition_t;
+struct rc_client_achievement_t;
 
 class AchievementBox final : public QGroupBox
 {

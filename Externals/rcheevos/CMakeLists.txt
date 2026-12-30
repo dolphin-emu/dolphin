@@ -1,65 +1,33 @@
-add_library(rcheevos
-  rcheevos/include/rc_api_editor.h
-  rcheevos/include/rc_api_info.h
-  rcheevos/include/rc_api_request.h
-  rcheevos/include/rc_api_runtime.h
-  rcheevos/include/rc_api_user.h
-  rcheevos/include/rc_client.h
-  rcheevos/include/rc_client_raintegration.h
-  rcheevos/include/rc_consoles.h
-  rcheevos/include/rc_error.h
-  rcheevos/include/rc_export.h
-  rcheevos/include/rc_hash.h
-  rcheevos/include/rcheevos.h
-  rcheevos/include/rc_runtime.h
-  rcheevos/include/rc_runtime_types.h
-  rcheevos/include/rc_util.h
-  rcheevos/src/rapi/rc_api_common.c
-  rcheevos/src/rapi/rc_api_common.h
-  rcheevos/src/rapi/rc_api_editor.c
-  rcheevos/src/rapi/rc_api_info.c
-  rcheevos/src/rapi/rc_api_runtime.c
-  rcheevos/src/rapi/rc_api_user.c
-  rcheevos/src/rcheevos/alloc.c
-  rcheevos/src/rcheevos/condition.c
-  rcheevos/src/rcheevos/condset.c
-  rcheevos/src/rcheevos/consoleinfo.c
-  rcheevos/src/rcheevos/format.c
-  rcheevos/src/rcheevos/lboard.c
-  rcheevos/src/rcheevos/memref.c
-  rcheevos/src/rcheevos/operand.c
-  rcheevos/src/rcheevos/rc_internal.h
-  rcheevos/src/rcheevos/rc_validate.c
-  rcheevos/src/rcheevos/rc_validate.h
-  rcheevos/src/rcheevos/richpresence.c
-  rcheevos/src/rcheevos/runtime.c
-  rcheevos/src/rcheevos/runtime_progress.c
-  rcheevos/src/rcheevos/trigger.c
-  rcheevos/src/rcheevos/value.c
-  rcheevos/src/rhash/aes.c
-  rcheevos/src/rhash/aes.h
-  rcheevos/src/rhash/cdreader.c
-  rcheevos/src/rhash/hash.c
-  rcheevos/src/rhash/hash_disc.c
-  rcheevos/src/rhash/md5.c
-  rcheevos/src/rhash/md5.h
-  rcheevos/src/rhash/rc_hash_internal.h
-  rcheevos/src/rc_client.c
-  rcheevos/src/rc_client_external.c
-  rcheevos/src/rc_client_external.h
-  rcheevos/src/rc_client_external_versions.h
-  rcheevos/src/rc_client_internal.h
-  rcheevos/src/rc_client_raintegration.c
-  rcheevos/src/rc_client_raintegration_internal.h
-  rcheevos/src/rc_compat.c
-  rcheevos/src/rc_compat.h
-  rcheevos/src/rc_util.c
-  rcheevos/src/rc_version.c
-  rcheevos/src/rc_version.h
+dolphin_fetchcontent_declare(
+  rcheevos
+  GIT_REPOSITORY https://github.com/RetroAchievements/rcheevos.git
+  GIT_TAG 1433173220a7eaede6a9ed7a18e94117be1821e0 # v12.5.0
+  GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(rcheevos)
+
+file(GLOB rcheevos_sources
+  "${rcheevos_SOURCE_DIR}/include/*.h"
+  "${rcheevos_SOURCE_DIR}/src/*.c"
+  "${rcheevos_SOURCE_DIR}/src/*.h"
+  "${rcheevos_SOURCE_DIR}/src/rcheevos/*.c"
+  "${rcheevos_SOURCE_DIR}/src/rcheevos/*.h"
+  "${rcheevos_SOURCE_DIR}/src/rapi/*.c"
+  "${rcheevos_SOURCE_DIR}/src/rapi/*.h"
+  "${rcheevos_SOURCE_DIR}/src/rhash/*.c"
+  "${rcheevos_SOURCE_DIR}/src/rhash/*.h"
 )
 
-target_include_directories(rcheevos PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/rcheevos/include")
-target_include_directories(rcheevos INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}")
+list(REMOVE_ITEM rcheevos_sources
+  "${rcheevos_SOURCE_DIR}/src/rc_libretro.c"
+  "${rcheevos_SOURCE_DIR}/src/rhash/hash_encrypted.c"
+  "${rcheevos_SOURCE_DIR}/src/rhash/hash_rom.c"
+  "${rcheevos_SOURCE_DIR}/src/rhash/hash_zip.c"
+)
+
+add_library(rcheevos STATIC ${rcheevos_sources})
+
+target_include_directories(rcheevos PUBLIC "${rcheevos_SOURCE_DIR}/include")
 target_compile_definitions(rcheevos PRIVATE "RC_DISABLE_LUA=1" "RCHEEVOS_URL_SSL")
 target_compile_definitions(rcheevos PRIVATE "RC_CLIENT_SUPPORTS_HASH")
 target_compile_definitions(rcheevos PRIVATE "RC_CLIENT_SUPPORTS_EXTERNAL")
