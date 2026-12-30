@@ -48,6 +48,8 @@
     <string>${CMAKE_OSX_DEPLOYMENT_TARGET}</string>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Dolphin requires microphone access for microphone-enabled games.</string>
     <key>CSResourcesFileMapped</key>
     <true/>
     <key>UIDesignRequiresCompatibility</key>
