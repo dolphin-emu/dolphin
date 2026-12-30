@@ -39,6 +39,14 @@ if ((DEFINED CMAKE_ANDROID_ARCH_ABI AND CMAKE_ANDROID_ARCH_ABI MATCHES "x86|x86_
   target_link_libraries(uicommon PRIVATE bdisasm)
 endif()
 
+if(UNIX AND NOT APPLE AND NOT ANDROID AND ENABLE_QT)
+  # UICommon links Qt which can't use the shared pch
+  # See Source/Core/DolphinQt/CMakeLists.txt
+  dolphin_pch(uicommon)
+else()
+  dolphin_shared_pch(uicommon)
+endif()
+
 if(X11_FOUND)
   target_sources(uicommon PRIVATE X11Utils.cpp)
   target_link_libraries(uicommon PUBLIC PkgConfig::XRANDR PkgConfig::X11)
@@ -53,7 +61,3 @@ if(USE_DISCORD_PRESENCE)
   target_link_libraries(uicommon PRIVATE discord-rpc)
 endif()
 
-if(MSVC)
-  # Add precompiled header
-  target_link_libraries(uicommon PRIVATE use_pch)
-endif()
