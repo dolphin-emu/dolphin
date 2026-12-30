@@ -95,6 +95,11 @@ object GameFileCacheManager {
     fun getTitleDatabase(): TitleDatabase? = titleDatabase.get()
 
     /**
+     * Returns true once the cache has been loaded for the first time.
+     */
+    fun isFirstLoadDone(): Boolean = firstLoadDone
+
+    /**
      * Returns true if in the process of loading the cache for the first time.
      */
     @JvmStatic

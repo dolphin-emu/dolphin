@@ -9,6 +9,7 @@
     <color name="dolphin_onSecondary">#FFFFFF</color>
     <color name="dolphin_secondaryContainer">#D7E3F7</color>
     <color name="dolphin_onSecondaryContainer">#101C2B</color>
+    <color name="dolphin_secondaryFixedDim">#BBC7DB</color>
     <color name="dolphin_tertiary">#6B5778</color>
     <color name="dolphin_onTertiary">#FFFFFF</color>
     <color name="dolphin_tertiaryContainer">#F2DAFF</color>
@@ -23,6 +24,14 @@
     <color name="dolphin_onSurface">#1A1C1E</color>
     <color name="dolphin_surfaceVariant">#DFE2EB</color>
     <color name="dolphin_onSurfaceVariant">#43474E</color>
+    <color name="dolphin_surfaceContainer">#EEEDF1</color>
+    <color name="dolphin_surfaceContainerHigh">#E8E8EA</color>
+    <color name="dolphin_surfaceContainerLowest">#FFFFFF</color>
+    <color name="dolphin_surfaceContainerLow">#F4F3F7</color>
+    <color name="dolphin_surfaceContainerHighest">#E2E2E6</color>
+    <color name="dolphin_surfaceBright">#FDFCFF</color>
+    <color name="dolphin_surfaceDim">#DAD9DD</color>
+    <color name="dolphin_outlineVariant">#C3C7CF</color>
     <color name="dolphin_outline">#73777F</color>
     <color name="dolphin_inverseOnSurface">#F1F0F4</color>
     <color name="dolphin_inverseSurface">#2F3033</color>

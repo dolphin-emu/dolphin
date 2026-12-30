@@ -30,7 +30,5 @@ interface MainView {
      */
     fun showGames()
 
-    fun reloadGrid()
-
     fun showGridOptions()
 }

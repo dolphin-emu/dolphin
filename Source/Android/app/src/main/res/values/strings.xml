@@ -2,7 +2,6 @@
 <resources>
 
     <!-- Title of the app -->
-    <string name="app_name">Dolphin Emulator</string>
     <string name="host">app</string>
     <string name="scheme">dolphinemu</string>
 
@@ -165,7 +164,6 @@
     <string name="time_tracking">Enable Play Time Tracking</string>
     <string name="time_tracking_description">Tracks the time you spend playing games and shows it in the game details.</string>
     <string name="download_game_covers">Download Game Covers from GameTDB.com</string>
-    <string name="show_titles_in_game_list">Show Titles</string>
     <string name="change_theme">Change App Theme</string>
     <string name="change_theme_mode">Change Theme Mode</string>
     <string name="use_black_backgrounds">Use Black Backgrounds</string>
@@ -502,7 +500,6 @@
     <string name="platform_gamecube">GameCube Games</string>
     <string name="platform_wii">Wii Games</string>
     <string name="platform_wiiware">WiiWare Games</string>
-    <string name="add_games">Add Games</string>
     <string name="add_directory_title">Add Folder to Library</string>
     <string name="grid_menu_settings">Settings</string>
     <string name="grid_menu_grid_options">Grid Options</string>
@@ -930,6 +927,9 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="about_support">
         <a href="https://forums.dolphin-emu.org/">Support</a>
     </string>
+    <string name="about_website_label">Website</string>
+    <string name="about_github_label">GitHub</string>
+    <string name="about_support_label">Support</string>
     <string name="about_copyright_warning">\u00A9 2003–2024+ Dolphin Team. \u201cGameCube\u201d and \u201cWii\u201d are trademarks of Nintendo. Dolphin is not affiliated with Nintendo in any way.</string>
     <string name="system_driver">System driver</string>
     <string name="system_driver_desc">The GPU driver that is part of the OS.</string>
@@ -1071,4 +1071,12 @@ It can efficiently compress both junk data and encrypted Wii data.
     <string name="netplay_transfer_progress">%1$s/%2$s MiB</string>
     <string name="netplay_local_network_permission_info">Dolphin needs permission to connect to devices on a local network. If you only want to use netplay over the internet, the permission is not required.</string>
     <string name="netplay_give_permission">Give permission</string>
+    <string name="more_action_add_games">Add games</string>
+    <string name="more_action_wii_system">Wii system</string>
+    <string name="view_options">View options</string>
+    <string name="view_options_games">Games</string>
+    <string name="view_options_titles">Titles</string>
+    <string name="view_options_titles_description">Display the title under each game</string>
+    <string name="view_options_download_covers">Download game covers</string>
+    <string name="view_options_download_covers_description">Game covers are downloaded from GameTDB.com</string>
 </resources>
