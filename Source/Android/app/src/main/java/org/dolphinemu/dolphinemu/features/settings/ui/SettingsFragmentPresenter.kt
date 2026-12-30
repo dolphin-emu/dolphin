@@ -414,7 +414,7 @@ class SettingsFragmentPresenter(
                 R.string.speed_limit,
                 0,
                 if (AchievementModel.isHardcoreModeActive()) 100f else 0f,
-                200f,
+                400f,
                 "%",
                 1f,
                 false
