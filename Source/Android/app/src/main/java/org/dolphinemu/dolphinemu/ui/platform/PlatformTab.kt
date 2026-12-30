@@ -20,11 +20,11 @@ enum class PlatformTab(private val value: Int, val headerName: Int, val idString
 
     companion object {
         fun fromInt(i: Int): PlatformTab {
-            return values()[i]
+            return entries[i]
         }
 
         fun fromPosition(position: Int): PlatformTab {
-            return values()[position]
+            return entries[position]
         }
     }
 }

@@ -201,7 +201,7 @@ class MainActivity : AppCompatActivity(), MainView, OnRefreshListener, ThemeProv
         GridOptionDialogFragment().show(supportFragmentManager, "gridOptions")
 
     private fun forEachPlatformGamesView(action: (PlatformGamesView) -> Unit) {
-        for (platformTab in PlatformTab.values()) {
+        for (platformTab in PlatformTab.entries) {
             val fragment = getPlatformGamesView(platformTab)
             if (fragment != null) {
                 action(fragment)

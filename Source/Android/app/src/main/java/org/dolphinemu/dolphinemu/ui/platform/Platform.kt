@@ -34,7 +34,7 @@ enum class Platform(private val value: Int) {
     companion object {
         @JvmStatic
         fun fromInt(i: Int): Platform {
-            return values()[i]
+            return entries[i]
         }
     }
 }
