@@ -137,7 +137,6 @@ void DSPEmitter::Update_SR_Register16(X64Reg val)
   //	// 0x20 - Checks if top bits of m are equal
   //	if ((((u16)_Value >> 14) == 0) || (((u16)_Value >> 14) == 3))
   SHR(16, R(val), Imm8(14));
-  TEST(16, R(val), R(val));
   FixupBranch isZero = J_CC(CC_Z);
   CMP(16, R(val), Imm16(3));
   FixupBranch notThree = J_CC(CC_NE);
