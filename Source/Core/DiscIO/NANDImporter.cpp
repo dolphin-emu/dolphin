@@ -196,7 +196,7 @@ std::vector<u8> NANDImporter::GetEntryData(const NANDFSTEntry& entry) const
   std::vector<u8> data{};
   data.reserve(remaining_bytes);
 
-  auto block = std::make_unique<u8[]>(NAND_FAT_BLOCK_SIZE);
+  auto block = std::make_unique_for_overwrite<u8[]>(NAND_FAT_BLOCK_SIZE);
   while (remaining_bytes > 0)
   {
     if (sub >= m_superblock->fat.size())
@@ -205,7 +205,12 @@ std::vector<u8> NANDImporter::GetEntryData(const NANDFSTEntry& entry) const
       return {};
     }
 
-    m_aes_ctx->CryptIvZero(&m_nand[NAND_FAT_BLOCK_SIZE * sub], block.get(), NAND_FAT_BLOCK_SIZE);
+    if (!m_aes_ctx->CryptIvZero(&m_nand[NAND_FAT_BLOCK_SIZE * sub], block.get(),
+                                NAND_FAT_BLOCK_SIZE))
+    {
+      ERROR_LOG_FMT(DISCIO, "CryptIvZero failed");
+      return {};
+    }
 
     size_t size = std::min(remaining_bytes, NAND_FAT_BLOCK_SIZE);
     data.insert(data.end(), block.get(), block.get() + size);

@@ -640,32 +640,34 @@ u8* MemoryManager::GetPointerForRange(u32 address, size_t size) const
   return span.data();
 }
 
-void MemoryManager::CopyFromEmu(void* data, u32 address, size_t size) const
+bool MemoryManager::CopyFromEmu(void* data, u32 address, size_t size) const
 {
   if (size == 0)
-    return;
+    return true;
 
   void* pointer = GetPointerForRange(address, size);
   if (!pointer)
   {
     PanicAlertFmt("Invalid range in CopyFromEmu. {:x} bytes from {:#010x}", size, address);
-    return;
+    return false;
   }
   memcpy(data, pointer, size);
+  return true;
 }
 
-void MemoryManager::CopyToEmu(u32 address, const void* data, size_t size)
+bool MemoryManager::CopyToEmu(u32 address, const void* data, size_t size)
 {
   if (size == 0)
-    return;
+    return true;
 
   void* pointer = GetPointerForRange(address, size);
   if (!pointer)
   {
     PanicAlertFmt("Invalid range in CopyToEmu. {:x} bytes to {:#010x}", size, address);
-    return;
+    return false;
   }
   memcpy(pointer, data, size);
+  return true;
 }
 
 void MemoryManager::Memset(u32 address, u8 value, size_t size)
