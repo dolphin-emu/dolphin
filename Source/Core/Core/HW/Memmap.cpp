@@ -99,21 +99,21 @@ void MemoryManager::Init()
     // upper bound is clamped to 64 MiB (maximum supported by Flipper's memory controller),
     // reflecting Apploader behaviour of clamping the simulated size to physical memory size. It is
     // never desired to emulate less than a retail console, so the lower bound is clapped to 24 MiB.
-    return std::clamp(m_system.GetSimulatedMemorySize(), MEM1_SIZE_RETAIL, MEM1_SIZE_MAX);
+    return m_system.GetSimulatedMemorySize();
   };
   const auto get_mem2_size = [] {
     if (Config::Get(Config::MAIN_RAM_OVERRIDE_ENABLE))
       return Config::Get(Config::MAIN_MEM2_SIZE);
     return Memory::MEM2_SIZE_RETAIL;
   };
-  m_ram_size_real = get_mem1_size();
+  m_ram_size_real = std::clamp(get_mem1_size(), MEM1_SIZE_RETAIL, MEM1_SIZE_MAX);
   m_ram_size = MathUtil::NextPowerOf2(GetRamSizeReal());
   m_ram_mask = GetRamSize() - 1;
   m_fakevmem_size = 0x02000000;
   m_fakevmem_mask = GetFakeVMemSize() - 1;
   m_l1_cache_size = 0x00040000;
   m_l1_cache_mask = GetL1CacheSize() - 1;
-  m_exram_size_real = get_mem2_size();
+  m_exram_size_real = std::clamp(get_mem2_size(), MEM2_SIZE_RETAIL, MEM2_SIZE_MAX);
   m_exram_size = MathUtil::NextPowerOf2(GetExRamSizeReal());
   m_exram_mask = GetExRamSize() - 1;
 
