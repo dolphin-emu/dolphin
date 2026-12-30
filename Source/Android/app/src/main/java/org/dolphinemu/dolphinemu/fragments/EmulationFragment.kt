@@ -315,7 +315,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                 if (!file.delete()) {
                     Log.error("[EmulationFragment] Failed to delete ${file.absolutePath}")
                 }
-            } catch (ignored: Exception) {
+            } catch (_: Exception) {
             }
         }
     }
