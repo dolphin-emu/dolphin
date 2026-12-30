@@ -31,6 +31,8 @@ static std::vector<std::string> GetPreferredLocales()
 
 static std::optional<DiscIO::Language> TryParseLanguage(const std::string& locale)
 {
+  using namespace std::string_view_literals;
+
   const std::vector<std::string> split_locale = SplitString(locale, '-');
   if (split_locale.empty())
     return std::nullopt;
@@ -38,13 +40,13 @@ static std::optional<DiscIO::Language> TryParseLanguage(const std::string& local
   // Special handling of Chinese due to its two writing systems
   if (split_locale[0] == "zh")
   {
-    if (Common::Contains(split_locale, "Hans"))
+    if (Common::Contains(split_locale, "Hans"sv))
       return DiscIO::Language::SimplifiedChinese;
-    if (Common::Contains(split_locale, "Hant"))
+    if (Common::Contains(split_locale, "Hant"sv))
       return DiscIO::Language::TraditionalChinese;
 
     // Mainland China and Singapore use simplified characters
-    if (Common::Contains(split_locale, "CN") || Common::Contains(split_locale, "SG"))
+    if (Common::Contains(split_locale, "CN"sv) || Common::Contains(split_locale, "SG"sv))
       return DiscIO::Language::SimplifiedChinese;
     else
       return DiscIO::Language::TraditionalChinese;

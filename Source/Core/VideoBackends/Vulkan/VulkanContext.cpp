@@ -170,12 +170,13 @@ bool VulkanContext::CheckValidationLayerAvailablility()
   res = vkEnumerateInstanceLayerProperties(&layer_count, layer_list.data());
   ASSERT(res == VK_SUCCESS);
 
-  bool supports_validation_layers = Common::Contains(
-      layer_list, std::string_view{VALIDATION_LAYER_NAME}, &VkLayerProperties::layerName);
+  bool supports_validation_layers =
+      Common::Contains(layer_list, std::string_view{VALIDATION_LAYER_NAME},
+                       [](auto&& layer) { return std::string_view{layer.layerName}; });
 
   bool supports_debug_utils =
       Common::Contains(extension_list, std::string_view{VK_EXT_DEBUG_UTILS_EXTENSION_NAME},
-                       &VkExtensionProperties::extensionName);
+                       [](auto&& ext) { return std::string_view{ext.extensionName}; });
 
   if (!supports_debug_utils && supports_validation_layers)
   {
@@ -195,7 +196,7 @@ bool VulkanContext::CheckValidationLayerAvailablility()
     ASSERT(res == VK_SUCCESS);
     supports_debug_utils =
         Common::Contains(extension_list, std::string_view{VK_EXT_DEBUG_UTILS_EXTENSION_NAME},
-                         &VkExtensionProperties::extensionName);
+                         [](auto&& ext) { return std::string_view{ext.extensionName}; });
   }
 
   // Check for both VK_EXT_debug_utils and VK_LAYER_KHRONOS_validation
@@ -327,9 +328,9 @@ bool VulkanContext::SelectInstanceExtensions(std::vector<const char*>* extension
   auto AddExtension = [&](const char* name, bool required) {
     bool extension_supported =
         Common::Contains(available_extension_list, std::string_view{name},
-                         &VkExtensionProperties::extensionName) ||
+                         [](auto&& ext) { return std::string_view{ext.extensionName}; }) ||
         Common::Contains(validation_layer_extension_list, std::string_view{name},
-                         &VkExtensionProperties::extensionName);
+                         [](auto&& ext) { return std::string_view{ext.extensionName}; });
 
     if (extension_supported)
     {
@@ -637,7 +638,7 @@ bool VulkanContext::SelectDeviceExtensions(bool enable_surface)
 
   auto AddExtension = [&](const char* name, bool required) {
     if (Common::Contains(available_extension_list, std::string_view{name},
-                         &VkExtensionProperties::extensionName))
+                         [](auto&& ext) { return std::string_view{ext.extensionName}; }))
     {
       INFO_LOG_FMT(VIDEO, "Enabling extension: {}", name);
       m_device_extensions.push_back(name);

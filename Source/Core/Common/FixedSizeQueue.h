@@ -21,7 +21,7 @@ class FixedSizeQueue
 public:
   void clear()
   {
-    if constexpr (!std::is_trivial_v<T>)
+    if constexpr (!std::is_trivially_copyable_v<T>)
     {
       // The clear of non-trivial objects previously used "storage = {}". However, this causes GCC
       // to take a very long time to compile the file/function, as well as generating huge amounts
@@ -60,7 +60,7 @@ public:
 
   void pop()
   {
-    if constexpr (!std::is_trivial_v<T>)
+    if constexpr (!std::is_trivially_copyable_v<T>)
       storage[head] = {};
 
     head = (head + 1) % N;
