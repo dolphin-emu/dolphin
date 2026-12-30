@@ -206,6 +206,7 @@
     <string name="search_subfolders">Search Subfolders for Game Files</string>
     <string name="default_ISO">Default ISO</string>
     <string name="wii_NAND_root">Wii NAND Root</string>
+    <string name="gc_path" translatable="false">GC Path</string>
     <string name="dump_path">Dump Path</string>
     <string name="load_path">Load Path</string>
     <string name="resource_pack_path">Resource Pack Path</string>

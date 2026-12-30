@@ -56,6 +56,10 @@ enum class StringSetting(
         ""
     ),
     MAIN_FS_PATH(Settings.FILE_DOLPHIN, Settings.SECTION_INI_GENERAL, "NANDRootPath", ""),
+
+    // Fork-only: custom GameCube user directory (saves, SRAM and IPL/BIOS).
+    // Applied natively by NativeConfig.applyGCPath(). Empty = default (User/GC).
+    MAIN_GC_PATH(Settings.FILE_DOLPHIN, Settings.SECTION_INI_GENERAL, "GCPath", ""),
     MAIN_WII_SD_CARD_IMAGE_PATH(
         Settings.FILE_DOLPHIN,
         Settings.SECTION_INI_GENERAL,

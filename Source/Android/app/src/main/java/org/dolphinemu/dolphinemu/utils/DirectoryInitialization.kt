@@ -19,6 +19,7 @@ import org.dolphinemu.dolphinemu.NativeLibrary
 import org.dolphinemu.dolphinemu.R
 import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
 import org.dolphinemu.dolphinemu.features.settings.model.IntSetting
+import org.dolphinemu.dolphinemu.features.settings.model.NativeConfig
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -77,6 +78,10 @@ object DirectoryInitialization {
 
         extractSysDirectory(context)
         NativeLibrary.Initialize()
+
+        // Apply the custom GameCube directory (Settings > Paths > GC Path)
+        // now that the native config has been loaded.
+        NativeConfig.applyGCPath()
 
         areDirectoriesAvailable = true
 

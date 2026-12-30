@@ -7,7 +7,9 @@
 #include <jni.h>
 
 #include "Common/Assert.h"
+#include "Common/CommonPaths.h"
 #include "Common/Config/Config.h"
+#include "Common/FileUtil.h"
 #include "Core/ConfigLoaders/GameConfigLoader.h"
 #include "Core/ConfigLoaders/IsSettingSaveable.h"
 #include "jni/AndroidCommon/AndroidCommon.h"
@@ -17,6 +19,26 @@ constexpr jint LAYER_BASE = 1;
 constexpr jint LAYER_LOCAL_GAME = 2;
 constexpr jint LAYER_ACTIVE = 3;
 constexpr jint LAYER_CURRENT = 4;
+
+// Custom GameCube user directory (memory cards, GCI folders, SRAM and IPL/BIOS).
+// Configurable in Settings > Paths > GC Path, just like the Wii NAND Root.
+// An empty value means the default directory (User/GC).
+static const Config::Info<std::string> GC_PATH{{Config::System::Main, "General", "GCPath"}, ""};
+
+static void ApplyGCPath()
+{
+  const std::string custom_path = Config::Get(GC_PATH);
+  const std::string path =
+      custom_path.empty() ? File::GetUserPath(D_USER_IDX) + GC_USER_DIR DIR_SEP : custom_path;
+
+  // Redirects everything derived from D_GCUSER_IDX (memcards, GCI folders, IPL)
+  // and rebuilds F_GCSRAM_IDX (SRAM.bin).
+  File::SetUserPath(D_GCUSER_IDX, path);
+  File::CreateFullPath(File::GetUserPath(D_GCUSER_IDX));
+  File::CreateFullPath(File::GetUserPath(D_GCUSER_IDX) + USA_DIR DIR_SEP);
+  File::CreateFullPath(File::GetUserPath(D_GCUSER_IDX) + EUR_DIR DIR_SEP);
+  File::CreateFullPath(File::GetUserPath(D_GCUSER_IDX) + JAP_DIR DIR_SEP);
+}
 
 static Config::Location GetLocation(JNIEnv* env, jstring file, jstring section, jstring key)
 {
@@ -149,7 +171,8 @@ JNIEXPORT void JNICALL
 Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_deleteAllKeys(JNIEnv*, jclass,
                                                                                   jint layer)
 {
-  return GetLayer(layer, {})->DeleteAllKeys();
+  GetLayer(layer, {})->DeleteAllKeys();
+  ApplyGCPath();
 }
 
 JNIEXPORT jboolean JNICALL
@@ -168,7 +191,11 @@ Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_deleteKey(
   const Config::Location location = GetLocation(env, file, section, key);
   const bool had_value = GetLayer(layer, location)->DeleteKey(location);
   if (had_value)
+  {
     Config::OnConfigChanged();
+    if (location == GC_PATH.GetLocation())
+      ApplyGCPath();
+  }
   return static_cast<jboolean>(had_value);
 }
 
@@ -218,7 +245,10 @@ JNIEXPORT void JNICALL
 Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_setString(
     JNIEnv* env, jclass, jint layer, jstring file, jstring section, jstring key, jstring value)
 {
-  return Set(layer, GetLocation(env, file, section, key), GetJString(env, value));
+  const Config::Location location = GetLocation(env, file, section, key);
+  Set(layer, location, GetJString(env, value));
+  if (location == GC_PATH.GetLocation())
+    ApplyGCPath();
 }
 
 JNIEXPORT void JNICALL
@@ -234,9 +264,16 @@ JNIEXPORT void JNICALL Java_org_dolphinemu_dolphinemu_features_settings_model_Na
   return Set(layer, GetLocation(env, file, section, key), value);
 }
 
-JNIEXPORT void JNICALL Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_setFloat(
+JNIEXPORT void JNICALL
+Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_setFloat(
     JNIEnv* env, jclass, jint layer, jstring file, jstring section, jstring key, jfloat value)
 {
   return Set(layer, GetLocation(env, file, section, key), value);
+}
+
+JNIEXPORT void JNICALL
+Java_org_dolphinemu_dolphinemu_features_settings_model_NativeConfig_applyGCPath(JNIEnv*, jclass)
+{
+  ApplyGCPath();
 }
 }

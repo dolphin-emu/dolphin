@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.CompoundButton
 import org.dolphinemu.dolphinemu.databinding.ListItemSettingSwitchBinding
 import org.dolphinemu.dolphinemu.features.settings.model.BooleanSetting
+import org.dolphinemu.dolphinemu.features.settings.model.StringSetting
 import org.dolphinemu.dolphinemu.features.settings.model.view.SettingsItem
 import org.dolphinemu.dolphinemu.features.settings.model.view.SwitchSetting
 import org.dolphinemu.dolphinemu.features.settings.ui.SettingsAdapter
@@ -40,12 +41,18 @@ class SwitchSettingViewHolder(
 
         // Check for IPL to make sure user can skip.
         if (setting.setting === BooleanSetting.MAIN_SKIP_IPL) {
+            iplExists = false
+            // Respect the custom GameCube directory (Settings > Paths > GC Path).
+            // An empty setting means the default User/GC, matching native ApplyGCPath().
+            val customGcPath = StringSetting.MAIN_GC_PATH.string
+            val gcDir = if (customGcPath.isNotEmpty()) {
+                File(customGcPath)
+            } else {
+                File(DirectoryInitialization.getUserDirectory(), "GC")
+            }
             val iplDirs = ArrayList(listOf("USA", "JAP", "EUR"))
             for (dir in iplDirs) {
-                val iplFile = File(
-                    DirectoryInitialization.getUserDirectory(),
-                    File.separator + "GC" + File.separator + dir + File.separator + "IPL.bin"
-                )
+                val iplFile = File(gcDir, dir + File.separator + "IPL.bin")
                 if (iplFile.exists()) {
                     iplExists = true
                     break
@@ -64,8 +71,8 @@ class SwitchSettingViewHolder(
 
             if (setting.setting === BooleanSetting.MAIN_EMULATE_WII_SPEAK && isChecked) {
                 if (!PermissionsHandler.hasRecordAudioPermission(itemView.context)) {
-                  val currentActivity = adapter.fragmentActivity as Activity
-                  PermissionsHandler.requestRecordAudioPermission(currentActivity)
+                    val currentActivity = adapter.fragmentActivity as Activity
+                    PermissionsHandler.requestRecordAudioPermission(currentActivity)
                 }
             }
 

@@ -471,14 +471,29 @@ class SettingsAdapter(
     }
 
     fun onFilePickerConfirmation(selectedFile: String) {
-        val filePicker = clickedItem as FilePicker
+        // clickedItem is transient: if the activity was recreated while the picker
+        // was open (e.g. the process was killed in the background), it may be null.
+        // Bail out gracefully instead of crashing with a ClassCastException.
+        val filePicker = clickedItem as? FilePicker ?: return
+        val settings = fragmentView.settings ?: return
 
-        if (filePicker.getSelectedValue() != selectedFile) {
+        val changed = filePicker.getSelectedValue() != selectedFile
+
+        // Write the new value BEFORE notifying the fragment. onSettingChanged()
+        // makes the presenter save the settings to disk immediately, so notifying
+        // first would save the OLD value: the new path would only exist in memory
+        // and would be lost if the process dies before the activity is finished
+        // normally (e.g. swiping the app away from recents or a low-memory kill).
+        filePicker.setSelectedValue(settings, selectedFile)
+
+        if (changed) {
             notifyItemChanged(clickedPosition)
-            fragmentView.onSettingChanged(filePicker)
         }
 
-        filePicker.setSelectedValue(fragmentView.settings!!, selectedFile)
+        // Always notify, even if the displayed value looks unchanged: it is read
+        // from the active layer, which may differ from the layer written here.
+        // This guarantees the selection is flushed to Dolphin.ini right away.
+        fragmentView.onSettingChanged(filePicker)
 
         clickedItem = null
     }

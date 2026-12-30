@@ -757,6 +757,16 @@ class SettingsFragmentPresenter(
         sl.add(
             DirectoryPicker(
                 context,
+                StringSetting.MAIN_GC_PATH,
+                R.string.gc_path,
+                0,
+                fragmentView.activityResultLaunchers.requestDirectory,
+                "/GC"
+            )
+        )
+        sl.add(
+            DirectoryPicker(
+                context,
                 StringSetting.MAIN_DUMP_PATH,
                 R.string.dump_path,
                 0,

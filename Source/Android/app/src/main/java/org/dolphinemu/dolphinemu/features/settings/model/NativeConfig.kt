@@ -25,6 +25,9 @@ object NativeConfig {
     external fun deleteAllKeys(layer: Int)
 
     @JvmStatic
+    external fun applyGCPath()
+
+    @JvmStatic
     external fun isOverridden(file: String, section: String, key: String): Boolean
 
     @JvmStatic
