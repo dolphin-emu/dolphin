@@ -170,7 +170,11 @@ void Settings::ApplyStyle()
   const bool use_fusion{style_type == StyleType::FusionLight ||
                         style_type == StyleType::FusionDarkGray ||
                         style_type == StyleType::FusionDark};
+#ifdef _WIN32
+  static const QString s_initial_style_name{QStringLiteral("windowsvista")};
+#else
   static const QString s_initial_style_name{QApplication::style()->name()};
+#endif
   const QString style_name{use_fusion ? QStringLiteral("fusion") : s_initial_style_name};
   if (QApplication::style()->name() != style_name)
     QApplication::setStyle(style_name);
