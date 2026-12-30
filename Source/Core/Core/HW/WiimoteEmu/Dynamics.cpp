@@ -134,80 +134,86 @@ void EmulateTilt(RotationalState* state, ControllerEmu::Tilt* const tilt_group, 
 
 void EmulateSwing(MotionState* state, ControllerEmu::Force* swing_group, float time_elapsed)
 {
-  const auto input_state = swing_group->GetState();
-  const float max_distance = swing_group->GetMaxDistance();
-  const float max_angle = swing_group->GetTwistAngle();
+  if (time_elapsed <= 0)
+    return;
 
-  // Note: Y/Z swapped because X/Y axis to the swing_group is X/Z to the wiimote.
-  // X is negated because Wiimote X+ is to the left.
-  const auto target_position = Common::Vec3{-input_state.x, -input_state.z, input_state.y};
+  const float distance = swing_group->GetMaxDistance();
+  const bool relative = swing_group->IsRelativeInput();
+  const bool moving = relative && swing_group->IsMotionHeld();
+  const float angle = swing_group->GetTwistAngle();
+  const Common::Vec3 arm{0, -distance, 0};
 
-  // Jerk is scaled based on input distance from center.
-  // X and Z scale is connected for sane movement about the circle.
-  const auto xz_target_dist = Common::Vec2{target_position.x, target_position.z}.Length();
-  const auto y_target_dist = std::abs(target_position.y);
-  const auto target_dist = Common::Vec3{xz_target_dist, y_target_dist, xz_target_dist};
-  const auto speed = Common::Vec3::Lerp(
-      Common::Vec3{1, 1, 1} * float(swing_group->GetReturnSpeed()),
-      Common::Vec3{1, 1, 1} * float(swing_group->GetSpeed()), target_dist / max_distance);
+  // Work in meters along the horizontal and vertical arcs and the forward axis.
+  const auto rotation = GetRotationalMatrix(-state->angle).Transposed();
+  const auto pitch_axis = Common::Matrix33::RotateZ(-state->angle.z) * Common::Vec3{1, 0, 0};
+  const Common::Vec3 position{-state->angle.z * distance, -state->angle.x * distance,
+                              (rotation * arm - arm).y - state->position.y};
+  Common::Vec3 velocity{-state->angular_velocity.z * distance,
+                        -state->angular_velocity.Dot(pitch_axis) * distance,
+                        (rotation * state->angular_velocity.Cross(arm)).y - state->velocity.y};
 
-  // Convert our m/s "speed" to the jerk required to reach this speed when traveling 1 meter.
-  const auto max_jerk = speed * speed * speed * 4;
-
-  // Rotational acceleration to approximately match the completion time of our swing.
-  const auto max_accel = max_angle * speed.x * speed.x;
-
-  // Apply rotation based on amount of swing.
-  const auto target_angle =
-      Common::Vec3{-target_position.z, 0, target_position.x} / max_distance * max_angle;
-
-  // Angular acceleration * 2 seems to reduce "spurious stabs" in ZSS.
-  // TODO: Fix properly.
-  ApproachAngleWithAccel(state, target_angle, max_accel * 2, time_elapsed);
-
-  // Clamp X and Z rotation.
-  for (const int c : {0, 2})
+  constexpr float RESPONSE_TIME = 0.02f;
+  float speed = swing_group->GetSpeed();
+  Common::Vec3 target{};
+  Common::Vec3 requested_velocity;
+  if (moving)
   {
-    if (std::abs(state->angle.data[c] / max_angle) > 1 &&
-        MathUtil::Sign(state->angular_velocity.data[c]) == MathUtil::Sign(state->angle.data[c]))
-    {
-      state->angular_velocity.data[c] = 0;
-    }
+    // One count moves the arm through 0.2 degrees.
+    requested_velocity =
+        swing_group->GetState(false) * (MathUtil::DegreesToRadians(0.2f) * distance / time_elapsed);
+  }
+  else
+  {
+    const auto input = relative ? Common::Vec3{} : swing_group->GetState();
+    target = input * Common::Vec3{angle, angle, 1};
+    const float extent = std::max(Common::Vec2{input.x, input.y}.Length(), std::abs(input.z));
+    speed =
+        std::lerp(float(swing_group->GetReturnSpeed()), speed, std::min(extent / distance, 1.f));
+    requested_velocity = (target - position) / RESPONSE_TIME;
   }
 
-  // Adjust target position backwards based on swing progress and max angle
-  // to simulate a swing with an outstretched arm.
-  const auto backwards_angle = std::max(std::abs(state->angle.x), std::abs(state->angle.z));
-  const auto backwards_movement = (1 - std::cos(backwards_angle)) * max_distance;
-
-  // TODO: Backswing jerk should be based on x/z speed.
-
-  ApproachPositionWithJerk(state, target_position + Common::Vec3{0, backwards_movement, 0},
-                           max_jerk, time_elapsed);
-
-  // Clamp Left/Right/Up/Down movement within the configured circle.
-  const auto xz_progress =
-      Common::Vec2{state->position.x, state->position.z}.Length() / max_distance;
-  if (xz_progress > 1)
+  const float arc_speed = Common::Vec2{requested_velocity.x, requested_velocity.y}.Length();
+  constexpr float MAX_ANGULAR_SPEED = 20.f;  // rad/s
+  const float max_arc_speed = std::min(speed, MAX_ANGULAR_SPEED * distance);
+  if (arc_speed > max_arc_speed)
   {
-    state->position.x /= xz_progress;
-    state->position.z /= xz_progress;
+    requested_velocity.x *= max_arc_speed / arc_speed;
+    requested_velocity.y *= max_arc_speed / arc_speed;
+  }
+  requested_velocity.z = std::clamp(requested_velocity.z, -speed, speed);
 
-    state->acceleration.x = state->acceleration.z = 0;
-    state->velocity.x = state->velocity.z = 0;
+  // At 90 degrees of yaw, pitching the arm no longer moves it vertically.
+  const float arc =
+      distance * (relative ? std::min(angle, MathUtil::DegreesToRadians(85.f)) : angle);
+  const Common::Vec3 limits{arc, arc, distance};
+  auto next = position;
+  for (std::size_t i = 0; i != next.data.size(); ++i)
+  {
+    auto& v = velocity.data[i];
+    const float request = requested_velocity.data[i];
+    if (v * request < 0)
+      v = 0;
+    v = std::lerp(v, request, time_elapsed / (RESPONSE_TIME + time_elapsed));
+    float step = v * time_elapsed;
+    const float remaining = target.data[i] - position.data[i];
+    if (!moving && std::abs(step) >= std::abs(remaining))
+      step = remaining;
+    step = std::clamp(step, -limits.data[i] - position.data[i], limits.data[i] - position.data[i]);
+    next.data[i] += step;
+    v = step / time_elapsed;
   }
 
-  // Clamp Forward/Backward movement within the configured distance.
-  // We allow additional backwards movement for the back swing.
-  const auto y_progress = state->position.y / max_distance;
-  const auto max_y_progress = 2 - std::cos(max_angle);
-  if (y_progress > max_y_progress || y_progress < -1)
-  {
-    state->position.y =
-        std::clamp(state->position.y, -1.f * max_distance, max_y_progress * max_distance);
-    state->velocity.y = 0;
-    state->acceleration.y = 0;
-  }
+  const float old_yaw = state->angle.z;
+  state->angle = {-next.y / distance, 0, -next.x / distance};
+  // Express pitch about the world X axis in the controller's frame halfway through the step.
+  state->angular_velocity = Common::Matrix33::RotateZ(-(old_yaw + state->angle.z) / 2) *
+                            Common::Vec3{-velocity.y / distance, 0, -velocity.x / distance};
+  const auto new_rotation = GetRotationalMatrix(-state->angle).Transposed();
+  const auto old_velocity = state->velocity;
+  state->position = new_rotation * arm - arm - Common::Vec3{0, next.z, 0};
+  state->velocity =
+      new_rotation * state->angular_velocity.Cross(arm) - Common::Vec3{0, velocity.z, 0};
+  state->acceleration = (state->velocity - old_velocity) / time_elapsed;
 }
 
 WiimoteCommon::AccelData ConvertAccelData(const Common::Vec3& accel, u16 zero_g, u16 one_g)

@@ -25,6 +25,10 @@ public:
 
   StateData GetState(bool adjusted = true) const;
 
+  void SetRelativeInput(bool relative);
+  bool IsRelativeInput() const;
+  bool IsMotionHeld() const;
+
   // Velocities returned in m/s.
   ControlState GetSpeed() const;
   ControlState GetReturnSpeed() const;
@@ -36,6 +40,7 @@ public:
   ControlState GetMaxDistance() const;
 
 private:
+  SettingValue<bool> m_relative_setting;
   SettingValue<double> m_distance_setting;
   SettingValue<double> m_speed_setting;
   SettingValue<double> m_return_speed_setting;
