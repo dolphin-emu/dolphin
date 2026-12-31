@@ -28,9 +28,12 @@ protected:
     u8 substick_y;
     u8 trigger_left;
     u8 trigger_right;
-    u8 unk_4;
-    u8 unk_5;
+    u8 analog_a;
+    u8 analog_b;
   };
+
+  // Same layout.
+  using StatusLong = SOrigin;
 
   enum EButtonCombo
   {
