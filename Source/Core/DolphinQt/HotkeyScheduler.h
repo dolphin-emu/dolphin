@@ -3,12 +3,14 @@
 
 #pragma once
 
+#include <chrono>
 #include <thread>
 
 #include <QObject>
 
 #include "Common/CommonTypes.h"
 #include "Common/Flag.h"
+#include "DolphinQt/GameListGamepadState.h"
 #include "InputCommon/InputProfile.h"
 
 class HotkeyScheduler : public QObject
@@ -71,13 +73,18 @@ signals:
   void SkylandersPortalHotkey();
   void InfinityBaseHotkey();
 
+  void GameListGamepadKey(int key);
+
 private:
   void Run();
   void CheckDebuggingHotkeys();
   void CheckGBAHotkeys();
+  void CheckGameListController();
 
   Common::Flag m_stop_requested;
   std::thread m_thread;
+
+  GameListGamepadState m_gamepad_state;
 
   InputProfile::ProfileCycler m_profile_cycler;
 };
