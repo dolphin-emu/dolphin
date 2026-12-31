@@ -101,7 +101,7 @@ private:
     using CalibrationData = WiimoteEmu::Classic::CalibrationData;
 
     void SetCalibrationData(const CalibrationData&, Checksum);
-    void ProcessData(const WiimoteEmu::Classic::DataFormat&);
+    void ProcessData(const WiimoteEmu::Classic::DataFormat01&);
 
     std::array<Common::Vec2, 2> sticks = {};
     std::array<float, 2> triggers = {};

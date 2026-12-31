@@ -90,14 +90,23 @@ WiiTASInputWindow::WiiTASInputWindow(QWidget* parent, int num) : TASInputWindow(
                         0, 0, 255, 255, Qt::Key_F, Qt::Key_G),
       1, 1.02f);
 
+  // Note: We show the full range of values available in our `DesiredState`
+  //  but games generally will only have the very limited precision of data format 0x01.
+  using CCDataFormat = WiimoteEmu::Classic::DesiredState;
+  static constexpr auto CC_LEFT_STICK_MAX = CCDataFormat::LeftStickRawValue::MAX;
+  static constexpr auto CC_RIGHT_STICK_MAX = CCDataFormat::RightStickRawValue::MAX;
+  static constexpr auto CC_TRIGGER_MAX = CCDataFormat::TriggerRawValue::MAX;
+
   m_classic_left_stick_box = new AspectRatioWidget(
       CreateStickInputs(tr("Left Stick"), WiimoteEmu::Classic::LEFT_STICK_GROUP,
-                        &m_classic_overrider, 0, 0, 63, 63, Qt::Key_F, Qt::Key_G),
+                        &m_classic_overrider, 0, 0, CC_LEFT_STICK_MAX, CC_LEFT_STICK_MAX, Qt::Key_F,
+                        Qt::Key_G),
       1, 1.02f);
 
   m_classic_right_stick_box = new AspectRatioWidget(
       CreateStickInputs(tr("Right Stick"), WiimoteEmu::Classic::RIGHT_STICK_GROUP,
-                        &m_classic_overrider, 0, 0, 31, 31, Qt::Key_Q, Qt::Key_W),
+                        &m_classic_overrider, 0, 0, CC_RIGHT_STICK_MAX, CC_RIGHT_STICK_MAX,
+                        Qt::Key_Q, Qt::Key_W),
       1, 1.02f);
 
   auto* top_layout = new QHBoxLayout;
@@ -209,10 +218,10 @@ WiiTASInputWindow::WiiTASInputWindow(QWidget* parent, int num) : TASInputWindow(
   m_triggers_box = new QGroupBox(tr("Triggers"));
   auto* l_trigger_layout = CreateSliderValuePairLayout(
       tr("Left"), WiimoteEmu::Classic::TRIGGERS_GROUP, WiimoteEmu::Classic::L_ANALOG,
-      &m_classic_overrider, 0, 0, 0, 31, Qt::Key_N, m_triggers_box);
+      &m_classic_overrider, 0, 0, 0, CC_TRIGGER_MAX, Qt::Key_N, m_triggers_box);
   auto* r_trigger_layout = CreateSliderValuePairLayout(
       tr("Right"), WiimoteEmu::Classic::TRIGGERS_GROUP, WiimoteEmu::Classic::R_ANALOG,
-      &m_classic_overrider, 0, 0, 0, 31, Qt::Key_M, m_triggers_box);
+      &m_classic_overrider, 0, 0, 0, CC_TRIGGER_MAX, Qt::Key_M, m_triggers_box);
 
   auto* triggers_layout = new QVBoxLayout;
   triggers_layout->addLayout(l_trigger_layout);

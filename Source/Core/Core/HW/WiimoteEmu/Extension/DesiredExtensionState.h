@@ -32,7 +32,7 @@ private:
   };
 
   template <typename... Ts>
-  struct ExtDataImpl
+  struct ExtDataImplT
   {
     using type = std::variant<std::monostate, typename Ts::ext_type::DesiredState...>;
 
@@ -40,19 +40,24 @@ private:
                                   typename Ts::ext_type::DesiredState> &&
                    ...),
                   "Please use ExtensionNumber enum order for DTM file index consistency.");
+
+    static constexpr size_t MAX_SIZE = std::max({sizeof(typename Ts::ext_type::DesiredState)...});
   };
 
+  using ExtData = ExtDataImplT<ExtNumTypePair<ExtensionNumber::NUNCHUK, Nunchuk>,
+                               ExtNumTypePair<ExtensionNumber::CLASSIC, Classic>,
+                               ExtNumTypePair<ExtensionNumber::GUITAR, Guitar>,
+                               ExtNumTypePair<ExtensionNumber::DRUMS, Drums>,
+                               ExtNumTypePair<ExtensionNumber::TURNTABLE, Turntable>,
+                               ExtNumTypePair<ExtensionNumber::UDRAW_TABLET, UDrawTablet>,
+                               ExtNumTypePair<ExtensionNumber::DRAWSOME_TABLET, DrawsomeTablet>,
+                               ExtNumTypePair<ExtensionNumber::TATACON, TaTaCon>,
+                               ExtNumTypePair<ExtensionNumber::SHINKANSEN, Shinkansen>>;
+
 public:
-  using ExtensionData =
-      ExtDataImpl<ExtNumTypePair<ExtensionNumber::NUNCHUK, Nunchuk>,
-                  ExtNumTypePair<ExtensionNumber::CLASSIC, Classic>,
-                  ExtNumTypePair<ExtensionNumber::GUITAR, Guitar>,
-                  ExtNumTypePair<ExtensionNumber::DRUMS, Drums>,
-                  ExtNumTypePair<ExtensionNumber::TURNTABLE, Turntable>,
-                  ExtNumTypePair<ExtensionNumber::UDRAW_TABLET, UDrawTablet>,
-                  ExtNumTypePair<ExtensionNumber::DRAWSOME_TABLET, DrawsomeTablet>,
-                  ExtNumTypePair<ExtensionNumber::TATACON, TaTaCon>,
-                  ExtNumTypePair<ExtensionNumber::SHINKANSEN, Shinkansen>>::type;
+  using ExtensionData = ExtData::type;
+
+  static constexpr size_t MAX_SIZE = ExtData::MAX_SIZE;
 
   ExtensionData data = std::monostate{};
 };

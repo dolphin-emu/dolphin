@@ -35,7 +35,9 @@ struct DesiredWiimoteState
 struct SerializedWiimoteState
 {
   u8 length;
-  std::array<u8, 30> data;  // 18 bytes Wiimote, 6 bytes MotionPlus, 6 bytes Extension
+
+  // Up to 18 bytes of Wiimote, 6 bytes of MotionPlus, and a variable amount of Extension.
+  std::array<u8, 18 + 6 + DesiredExtensionState::MAX_SIZE> data;
 };
 
 SerializedWiimoteState SerializeDesiredState(const DesiredWiimoteState& state);

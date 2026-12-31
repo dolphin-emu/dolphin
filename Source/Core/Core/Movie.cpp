@@ -701,17 +701,19 @@ static std::string GenerateWiiInputDisplayString(int index, const DesiredWiimote
               display_str += name;
             }
           }
-          constexpr auto trigger_max = (1 << Classic::TRIGGER_BITS) - 1;
-          display_str += Analog1DToString(cc.GetLeftTrigger().value, " L", trigger_max);
-          display_str += Analog1DToString(cc.GetRightTrigger().value, " R", trigger_max);
+          const auto lt = cc.GetLeftTrigger();
+          display_str += Analog1DToString(lt.value, " L", lt.MAX);
 
-          constexpr auto lstick_max = (1 << Classic::LEFT_STICK_BITS) - 1;
-          const auto left_stick = cc.GetLeftStick().value;
-          display_str += Analog2DToString(left_stick.x, left_stick.y, " ANA", lstick_max);
+          const auto rt = cc.GetRightTrigger();
+          display_str += Analog1DToString(rt.value, " R", rt.MAX);
 
-          constexpr auto rstick_max = (1 << Classic::RIGHT_STICK_BITS) - 1;
-          const auto right_stick = cc.GetRightStick().value;
-          display_str += Analog2DToString(right_stick.x, right_stick.y, " R-ANA", rstick_max);
+          const auto left_stick = cc.GetLeftStick();
+          display_str +=
+              Analog2DToString(left_stick.value.x, left_stick.value.y, " ANA", left_stick.MAX);
+
+          const auto right_stick = cc.GetRightStick();
+          display_str +=
+              Analog2DToString(right_stick.value.x, right_stick.value.y, " R-ANA", right_stick.MAX);
         },
         [&](const Guitar::DesiredState&) { display_str += " Guitar"; },
         [&](const Drums::DesiredState&) { display_str += " Drums"; },

@@ -86,57 +86,124 @@ void Classic::BuildDesiredExtensionState(DesiredExtensionState* target_state)
 {
   using ControllerEmu::MapFloat;
 
-  DataFormat classic_data = {};
+  DataFormat02 cc_data{};
 
   // left stick
   {
+    constexpr u16 STICK_MAX = DataFormat02::LeftStickRawValue::MAX;
+    constexpr u16 STICK_CENTER = STICK_MAX / 2 + 1;
+
     const ControllerEmu::AnalogStick::StateData left_stick_state =
         m_left_stick->GetState(m_input_override_function);
 
-    const u8 x = MapFloat<u8>(left_stick_state.x, LEFT_STICK_CENTER, 0, LEFT_STICK_RANGE);
-    const u8 y = MapFloat<u8>(left_stick_state.y, LEFT_STICK_CENTER, 0, LEFT_STICK_RANGE);
+    const auto x = MapFloat<u16>(left_stick_state.x, STICK_CENTER, 0, STICK_MAX);
+    const auto y = MapFloat<u16>(left_stick_state.y, STICK_CENTER, 0, STICK_MAX);
 
-    classic_data.SetLeftStick({x, y});
+    cc_data.SetLeftStick({x, y});
   }
 
   // right stick
   {
+    constexpr u16 STICK_MAX = DataFormat02::RightStickRawValue::MAX;
+    constexpr u16 STICK_CENTER = STICK_MAX / 2 + 1;
+
     const ControllerEmu::AnalogStick::StateData right_stick_data =
         m_right_stick->GetState(m_input_override_function);
 
-    const u8 x = MapFloat<u8>(right_stick_data.x, RIGHT_STICK_CENTER, 0, RIGHT_STICK_RANGE);
-    const u8 y = MapFloat<u8>(right_stick_data.y, RIGHT_STICK_CENTER, 0, RIGHT_STICK_RANGE);
+    const auto x = MapFloat<u16>(right_stick_data.x, STICK_CENTER, 0, STICK_MAX);
+    const auto y = MapFloat<u16>(right_stick_data.y, STICK_CENTER, 0, STICK_MAX);
 
-    classic_data.SetRightStick({x, y});
+    cc_data.SetRightStick({x, y});
   }
 
   u16 buttons = 0;
 
   // triggers
   {
+    constexpr u8 TRIGGER_MAX = DataFormat02::TriggerRawValue::MAX;
+
     ControlState triggers[2] = {0, 0};
     m_triggers->GetState(&buttons, classic_trigger_bitmasks.data(), triggers,
                          m_input_override_function);
 
-    const u8 lt = MapFloat<u8>(triggers[0], 0, 0, TRIGGER_RANGE);
-    const u8 rt = MapFloat<u8>(triggers[1], 0, 0, TRIGGER_RANGE);
-
-    classic_data.SetLeftTrigger(lt);
-    classic_data.SetRightTrigger(rt);
+    cc_data.lt = MapFloat<u8>(triggers[0], 0, 0, TRIGGER_MAX);
+    cc_data.rt = MapFloat<u8>(triggers[1], 0, 0, TRIGGER_MAX);
   }
 
   // buttons and dpad
   m_buttons->GetState(&buttons, classic_button_bitmasks.data(), m_input_override_function);
   m_dpad->GetState(&buttons, classic_dpad_bitmasks.data(), m_input_override_function);
 
-  classic_data.SetButtons(buttons);
+  cc_data.SetButtons(buttons);
 
-  target_state->data = classic_data;
+  target_state->data = cc_data;
 }
 
 void Classic::Update(const DesiredExtensionState& target_state)
 {
-  DefaultExtensionUpdate<DataFormat>(&m_reg, target_state);
+  const u8 data_format = m_reg.identifier[4];
+
+  // Typical format used by retail games.
+  if (data_format == 0x01) [[likely]]
+  {
+    DataFormat01 cc_data{};
+
+    if (std::holds_alternative<DataFormat02>(target_state.data))
+    {
+      const auto& state = std::get<DataFormat02>(target_state.data);
+
+      static constexpr size_t LEFT_STICK_DROP_BITS =
+          CHAR_BIT - DataFormat01::LeftStickRawValue::BITS_OF_PRECISION;
+      cc_data.SetLeftStick(DataFormat01::StickType(state.lx2 >> LEFT_STICK_DROP_BITS,
+                                                   state.ly2 >> LEFT_STICK_DROP_BITS));
+
+      static constexpr size_t RIGHT_STICK_DROP_BITS =
+          CHAR_BIT - DataFormat01::RightStickRawValue::BITS_OF_PRECISION;
+      cc_data.SetRightStick(DataFormat01::StickType(state.rx2 >> RIGHT_STICK_DROP_BITS,
+                                                    state.ry2 >> RIGHT_STICK_DROP_BITS));
+
+      static constexpr size_t TRIGGER_DROP_BITS =
+          CHAR_BIT - DataFormat01::TriggerRawValue::BITS_OF_PRECISION;
+      cc_data.SetLeftTrigger(state.lt >> TRIGGER_DROP_BITS);
+      cc_data.SetRightTrigger(state.rt >> TRIGGER_DROP_BITS);
+
+      cc_data.bt = state.bt;
+    }
+
+    std::ranges::copy(Common::AsU8Span(cc_data), m_reg.controller_data);
+    return;
+  }
+
+  if (data_format == 0x02)
+  {
+    DefaultExtensionUpdate<DataFormat02>(&m_reg, target_state);
+    return;
+  }
+
+  // Brawl can make use of this foramt with a Gecko Code.
+  if (data_format == 0x03)
+  {
+    DataFormat03 cc_data{};
+
+    if (std::holds_alternative<DataFormat02>(target_state.data))
+    {
+      const auto& state = std::get<DataFormat02>(target_state.data);
+
+      cc_data.lx = state.lx2;
+      cc_data.rx = state.rx2;
+      cc_data.ly = state.ly2;
+      cc_data.ry = state.ry2;
+      // Data format 0x03 is just format 0x02 without extra bits of stick precision here.
+      cc_data.lt = state.lt;
+      cc_data.rt = state.rt;
+      cc_data.bt = state.bt;
+    }
+
+    std::ranges::copy(Common::AsU8Span(cc_data), m_reg.controller_data);
+    return;
+  }
+
+  WARN_LOG_FMT(WIIMOTE, "Unknown data format: {:02x}", data_format);
 }
 
 void Classic::Reset()

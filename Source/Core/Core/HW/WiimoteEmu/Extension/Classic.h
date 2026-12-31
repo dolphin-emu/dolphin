@@ -5,8 +5,8 @@
 
 #include <limits>
 
+#include "Common/BitField.h"
 #include "Common/Matrix.h"
-#include "Core/HW/WiimoteCommon/WiimoteReport.h"
 #include "Core/HW/WiimoteEmu/Extension/Extension.h"
 
 namespace ControllerEmu
@@ -31,6 +31,7 @@ enum class ClassicGroup
 class Classic : public Extension1stParty
 {
 public:
+#pragma pack(push, 1)
   union ButtonFormat
   {
     u16 hex;
@@ -58,18 +59,14 @@ public:
   };
   static_assert(sizeof(ButtonFormat) == 2, "Wrong size");
 
-  static constexpr int LEFT_STICK_BITS = 6;
-  static constexpr int RIGHT_STICK_BITS = 5;
-  static constexpr int TRIGGER_BITS = 5;
-
-  struct DataFormat
+  struct DataFormat01
   {
     using StickType = Common::TVec2<u8>;
-    using LeftStickRawValue = ControllerEmu::RawValue<StickType, LEFT_STICK_BITS>;
-    using RightStickRawValue = ControllerEmu::RawValue<StickType, RIGHT_STICK_BITS>;
+    using LeftStickRawValue = ControllerEmu::RawValue<StickType, 6>;
+    using RightStickRawValue = ControllerEmu::RawValue<StickType, 5>;
 
     using TriggerType = u8;
-    using TriggerRawValue = ControllerEmu::RawValue<TriggerType, TRIGGER_BITS>;
+    using TriggerRawValue = ControllerEmu::RawValue<TriggerType, 5>;
 
     // 6-bit X and Y values (0-63)
     auto GetLeftStick() const { return LeftStickRawValue{StickType(lx, ly)}; }
@@ -127,17 +124,103 @@ public:
 
     ButtonFormat bt;  // byte 4, 5
   };
-  static_assert(sizeof(DataFormat) == 6, "Wrong size");
+  static_assert(sizeof(DataFormat01) == 6, "Wrong size");
 
-  using DesiredState = DataFormat;
+  struct DataFormat02
+  {
+    using StickType = Common::TVec2<u16>;
+    using LeftStickRawValue = ControllerEmu::RawValue<StickType, 10>;
+    using RightStickRawValue = ControllerEmu::RawValue<StickType, 10>;
+
+    using TriggerType = u8;
+    using TriggerRawValue = ControllerEmu::RawValue<TriggerType, 8>;
+
+    auto GetLeftStick() const
+    {
+      const auto lsb = GetStickLSB();
+      return LeftStickRawValue{StickType(lsb.lx.Value() | lx2 << 2u, lsb.ly.Value() | ly2 << 2u)};
+    }
+    void SetLeftStick(StickType value)
+    {
+      lx2 = value.x >> 2u;
+      ly2 = value.y >> 2u;
+
+      auto lsb = GetStickLSB();
+      lsb.lx = value.x;
+      lsb.ly = value.y;
+      SetStickLSB(lsb);
+    }
+
+    auto GetRightStick() const
+    {
+      const auto lsb = GetStickLSB();
+      return RightStickRawValue{StickType(lsb.rx.Value() | rx2 << 2u, lsb.ry.Value() | ry2 << 2u)};
+    }
+    void SetRightStick(StickType value)
+    {
+      rx2 = value.x >> 2u;
+      ry2 = value.y >> 2u;
+
+      auto lsb = GetStickLSB();
+      lsb.rx = value.x;
+      lsb.ry = value.y;
+      SetStickLSB(lsb);
+    }
+
+    auto GetLeftTrigger() const { return TriggerRawValue{lt}; }
+    auto GetRightTrigger() const { return TriggerRawValue{rt}; }
+
+    u16 GetButtons() const { return ~bt.hex; }
+    void SetButtons(u16 value) { bt.hex = ~value; }
+
+    u8 lx2;
+    u8 rx2;
+    u8 ly2;
+    u8 ry2;
+
+    // Note: BitField can't actually be in this struct because it's
+    //  incompatible with the DesiredExtensionState std::variant.
+    u8 stick_lsb;
+
+    union StickLSB
+    {
+      u8 hex;
+      BitField<0, 2, u8> lx;
+      BitField<2, 2, u8> rx;
+      BitField<4, 2, u8> ly;
+      BitField<6, 2, u8> ry;
+    };
+    StickLSB GetStickLSB() const { return std::bit_cast<StickLSB>(stick_lsb); }
+    void SetStickLSB(StickLSB lsb) { stick_lsb = std::bit_cast<u8>(lsb); }
+
+    u8 lt;
+    u8 rt;
+    ButtonFormat bt;
+  };
+  static_assert(sizeof(DataFormat02) == 9, "Wrong size");
+
+  struct DataFormat03
+  {
+    u8 lx;
+    u8 rx;
+    u8 ly;
+    u8 ry;
+    u8 lt;
+    u8 rt;
+    ButtonFormat bt;
+  };
+  static_assert(sizeof(DataFormat03) == 8, "Wrong size");
+
+  // DataFormat 0x02 has the most bits of precision.
+  using DesiredState = DataFormat02;
 
   static constexpr int CAL_STICK_BITS = 8;
   static constexpr int CAL_TRIGGER_BITS = 8;
 
   struct CalibrationData
   {
-    using StickType = DataFormat::StickType;
-    using TriggerType = DataFormat::TriggerType;
+    using StickType = Common::TVec2<u8>;
+    using TriggerType = u8;
 
     using StickCalibration = ControllerEmu::ThreePointCalibration<StickType, CAL_STICK_BITS>;
     using TriggerCalibration = ControllerEmu::TwoPointCalibration<TriggerType, CAL_TRIGGER_BITS>;
@@ -177,6 +260,7 @@ public:
     std::array<u8, 2> checksum;
   };
   static_assert(sizeof(CalibrationData) == 16, "Wrong size");
+#pragma pack(pop)
 
   Classic();
 
@@ -209,14 +293,6 @@ public:
   static constexpr u8 CAL_STICK_CENTER = 0x80;
   static constexpr u8 CAL_STICK_RADIUS = 0x7f;
   static constexpr u8 CAL_STICK_RANGE = 0xff;
-
-  static constexpr u8 LEFT_STICK_CENTER = CAL_STICK_CENTER >> (CAL_STICK_BITS - LEFT_STICK_BITS);
-  static constexpr u8 LEFT_STICK_RANGE = CAL_STICK_RANGE >> (CAL_STICK_BITS - LEFT_STICK_BITS);
-
-  static constexpr u8 RIGHT_STICK_CENTER = CAL_STICK_CENTER >> (CAL_STICK_BITS - RIGHT_STICK_BITS);
-  static constexpr u8 RIGHT_STICK_RANGE = CAL_STICK_RANGE >> (CAL_STICK_BITS - RIGHT_STICK_BITS);
-
-  static constexpr u8 TRIGGER_RANGE = 0x1F;
 
   static constexpr const char* BUTTONS_GROUP = _trans("Buttons");
   static constexpr const char* LEFT_STICK_GROUP = _trans("Left Stick");
