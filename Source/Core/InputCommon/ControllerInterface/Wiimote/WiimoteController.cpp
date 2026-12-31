@@ -20,6 +20,10 @@ static constexpr char SOURCE_NAME[] = "Bluetooth";
 
 static constexpr size_t IR_SENSITIVITY_LEVEL_COUNT = 5;
 
+// We use "Basic" mode since it's the only one that fits in ReportCoreAccelIR10Ext6.
+// Potentially we could set different modes depending on extension presence.
+static constexpr u8 IR_REPORT_MODE = WiimoteEmu::CameraLogic::IR_MODE_BASIC;
+
 template <typename T>
 class Button final : public Core::Device::Input
 {
@@ -990,9 +994,8 @@ void Device::ConfigureIRCamera()
   {
     static constexpr u16 MODE_ADDR = 0x33;
 
-    // We only support "Basic" mode (it's all that fits in ReportCoreAccelIR10Ext6).
-    WriteData(AddressSpace::I2CBus, WiimoteEmu::CameraLogic::I2C_ADDR, MODE_ADDR,
-              {WiimoteEmu::CameraLogic::IR_MODE_BASIC}, [this](ErrorCode mode_result) {
+    WriteData(AddressSpace::I2CBus, WiimoteEmu::CameraLogic::I2C_ADDR, MODE_ADDR, {IR_REPORT_MODE},
+              [this](ErrorCode mode_result) {
                 if (mode_result != ErrorCode::Success)
                 {
                   WARN_LOG_FMT(WIIMOTE, "WiiRemote: Failed to set IR mode.");
@@ -1293,12 +1296,15 @@ void Device::IRState::ProcessData(const DataReportManipulator& manipulator)
   };
 
   size_t object_index = 0;
-  switch (manipulator.GetIRReportFormat())
+  switch (IR_REPORT_MODE)
   {
-  case IRReportFormat::Basic:
+  case WiimoteEmu::CameraLogic::IR_MODE_BASIC:
   {
-    const std::array<WiimoteEmu::IRBasic, 2> data =
-        Common::BitCastPtr<std::array<WiimoteEmu::IRBasic, 2>>(manipulator.GetIRDataPtr());
+    using IRDataType = std::array<WiimoteEmu::IRBasic, 2>;
+    if (manipulator.GetIRDataSize() < sizeof(IRDataType))
+      break;
+
+    const IRDataType data = Common::BitCastPtr<IRDataType>(manipulator.GetIRDataPtr());
     for (const auto& block : data)
     {
       // size is not reported by IRBasic, just assume a typical size
@@ -1309,10 +1315,13 @@ void Device::IRState::ProcessData(const DataReportManipulator& manipulator)
     }
     break;
   }
-  case IRReportFormat::Extended:
+  case WiimoteEmu::CameraLogic::IR_MODE_EXTENDED:
   {
-    const std::array<WiimoteEmu::IRExtended, 4> data =
-        Common::BitCastPtr<std::array<WiimoteEmu::IRExtended, 4>>(manipulator.GetIRDataPtr());
+    using IRDataType = std::array<WiimoteEmu::IRExtended, 4>;
+    if (manipulator.GetIRDataSize() < sizeof(IRDataType))
+      break;
+
+    const IRDataType data = Common::BitCastPtr<IRDataType>(manipulator.GetIRDataPtr());
     for (const auto& object : data)
     {
       add_point(object.GetPosition(), object.size, object_index);
