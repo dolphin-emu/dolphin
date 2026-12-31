@@ -1,9 +1,31 @@
 #include <gtest/gtest.h>
 
+#include "Common/CPUDetect.h"
 #include "Common/Crypto/SHA1.h"
 
+namespace
+{
+// Runs each test on the hardware path (if the CPU has one) and on the generic fallback.
+class SHA1Test : public ::testing::TestWithParam<bool>
+{
+protected:
+  void SetUp() override
+  {
+    m_saved_sha1 = cpu_info.bSHA1;
+    cpu_info.bSHA1 = m_saved_sha1 && GetParam();
+  }
+  void TearDown() override { cpu_info.bSHA1 = m_saved_sha1; }
+
+private:
+  bool m_saved_sha1 = false;
+};
+}  // namespace
+
+INSTANTIATE_TEST_SUITE_P(Paths, SHA1Test, ::testing::Values(true, false),
+                         [](const auto& info) { return info.param ? "Default" : "Generic"; });
+
 // Just a few quick sanity checks
-TEST(SHA1, Vectors)
+TEST_P(SHA1Test, Vectors)
 {
   struct
   {

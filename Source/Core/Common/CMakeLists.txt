@@ -194,6 +194,7 @@ PRIVATE
   spng::spng
   ZLIB::ZLIB
   watcher
+  wolfssl
   ${VTUNE_LIBRARIES}
 )
 
