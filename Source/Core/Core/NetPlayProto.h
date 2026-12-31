@@ -392,6 +392,19 @@ public:
   const u8* begin() const { return m_data.data(); }
   const u8* end() const { return m_data.data() + m_data.size(); }
 
+  void reserve(std::size_t new_capacity) { m_data.reserve(new_capacity); }
+
+  std::size_t tellg() const { return m_read_pos; }
+  NetPacket& seekg(std::size_t pos)
+  {
+    if (pos > size())
+      m_good = false;
+    else
+      m_read_pos = pos;
+
+    return *this;
+  }
+
 private:
   std::size_t RemainingBytes() const { return m_good ? (size() - m_read_pos) : 0; }
 
