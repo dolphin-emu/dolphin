@@ -6,7 +6,6 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QPixmap>
-#include <QRegularExpression>
 
 #include "Core/Config/MainSettings.h"
 #include "Core/Core.h"
@@ -100,27 +99,10 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
       if (disc_number > 1 || game.IsTwoDiscGame())
       {
         // Add disc number to title if not present.
-        if (!name.contains(QRegularExpression(QStringLiteral("disc ?%1").arg(disc_number),
-                                              QRegularExpression::CaseInsensitiveOption)))
+        if (!name.contains(QStringLiteral("disc %1").arg(disc_number), Qt::CaseInsensitive) &&
+            !name.contains(QStringLiteral("disc%1").arg(disc_number), Qt::CaseInsensitive))
         {
           name.append(tr(" (Disc %1)").arg(disc_number));
-        }
-      }
-
-      // For natural sorting, pad all numbers to the same length.
-      if (SORT_ROLE == role)
-      {
-        constexpr int MAX_NUMBER_LENGTH = 10;
-
-        const QRegularExpression rx(QStringLiteral("\\d+"));
-        QRegularExpressionMatch match;
-        int pos = 0;
-        while ((match = rx.match(name, pos)).hasMatch())
-        {
-          pos = match.capturedStart();
-          name.replace(pos, match.capturedLength(),
-                       match.captured().rightJustified(MAX_NUMBER_LENGTH));
-          pos += MAX_NUMBER_LENGTH;
         }
       }
 

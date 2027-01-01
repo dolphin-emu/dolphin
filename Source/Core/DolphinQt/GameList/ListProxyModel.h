@@ -3,10 +3,11 @@
 
 #pragma once
 
+#include <QCollator>
 #include <QSortFilterProxyModel>
 
 // This subclass of QSortFilterProxyModel allows the data to be filtered by the view.
-class ListProxyModel final : public QSortFilterProxyModel
+class ListProxyModel : public QSortFilterProxyModel
 {
   Q_OBJECT
 
@@ -16,4 +17,9 @@ public:
 
 protected:
   bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
+
+private:
+  static int CompareData(const QVariant& left, const QVariant& right, const QCollator& collator);
+
+  QCollator m_collator;
 };

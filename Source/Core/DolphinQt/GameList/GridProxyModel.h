@@ -5,17 +5,16 @@
 
 #include <QSortFilterProxyModel>
 
+#include "DolphinQt/GameList/ListProxyModel.h"
+
 // This subclass of QSortFilterProxyModel transforms the raw data into a
 // single-column large icon + name to be displayed in a QListView.
-class GridProxyModel final : public QSortFilterProxyModel
+class GridProxyModel final : public ListProxyModel
 {
   Q_OBJECT
 
-public:
-  explicit GridProxyModel(QObject* parent = nullptr);
-  QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+  using ListProxyModel::ListProxyModel;
 
-protected:
-  bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
-  bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
+public:
+  QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 };
