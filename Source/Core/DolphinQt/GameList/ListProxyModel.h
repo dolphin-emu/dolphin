@@ -6,7 +6,7 @@
 #include <QSortFilterProxyModel>
 
 // This subclass of QSortFilterProxyModel allows the data to be filtered by the view.
-class ListProxyModel final : public QSortFilterProxyModel
+class ListProxyModel : public QSortFilterProxyModel
 {
   Q_OBJECT
 
