@@ -45,6 +45,7 @@ public:
 
   static QString GetErrorMessagesForErrorCode(const Memcard::GCMemcardErrorCode& code);
   static QString GetErrorMessageForErrorCode(Memcard::ReadSavefileErrorCode code);
+  static QString GetMemoryCardFileFilterString();
 
 private:
   struct IconAnimationData;
