@@ -5,7 +5,6 @@
 
 #include <array>
 #include <atomic>
-#include <mutex>
 
 #include "AudioCommon/Microphone.h"
 #include "Common/CommonTypes.h"
@@ -77,9 +76,6 @@ private:
   u32 m_position = 0;
   int m_command = 0;
 
-  static long DataCallback(cubeb_stream* stream, void* user_data, const void* input_buffer,
-                           void* output_buffer, long nframes);
-
   void TransferByte(u8& byte) override;
 
   // 64 is the max size, can be 16 or 32 as well
@@ -90,12 +86,6 @@ private:
   // to determine if interrupt should be raised
   u64 m_next_int_ticks = 0;
   void UpdateNextInterruptTicks();
-
-  // Streaming input interface
-  std::shared_ptr<cubeb> m_cubeb_ctx = nullptr;
-  cubeb_stream* m_cubeb_stream = nullptr;
-
-  std::mutex m_ring_lock;
 
   // status bits converted to nice numbers
   u32 m_sample_rate = GameCubeMicState::DEFAULT_SAMPLING_RATE;

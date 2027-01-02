@@ -3,8 +3,6 @@
 
 #include "Core/HW/EXI/EXI_DeviceMic.h"
 
-#include <mutex>
-
 #include "Common/Assert.h"
 #include "Common/BitUtils.h"
 #include "Common/CommonTypes.h"
