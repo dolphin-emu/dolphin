@@ -436,10 +436,11 @@ void GameCubePane::BrowseMemcard(ExpansionInterface::Slot slot)
 {
   ASSERT(ExpansionInterface::IsMemcardSlot(slot));
 
-  const QString filename = DolphinFileDialog::getSaveFileName(
-      this, tr("Choose a File to Open or Create"),
-      QString::fromStdString(File::GetUserPath(D_GCUSER_IDX)),
-      tr("GameCube Memory Cards (*.raw *.gcp)"), nullptr, QFileDialog::DontConfirmOverwrite);
+  const QString filename =
+      DolphinFileDialog::getSaveFileName(this, tr("Choose a File to Open or Create"),
+                                         QString::fromStdString(File::GetUserPath(D_GCUSER_IDX)),
+                                         GCMemcardManager::GetMemoryCardFileFilterString(), nullptr,
+                                         QFileDialog::DontConfirmOverwrite);
 
   if (!filename.isEmpty())
     SetMemcard(slot, filename);

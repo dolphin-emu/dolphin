@@ -351,13 +351,11 @@ void GCMemcardManager::SetSlotFile(Slot slot, const QString& path)
 
 void GCMemcardManager::SetSlotFileInteractive(Slot slot)
 {
-  QString path = QDir::toNativeSeparators(
-      DolphinFileDialog::getOpenFileName(this,
-                                         slot == Slot::A ? tr("Set Memory Card File for Slot A") :
-                                                           tr("Set Memory Card File for Slot B"),
-                                         QString::fromStdString(File::GetUserPath(D_GCUSER_IDX)),
-                                         QStringLiteral("%1 (*.raw *.gcp);;%2 (*)")
-                                             .arg(tr("GameCube Memory Cards"), tr("All Files"))));
+  QString path = QDir::toNativeSeparators(DolphinFileDialog::getOpenFileName(
+      this,
+      slot == Slot::A ? tr("Set Memory Card File for Slot A") :
+                        tr("Set Memory Card File for Slot B"),
+      QString::fromStdString(File::GetUserPath(D_GCUSER_IDX)), GetMemoryCardFileFilterString()));
   if (!path.isEmpty())
     m_slot_file_edit[slot]->setText(path);
 }
@@ -864,4 +862,10 @@ QString GCMemcardManager::GetErrorMessageForErrorCode(Memcard::ReadSavefileError
   default:
     return tr("Unknown error.");
   }
+}
+
+QString GCMemcardManager::GetMemoryCardFileFilterString()
+{
+  return QStringLiteral("%1 (*.raw *.gcp);;%2 (*)")
+      .arg(tr("GameCube Memory Cards"), tr("All Files"));
 }

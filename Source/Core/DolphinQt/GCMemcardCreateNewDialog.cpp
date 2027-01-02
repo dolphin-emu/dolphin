@@ -17,6 +17,7 @@
 #include "Core/HW/GCMemcard/GCMemcard.h"
 #include "Core/HW/Sram.h"
 
+#include "DolphinQt/GCMemcardManager.h"
 #include "DolphinQt/QtUtils/DolphinFileDialog.h"
 
 GCMemcardCreateNewDialog::GCMemcardCreateNewDialog(QWidget* parent) : QDialog(parent)
@@ -70,7 +71,7 @@ bool GCMemcardCreateNewDialog::CreateCard()
 
   const QString path = DolphinFileDialog::getSaveFileName(
       this, tr("Create New Memory Card"), QString::fromStdString(File::GetUserPath(D_GCUSER_IDX)),
-      tr("GameCube Memory Cards (*.raw *.gcp)") + QStringLiteral(";;") + tr("All Files (*)"));
+      GCMemcardManager::GetMemoryCardFileFilterString());
 
   if (path.isEmpty())
     return false;
